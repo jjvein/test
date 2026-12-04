@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>联系我们 · 澄屿科技 CHENGYU</title>
+  <meta name="description" content="联系澄屿科技：留下您的项目需求，我们会在一个工作日内回复。也可通过邮箱 hello@chengyu.example.com 或电话 400-820-0000 与我们沟通。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="联系我们 · 澄屿科技 CHENGYU">
+  <meta property="og:description" content="告诉我们您的目标与约束，我们会用一个工作日给出初步回应。">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#c9f24d">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="澄屿科技 CHENGYU 首页">
+        <img class="brand-mark" src="/assets/img/logo-mark.svg" alt="" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">CHENGYU</span>
+          <span class="brand-cn">澄屿科技</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="/">首页</a></li>
+          <li><a href="/about">关于我们</a></li>
+          <li><a href="/company">公司介绍</a></li>
+          <li><a href="/contact" aria-current="page">联系我们</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-small header-cta" href="/contact">开始合作</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="打开导航菜单">
+        <span class="menu-toggle-line"></span>
+        <span class="menu-toggle-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog id="site-menu" class="site-menu" aria-label="移动端导航">
+    <div class="site-menu-head">
+      <span class="brand-name">CHENGYU</span>
+      <button class="menu-close" type="button" aria-label="关闭导航菜单">×</button>
+    </div>
+    <nav aria-label="移动端主导航">
+      <ul class="site-menu-nav">
+        <li><a href="/">首页</a></li>
+        <li><a href="/about">关于我们</a></li>
+        <li><a href="/company">公司介绍</a></li>
+        <li><a href="/contact" aria-current="page">联系我们</a></li>
+      </ul>
+    </nav>
+    <div class="site-menu-foot">
+      <p>上海市徐汇区澄屿大道 88 号 12 层</p>
+      <p><a href="mailto:hello@chengyu.example.com">hello@chengyu.example.com</a></p>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="eyebrow">联系我们</p>
+        <h1 id="contact-title">让我们聊聊<br>您的下一个目标</h1>
+        <p class="page-lede">告诉我们您的业务、目标与约束。我们会在一个工作日内回复，并安排对应业务线的伙伴与您沟通。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="form-title">
+      <div class="container contact-layout">
+        <div class="contact-card" data-reveal>
+          <h2 id="form-title" class="visually-hidden">发送留言</h2>
+          <form id="contact-form" class="contact-form" method="post" action="/api/contact" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="name">姓名 <span class="required" aria-hidden="true">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-error">
+                <p class="field-error" id="name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="email">邮箱 <span class="required" aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-error">
+                <p class="field-error" id="email-error" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="company">公司 <span class="optional">（选填）</span></label>
+              <input id="company" name="company" type="text" autocomplete="organization" maxlength="100" aria-describedby="company-error">
+              <p class="field-error" id="company-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="message">留言内容 <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="6" minlength="10" maxlength="5000" required aria-describedby="message-error"></textarea>
+              <p class="field-error" id="message-error" hidden></p>
+            </div>
+            <button class="btn btn-full" type="submit" id="contact-submit">发送留言</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note">提交即表示您同意我们就本次咨询与您联系。我们不会向第三方分享您的信息。</p>
+            <noscript>
+              <p class="form-note">当前浏览器未启用 JavaScript。您也可以直接发送邮件至 hello@chengyu.example.com 联系我们。</p>
+            </noscript>
+          </form>
+        </div>
+
+        <aside class="contact-aside" data-reveal>
+          <div class="contact-info">
+            <h2>直接联系</h2>
+            <dl>
+              <div>
+                <dt>邮箱</dt>
+                <dd><a href="mailto:hello@chengyu.example.com">hello@chengyu.example.com</a></dd>
+              </div>
+              <div>
+                <dt>电话</dt>
+                <dd>400-820-0000</dd>
+              </div>
+              <div>
+                <dt>地址</dt>
+                <dd>上海市徐汇区澄屿大道 88 号 12 层</dd>
+              </div>
+              <div>
+                <dt>工作时间</dt>
+                <dd>周一至周五 9:30 – 18:30</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="contact-hint">
+            <b>回复承诺</b>
+            工作日提交的咨询，我们将在一个工作日内回复；如涉及多个业务线，会先与您确认沟通安排。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">常见问题</p>
+          <h2 id="faq-title">开始合作前，您可能想知道</h2>
+        </div>
+        <div class="value-grid">
+          <article class="value-card" data-reveal>
+            <h3>项目通常需要多久？</h3>
+            <p>品牌官网通常 4–6 周，产品设计与研发视范围而定。第一次沟通后，我们会给出带里程碑的排期建议。</p>
+          </article>
+          <article class="value-card" data-reveal>
+            <h3>可以只做设计或只做开发吗？</h3>
+            <p>可以。我们也会承接与现有团队协作的分段合作，并在一开始就明确接口、交付物与验收标准。</p>
+          </article>
+          <article class="value-card" data-reveal>
+            <h3>如何保障交付质量？</h3>
+            <p>设计系统、代码评审、自动化测试与真实设备验收是每个项目的标配，所有成果都可追溯、可维护。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="澄屿科技 CHENGYU 首页">
+          <img class="brand-mark" src="/assets/img/logo-mark.svg" alt="" width="42" height="42">
+          <span class="brand-text">
+            <span class="brand-name">CHENGYU</span>
+            <span class="brand-cn">澄屿科技</span>
+          </span>
+        </a>
+        <p>把复杂的数字世界，变成清晰可抵达的岛屿。品牌、产品与工程，一体化交付。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <h2 class="footer-title">站点</h2>
+        <ul>
+          <li><a href="/">首页</a></li>
+          <li><a href="/about">关于我们</a></li>
+          <li><a href="/company">公司介绍</a></li>
+          <li><a href="/contact">联系我们</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h2 class="footer-title">联系</h2>
+        <ul>
+          <li><a href="mailto:hello@chengyu.example.com">hello@chengyu.example.com</a></li>
+          <li>400-820-0000</li>
+          <li>上海市徐汇区澄屿大道 88 号 12 层</li>
+          <li>周一至周五 9:30 – 18:30</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 澄屿科技 CHENGYU. 保留所有权利。</p>
+      <p>沪ICP备00000000号-1</p>
+    </div>
+  </footer>
+</body>
+</html>
