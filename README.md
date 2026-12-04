@@ -48,6 +48,12 @@ npm test           # Node 20 内置测试运行器，零依赖
 - 安全响应头：CSP、`X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy`、`Permissions-Policy` 等
 - 静态资源长缓存并带 ETag；HTML 不缓存；未知路径返回 404 页面
 
+## 部署路径兼容
+
+- 页面内的样式、脚本、图标与站内链接均使用**相对路径**（`assets/...`、`./`、`about`），因此同一份静态文件既可部署在域名根目录，也可部署在 GitHub Pages 项目子路径（如 `/test/`）下。
+- 子路径静态预览没有 Node 后端，`POST /api/contact` 不可用（表单提交会显示失败提示）；表单落盘能力仅在 `npm start` 的 Node 服务下可用。
+- 站内链接统一使用无尾斜杠的干净 URL（`/test/about`），请勿以 `/test/about/` 形式直接访问。
+
 ## 前端与无障碍
 
 - 青柠绿强调色 + 墨黑按钮，本地 SVG 品牌标记，1200px 版心布局
@@ -60,3 +66,4 @@ npm test           # Node 20 内置测试运行器，零依赖
 
 - 基线仅含单页骨架；本次新增服务器、五张页面、资产目录与测试套件，`index.html` / `styles.css` 被重构为品牌站版本，`tests/test_site.py` 由 Node 测试取代
 - `dome.py`、`Dockerfile` 保持原样，未引入任何第三方运行时库
+- 返工：页面资源与站内链接由根绝对路径改为相对路径，修复 GitHub Pages `/test/` 子路径部署下 CSS/JS/图标 404 的问题
