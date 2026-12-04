@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunny — 统统交给我</title>
+  <meta name="description" content="Sunny 是住在你电脑里的 AI Agent：排查线上问题、写代码、跑测试、做 PPT、生图修图、剪视频，统统交给我。">
+  <meta name="theme-color" content="#0b0a14">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/sunny.css">
+  <script src="assets/js/sunny-core.js" defer></script>
+  <script src="assets/js/sunny-gl.js" defer></script>
+  <script src="assets/js/sunny.js" defer></script>
+</head>
+<body data-theme="amber">
+  <noscript>
+    <div class="noscript-banner" role="status">
+      JavaScript 已禁用：粒子背景、复制、主题与语言切换将不可用，正文内容仍可阅读。
+    </div>
+  </noscript>
+
+  <a class="skip-link" data-i="skip" href="#main">跳到主要内容</a>
+
+  <div class="sunny-shell">
+    <header class="sunny-header">
+      <div class="sunny-header-inner">
+        <a class="sunny-brand" href="./" aria-label="Sunny 首页" data-i-aria="nav.home">
+          <svg class="sunny-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <circle cx="24" cy="24" r="9" fill="currentColor"></circle>
+            <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M24 4v7M24 37v7M4 24h7M37 24h7M9.9 9.9l5 5M33.1 33.1l5 5M38.1 9.9l-5 5M14.9 33.1l-5 5"></path>
+            </g>
+          </svg>
+          <span class="brand-word">SUNNY</span>
+        </a>
+
+        <nav class="sunny-nav" aria-label="主导航" data-i-aria="a11y.nav">
+          <a class="nav-link" href="#docs" data-i="nav.docs">文档</a>
+          <button class="nav-link" type="button" data-open-film>
+            <span data-i="nav.film">影片</span>
+          </button>
+          <button class="lang-toggle" id="lang-toggle" type="button" aria-label="切换到英文" data-i-aria="lang.aria">
+            <span data-i="lang.switch">EN</span>
+          </button>
+          <a class="sunny-cta" href="#install" data-i="nav.install">安装 Sunny</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="sunny-hero" aria-labelledby="sunny-title">
+        <div class="sunny-stage">
+          <div class="sunny-corona" aria-hidden="true"></div>
+          <div class="sunny-glow" aria-hidden="true"></div>
+          <canvas id="sunny-canvas" role="img" aria-label="可交互的 WebGL 粒子恒星背景：粒子沿轨道环绕中心运动，并受指针力影响" data-i-aria="hero.canvasAlt"></canvas>
+        </div>
+
+        <div class="sunny-fallback">
+          <div class="sunny-fallback-card">
+            <span class="fallback-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M3 12h4l2.5 6L14 6l2.5 6H21"></path>
+              </svg>
+            </span>
+            <p class="fallback-title" data-i="fallback.title">当前环境无法启用 WebGL</p>
+            <p class="fallback-desc" data-i="fallback.desc">已切换为静态星空渐变背景，页面其余功能仍可正常使用。</p>
+          </div>
+        </div>
+
+        <div class="sunny-hero-inner">
+          <p class="sunny-eyebrow" data-i="hero.eyebrow">SUNNY · 住在你电脑里的 AI AGENT</p>
+          <h1 class="sunny-title" id="sunny-title" data-i="hero.title">统统交给我。</h1>
+          <p class="sunny-rotator">
+            <span data-i="hero.rotatorPrefix">我可以帮你</span>
+            <span class="rotator-word" id="rotator-text">排查线上问题</span>
+            <span class="rotator-caret" aria-hidden="true">_</span>
+          </p>
+          <p class="sunny-lede" data-i="hero.lede">一个随叫随到的 AI Agent。它读得懂你的代码库，跑得动你的终端，也能替你把琐碎流程走完，然后在你合上电脑前，把事情办好。</p>
+
+          <div class="sunny-install" id="install">
+            <p class="install-label" data-i="install.label">在终端运行</p>
+            <div class="install-row">
+              <code class="install-command" id="install-command">npm install -g @ali/sunny</code>
+              <button class="copy-btn" id="copy-command" type="button">
+                <span id="copy-label" data-i="install.copy">复制</span>
+              </button>
+            </div>
+            <p class="install-hint" data-i="install.hint">需要 Node.js 20 及以上；安装后运行 sunny 即可唤起。</p>
+            <p class="install-count" id="install-count" data-i="install.count" aria-label="安装次数统计" data-i-aria="a11y.installCount">社区安装 12,846 次（模拟数据）</p>
+            <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="film-trigger" type="button" data-open-film>
+              <span class="btn-play" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M4 2.5v11l9-5.5z"></path></svg>
+              </span>
+              <span data-i="hero.viewFilm">观看影片</span>
+            </button>
+            <a class="btn btn-ghost" href="#docs" data-i="hero.readDocs">查看文档</a>
+          </div>
+
+          <dl class="hero-metrics" aria-label="产品指标" data-i-aria="a11y.heroMetrics">
+            <div>
+              <dt>3</dt>
+              <dd data-i="hero.stat1">本机任务并行</dd>
+            </div>
+            <div>
+              <dt>1.2s</dt>
+              <dd data-i="hero.stat2">平均响应</dd>
+            </div>
+            <div>
+              <dt>160K</dt>
+              <dd data-i="hero.stat3">默认粒子</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="sunny-hud" aria-label="粒子背景状态" data-i-aria="a11y.hud">
+          <div class="hud-item">
+            <span class="hud-label" data-i="hud.particles">粒子数</span>
+            <strong class="hud-value" id="hud-particles">16.0 万</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label" data-i="hud.time">任务时间</span>
+            <strong class="hud-value" id="hud-time">T+00:00:00</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label" data-i="hud.pointer">指针</span>
+            <strong class="hud-value" id="hud-pointer">X 0.00 · Y 0.00</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label" data-i="hud.orbits">轨道数</span>
+            <strong class="hud-value" id="hud-orbits">7</strong>
+          </div>
+        </div>
+
+        <aside class="sunny-dock" aria-labelledby="dock-title" aria-label="粒子控制坞" data-i-aria="a11y.dock">
+          <div class="dock-head">
+            <h2 class="dock-title" id="dock-title" data-i="dock.title">粒子控制坞</h2>
+            <p class="dock-hint" data-i="dock.hint">拖动滑杆实时调节，点击主题切换配色</p>
+          </div>
+
+          <div class="dock-controls">
+            <div class="control">
+              <label for="ctl-particles">
+                <span data-i="dock.particles">粒子数</span>
+                <output id="out-particles" for="ctl-particles">16.0 万</output>
+              </label>
+              <input type="range" id="ctl-particles" name="particles" min="20000" max="260000" step="5000" value="160000">
+            </div>
+            <div class="control">
+              <label for="ctl-speed">
+                <span data-i="dock.speed">流速</span>
+                <output id="out-speed" for="ctl-speed">1.00</output>
+              </label>
+              <input type="range" id="ctl-speed" name="speed" min="0" max="3" step="0.05" value="1">
+            </div>
+            <div class="control">
+              <label for="ctl-corona">
+                <span data-i="dock.corona">日冕</span>
+                <output id="out-corona" for="ctl-corona">0.80</output>
+              </label>
+              <input type="range" id="ctl-corona" name="corona" min="0" max="1.5" step="0.05" value="0.8">
+            </div>
+            <div class="control">
+              <label for="ctl-inclination">
+                <span data-i="dock.inclination">轨道倾角</span>
+                <output id="out-inclination" for="ctl-inclination">32°</output>
+              </label>
+              <input type="range" id="ctl-inclination" name="inclination" min="0" max="1.2" step="0.05" value="0.55">
+            </div>
+            <div class="control">
+              <label for="ctl-glow">
+                <span data-i="dock.glow">辉光</span>
+                <output id="out-glow" for="ctl-glow">0.70</output>
+              </label>
+              <input type="range" id="ctl-glow" name="glow" min="0" max="1.5" step="0.05" value="0.7">
+            </div>
+            <div class="control">
+              <label for="ctl-pointer-force">
+                <span data-i="dock.pointerForce">指针力</span>
+                <output id="out-pointer-force" for="ctl-pointer-force">0.65</output>
+              </label>
+              <input type="range" id="ctl-pointer-force" name="pointerForce" min="-1" max="1" step="0.05" value="0.65">
+            </div>
+          </div>
+
+          <div class="dock-theme" role="group" aria-label="主题配色" data-i-aria="a11y.themes">
+            <span class="dock-theme-label" data-i="dock.theme">主题配色</span>
+            <div class="theme-buttons">
+              <button class="theme-btn is-active" type="button" data-theme="amber" aria-pressed="true">
+                <span class="swatch swatch-amber" aria-hidden="true"></span>
+                <span data-i="theme.amber">暖阳</span>
+              </button>
+              <button class="theme-btn" type="button" data-theme="aurora" aria-pressed="false">
+                <span class="swatch swatch-aurora" aria-hidden="true"></span>
+                <span data-i="theme.aurora">冷青</span>
+              </button>
+              <button class="theme-btn" type="button" data-theme="ember" aria-pressed="false">
+                <span class="swatch swatch-ember" aria-hidden="true"></span>
+                <span data-i="theme.ember">绯红</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dock-actions">
+            <button class="dock-btn" id="btn-reset" type="button" data-i="dock.reset">重置</button>
+            <button class="dock-btn" id="btn-random" type="button" data-i="dock.randomize">随机</button>
+            <button class="dock-btn dock-btn-accent" id="btn-snapshot" type="button" data-i="dock.snapshot">快照 PNG</button>
+          </div>
+
+          <p class="sr-only" id="dock-status" role="status" aria-live="polite"></p>
+          <p class="sr-only" id="snapshot-status" role="status" aria-live="polite"></p>
+        </aside>
+      </section>
+
+      <section class="sunny-docs" id="docs" aria-labelledby="docs-title">
+        <div class="docs-inner">
+          <header class="docs-head">
+            <p class="docs-eyebrow" data-i="docs.eyebrow">产品文档</p>
+            <h2 class="docs-title" id="docs-title" data-i="docs.title">让 Sunny 接手你的日常</h2>
+          </header>
+
+          <div class="docs-intro">
+            <h3 data-i="docs.introTitle">住进你电脑里的 AI Agent</h3>
+            <p data-i="docs.intro1">Sunny 常驻在你的终端与会话窗口里，理解当前仓库、运行环境和你的工作习惯。你描述目标，它拆解步骤、执行命令、验证结果，并记得上一次做到哪里。</p>
+            <p data-i="docs.intro2">它不替你拍板，而是把可验证的结果放到你面前：改动的文件、通过的测试、导出的产物，以及一条可追溯的执行记录。</p>
+          </div>
+
+          <div class="docs-quick">
+            <h3 data-i="docs.quickTitle">快速开始</h3>
+            <ol class="quick-steps">
+              <li>
+                <h4 data-i="docs.step1Title">安装</h4>
+                <p data-i="docs.step1">运行 npm install -g @ali/sunny，把 Sunny 装进你的开发机。</p>
+              </li>
+              <li>
+                <h4 data-i="docs.step2Title">进入项目</h4>
+                <p data-i="docs.step2">在仓库根目录启动 sunny，它会读取项目结构与常用脚本。</p>
+              </li>
+              <li>
+                <h4 data-i="docs.step3Title">描述任务</h4>
+                <p data-i="docs.step3">用自然语言说明目标、约束和验收方式，必要时附上日志或截图。</p>
+              </li>
+              <li>
+                <h4 data-i="docs.step4Title">审阅结果</h4>
+                <p data-i="docs.step4">查看改动与测试输出，满意就合并，不满意就继续对话迭代。</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="docs-caps">
+            <h3 data-i="docs.capsTitle">六项核心能力</h3>
+            <div class="cap-grid">
+              <article class="cap-card">
+                <span class="cap-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h9M4 17h6"></path><circle cx="18" cy="16" r="3"></circle><path d="M18 13v-2"></path></svg>
+                </span>
+                <h4 data-i="cap.debug.title">排查线上问题</h4>
+                <p data-i="cap.debug.desc">读取日志与报警，定位可疑变更，给出复现路径与修复建议。</p>
+              </article>
+              <article class="cap-card">
+                <span class="cap-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l-5 7 5 7M16 5l5 7-5 7"></path><path d="M13 4l-2 16"></path></svg>
+                </span>
+                <h4 data-i="cap.code.title">写代码、跑测试</h4>
+                <p data-i="cap.code.desc">在真实仓库里改代码、补测试、跑通构建，交付可评审的提交。</p>
+              </article>
+              <article class="cap-card">
+                <span class="cap-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+                </span>
+                <h4 data-i="cap.deck.title">做 PPT、写汇报</h4>
+                <p data-i="cap.deck.desc">把零散材料整理成结构清晰的演示文稿与周报摘要。</p>
+              </article>
+              <article class="cap-card">
+                <span class="cap-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-7 9"></path></svg>
+                </span>
+                <h4 data-i="cap.media.title">生图、修图、剪视频</h4>
+                <p data-i="cap.media.desc">根据描述产出素材，批量处理图片，拼接与修剪视频片段。</p>
+              </article>
+              <article class="cap-card">
+                <span class="cap-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg>
+                </span>
+                <h4 data-i="cap.docs.title">填申请、整理文档</h4>
+                <p data-i="cap.docs.desc">按模板填写表单，汇总合同与会议记录，输出统一格式文档。</p>
+              </article>
+              <article class="cap-card">
+                <span class="cap-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.2-4.2"></path></svg>
+                </span>
+                <h4 data-i="cap.research.title">检索学习、做规划</h4>
+                <p data-i="cap.research.desc">跨来源检索资料，提炼要点，排出可执行的学习与项目计划。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="docs-shortcuts">
+            <h3 data-i="shortcuts.title">会话快捷键</h3>
+            <table class="shortcut-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i="shortcuts.key">快捷键</th>
+                  <th scope="col" data-i="shortcuts.action">动作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd></td><td data-i="sc.invoke">唤起 Sunny 会话</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td data-i="sc.interrupt">中断当前任务</td></tr>
+                <tr><td><kbd>Space</kbd></td><td data-i="sc.pause">暂停 / 继续输出</td></tr>
+                <tr><td><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>H</kbd></td><td data-i="sc.history">调出历史任务</td></tr>
+                <tr><td><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd></td><td data-i="sc.send">发送任务</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sunny-footer">
+      <div class="footer-inner">
+        <p class="footer-tagline" data-i="footer.tagline">Sunny — 统统交给我。</p>
+        <p class="footer-note" data-i="footer.note">演示页面：安装次数为模拟数据，影片为本地占位资源，未接入真实后端。</p>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="film-dialog" id="film-dialog" aria-labelledby="film-title">
+    <div class="film-shell">
+      <button class="film-close" id="film-close" type="button" aria-label="关闭影片" data-i-aria="film.close">×</button>
+      <div class="film-frame">
+        <img class="film-poster" src="assets/img/sunny-poster.svg" alt="" width="1280" height="720">
+        <span class="film-duration" data-i="film.duration">02:14</span>
+        <span class="film-badge" data-i="film.placeholderTitle">概念片占位</span>
+      </div>
+      <div class="film-body">
+        <h2 class="film-title" id="film-title" data-i="film.title">Sunny 概念片</h2>
+        <p class="film-note" data-i="film.placeholder">正式影片上线后将在此播放本地资源。当前为占位画面，不包含真实视频内容。</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
