@@ -23,8 +23,8 @@ for (const page of PAGES) {
     assert.match(html, /<main id="main">/);
     assert.match(html, /<footer class="site-footer">/);
     assert.match(html, /<nav class="site-nav" aria-label="主导航">/);
-    assert.match(html, /<link rel="stylesheet" href="\/assets\/css\/styles\.css">/);
-    assert.match(html, /<script src="\/assets\/js\/main\.js" defer><\/script>/);
+    assert.match(html, /<link rel="stylesheet" href="assets\/css\/styles\.css">/);
+    assert.match(html, /<script src="assets\/js\/main\.js" defer><\/script>/);
     assert.match(html, /<meta name="description" content="[^"]+">/);
     assert.match(html, /<title>[^<]+<\/title>/);
 
@@ -36,13 +36,23 @@ for (const page of PAGES) {
       assert.ok(currentCount >= 1, `${page} 应标记当前页`);
     }
 
-    for (const href of ['/', '/about', '/company', '/contact']) {
+    for (const href of ['./', 'about', 'company', 'contact']) {
       assert.ok(html.includes(`href="${href}"`), `${page} 导航应包含 ${href}`);
     }
 
     assert.doesNotMatch(html, /(?:src|href)="https?:\/\//, `${page} 不应引用外部资源`);
   });
 }
+
+test('页面引用可随部署子路径重定位的相对路径', () => {
+  for (const page of PAGES) {
+    const html = read(page);
+    assert.doesNotMatch(html, /(?:href|src|action)="\//, `${page} 不得使用根绝对引用`);
+    for (const match of html.matchAll(/(?:href|src)="(assets\/[^"]+)"/g)) {
+      assert.ok(fs.existsSync(path.join(ROOT, match[1])), `${page} 引用的 ${match[1]} 应存在`);
+    }
+  }
+});
 
 test('首页包含 Organization JSON-LD 与动画数据钩子', () => {
   const html = read('index.html');
@@ -55,7 +65,7 @@ test('首页包含 Organization JSON-LD 与动画数据钩子', () => {
 
 test('联系页包含可提交表单与无障碍状态区', () => {
   const html = read('contact.html');
-  assert.match(html, /<form id="contact-form"[^>]*method="post"[^>]*action="\/api\/contact"/);
+  assert.match(html, /<form id="contact-form"[^>]*method="post"[^>]*action="api\/contact"/);
   for (const field of ['name', 'email', 'company', 'message']) {
     assert.match(html, new RegExp(`<(?:input|textarea)[^>]*id="${field}"`));
     assert.match(html, new RegExp(`<label for="${field}">`));
@@ -69,7 +79,7 @@ test('404 页面带 noindex 与返回入口', () => {
   const html = read('404.html');
   assert.match(html, /<meta name="robots" content="noindex">/);
   assert.match(html, /class="not-found-code"/);
-  assert.match(html, /href="\/">返回首页/);
+  assert.match(html, /href="\.\/">返回首页/);
 });
 
 test('样式包含响应式、全屏菜单与动效降级', () => {
@@ -87,7 +97,7 @@ test('脚本实现增量动画、菜单与表单提交且尊重降级', () => {
   assert.match(js, /prefers-reduced-motion/);
   assert.match(js, /IntersectionObserver/);
   assert.match(js, /showModal\(\)/);
-  assert.match(js, /fetch\('\/api\/contact'/);
+  assert.match(js, /fetch\('api\/contact'/);
   assert.match(js, /matchMedia\('\(pointer: fine\)'\)/);
 });
 
