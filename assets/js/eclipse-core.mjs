@@ -368,3 +368,63 @@ export function evaluateScene({
   });
   return { positions, phase, solar, lunar };
 }
+
+/**
+ * 三体包围球：以日地连线中点为球心，覆盖太阳、地球、月球三者。
+ * 供相机取景计算可视范围，避免任一成员被视口或常驻面板裁切。
+ */
+export function systemBoundingSphere(positions, radii = DEFAULT_SCENE) {
+  const sunRadius = radii.sunRadius ?? DEFAULT_SCENE.sunRadius;
+  const earthRadius = radii.earthRadius ?? DEFAULT_SCENE.earthRadius;
+  const moonRadius = radii.moonRadius ?? DEFAULT_SCENE.moonRadius;
+  const sun = positions.sun || [0, 0, 0];
+  const earth = positions.earth;
+  const moon = positions.moon;
+  const center = [
+    (sun[0] + earth[0]) / 2,
+    (sun[1] + earth[1]) / 2,
+    (sun[2] + earth[2]) / 2,
+  ];
+  let radius = length(sub(sun, center)) + sunRadius;
+  radius = Math.max(radius, length(sub(earth, center)) + earthRadius);
+  if (moon) radius = Math.max(radius, length(sub(moon, center)) + moonRadius);
+  return { center, radius };
+}
+
+/**
+ * 使半径为 radius 的包围球完整落入视锥所需的最小相机距离。
+ * 同时约束垂直与水平方向，取较小的半视角作为限制，再乘以安全系数。
+ */
+export function fitCameraDistance(radius, vFovDeg, aspect, padding = 1) {
+  const vHalf = degToRad(vFovDeg) / 2;
+  const hHalf = Math.atan(Math.tan(vHalf) * Math.max(aspect, EPS));
+  const half = Math.min(vHalf, hHalf);
+  return (radius / Math.sin(half)) * padding;
+}
+
+/**
+ * 可视舞台矩形：桌面端扣除右侧常驻控制台保留区后的有效画面区域。
+ */
+export function stageRect(width, height, reserveRight = 0) {
+  const reserve = Math.max(reserveRight, 0);
+  const w = Math.max(width - reserve, 1);
+  return {
+    x: 0,
+    y: 0,
+    width: w,
+    height,
+    right: w,
+    bottom: height,
+    aspect: w / height,
+    reserveRight: reserve,
+  };
+}
+
+/**
+ * 世界空间半径在屏幕上的像素半径（透视投影近似）。
+ */
+export function projectedRadiusPx(worldRadius, distance, viewportHeight, vFovDeg) {
+  if (distance <= 0) return 0;
+  const vHalf = degToRad(vFovDeg) / 2;
+  return (worldRadius / distance) * (viewportHeight / 2) / Math.tan(vHalf);
+}

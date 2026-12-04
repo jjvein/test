@@ -29,6 +29,16 @@ const DPR_CAP = 2;
 const UP = new THREE.Vector3(0, 1, 0);
 const CIRCLE_NORMAL = new THREE.Vector3(0, 0, 1);
 
+// 与 CSS 断点保持一致：>900px 时控制台常驻右侧，需要为其保留可视区域。
+const DESKTOP_MIN_WIDTH = 901;
+const CONSOLE_RESERVE = 350;
+const FRAMING_PADDING = 1.08;
+const BODY_RADII = {
+  sunRadius: Astro.DEFAULT_SCENE.sunRadius,
+  earthRadius: Astro.DEFAULT_SCENE.earthRadius,
+  moonRadius: Astro.DEFAULT_SCENE.moonRadius,
+};
+
 const state = {
   playing: true,
   timeSpeed: 0.35,
@@ -796,9 +806,44 @@ function boot(contextInfo) {
     updateLabels(evaluation);
   }
 
-  function framingScale() {
+  function isDesktopLayout() {
+    return window.innerWidth >= DESKTOP_MIN_WIDTH;
+  }
+
+  function stageMetrics() {
+    const width = Math.max(window.innerWidth, 320);
+    const height = Math.max(window.innerHeight, 320);
+    return Astro.stageRect(width, height, isDesktopLayout() ? CONSOLE_RESERVE : 0);
+  }
+
+  // 桌面端把投影中心左移到“扣除控制台后”的舞台中心，避免天体落到右侧面板下方。
+  function applyViewOffset() {
+    if (!camera) return;
+    const width = Math.max(window.innerWidth, 320);
+    const height = Math.max(window.innerHeight, 320);
+    if (isDesktopLayout()) {
+      camera.setViewOffset(width, height, CONSOLE_RESERVE / 2, 0, width, height);
+    } else {
+      camera.clearViewOffset();
+    }
+    camera.updateProjectionMatrix();
+  }
+
+  function portraitScale() {
     if (!camera || camera.aspect >= 0.95) return 1;
     return Math.min(2.2, 1 + (0.95 - camera.aspect) * 2.2);
+  }
+
+  function systemShot(evaluation) {
+    const sphere = Astro.systemBoundingSphere(evaluation.positions, BODY_RADII);
+    const stage = stageMetrics();
+    const distance = Astro.fitCameraDistance(
+      sphere.radius,
+      camera.fov,
+      stage.aspect,
+      FRAMING_PADDING,
+    );
+    return { center: sphere.center, distance };
   }
 
   function followTarget(evaluation) {
@@ -846,13 +891,25 @@ function boot(contextInfo) {
     rafId = requestAnimationFrame(loop);
   }
 
+  function refitSystem() {
+    if (!camera || !controls || !currentEval || state.follow !== 'system') return;
+    const shot = systemShot(currentEval);
+    const dir = camera.position.clone().sub(controls.target);
+    if (dir.lengthSq() < 1e-6) return;
+    dir.normalize();
+    controls.target.set(shot.center[0], shot.center[1], shot.center[2]);
+    camera.position.copy(controls.target).add(dir.multiplyScalar(shot.distance));
+    controls.update();
+  }
+
   function resize() {
     const width = Math.max(window.innerWidth, 320);
     const height = Math.max(window.innerHeight, 320);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DPR_CAP));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.updateProjectionMatrix();
+    applyViewOffset();
+    refitSystem();
   }
 
   function setPreset(name) {
@@ -877,16 +934,28 @@ function boot(contextInfo) {
       thetaM0: state.thetaM0,
       inclinationDeg: state.inclinationDeg,
     });
-    const target = followTarget(evaluation);
-    const offset = state.cameraOffset;
-    const scale = framingScale();
-    camera.position.set(
-      target[0] + offset[0] * scale,
-      target[1] + offset[1] * scale,
-      target[2] + offset[2] * scale,
-    );
-    controls.target.set(target[0], target[1], target[2]);
-    followPrev.set(target[0], target[1], target[2]);
+    if (preset.follow === 'system') {
+      const shot = systemShot(evaluation);
+      const direction = new THREE.Vector3(...preset.cameraOffset).normalize();
+      camera.position.set(
+        shot.center[0] + direction.x * shot.distance,
+        shot.center[1] + direction.y * shot.distance,
+        shot.center[2] + direction.z * shot.distance,
+      );
+      controls.target.set(shot.center[0], shot.center[1], shot.center[2]);
+      followPrev.set(shot.center[0], shot.center[1], shot.center[2]);
+    } else {
+      const target = followTarget(evaluation);
+      const offset = state.cameraOffset;
+      const scale = portraitScale();
+      camera.position.set(
+        target[0] + offset[0] * scale,
+        target[1] + offset[1] * scale,
+        target[2] + offset[2] * scale,
+      );
+      controls.target.set(target[0], target[1], target[2]);
+      followPrev.set(target[0], target[1], target[2]);
+    }
     followInit = true;
     controls.update();
 
@@ -902,6 +971,7 @@ function boot(contextInfo) {
     if (button) {
       button.textContent = playing ? '暂停' : '播放';
       button.setAttribute('aria-pressed', String(!playing));
+      button.setAttribute('aria-label', playing ? '暂停演示' : '播放演示');
     }
   }
 
@@ -955,12 +1025,8 @@ function boot(contextInfo) {
     state.timeSpeed = Math.round((0.05 + rand() * 0.6) * 100) / 100;
     state.spinMultiplier = Math.round((0.4 + rand() * 3.2) * 10) / 10;
     state.simDays = 0;
-    state.follow = 'earth';
-    state.cameraOffset = [
-      (rand() > 0.5 ? 1 : -1) * (18 + rand() * 20),
-      22 + rand() * 22,
-      42 + rand() * 30,
-    ];
+    state.follow = 'system';
+    state.cameraOffset = [...Astro.PRESETS.panorama.cameraOffset];
     state.preset = 'panorama';
     document.querySelectorAll('[data-preset]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.preset === 'panorama'));
@@ -980,15 +1046,20 @@ function boot(contextInfo) {
       thetaM0: state.thetaM0,
       inclinationDeg: state.inclinationDeg,
     });
-    const target = evaluation.positions.earth;
-    const scale = framingScale();
+    const shot = systemShot(evaluation);
+    const direction = new THREE.Vector3(
+      (rand() > 0.5 ? 1 : -1) * (0.2 + rand() * 0.5),
+      0.35 + rand() * 0.3,
+      0.9 + rand() * 0.3,
+    ).normalize();
+    const distance = shot.distance * (0.95 + rand() * 0.3);
     camera.position.set(
-      target[0] + state.cameraOffset[0] * scale,
-      target[1] + state.cameraOffset[1] * scale,
-      target[2] + state.cameraOffset[2] * scale,
+      shot.center[0] + direction.x * distance,
+      shot.center[1] + direction.y * distance,
+      shot.center[2] + direction.z * distance,
     );
-    controls.target.set(target[0], target[1], target[2]);
-    followPrev.set(target[0], target[1], target[2]);
+    controls.target.set(shot.center[0], shot.center[1], shot.center[2]);
+    followPrev.set(shot.center[0], shot.center[1], shot.center[2]);
     followInit = true;
     controls.update();
   }
@@ -1168,6 +1239,44 @@ function boot(contextInfo) {
       };
     },
     getPositions: () => (currentEval ? JSON.parse(JSON.stringify(currentEval.positions)) : null),
+    getStageRect: () => stageMetrics(),
+    getScreenPositions: () => {
+      if (!camera || !currentEval) return null;
+      camera.updateMatrixWorld();
+      const width = Math.max(window.innerWidth, 320);
+      const height = Math.max(window.innerHeight, 320);
+      const toScreen = (pos) => {
+        const vec = new THREE.Vector3(pos[0], pos[1], pos[2]).project(camera);
+        return {
+          x: (vec.x * 0.5 + 0.5) * width,
+          y: (-vec.y * 0.5 + 0.5) * height,
+        };
+      };
+      const radiusPx = (worldRadius, pos) => {
+        const distance = camera.position.distanceTo(new THREE.Vector3(pos[0], pos[1], pos[2]));
+        return Astro.projectedRadiusPx(worldRadius, distance, height, camera.fov);
+      };
+      const positions = currentEval.positions;
+      return {
+        width,
+        height,
+        stage: stageMetrics(),
+        bodies: {
+          sun: {
+            ...toScreen(positions.sun),
+            radius: radiusPx(Astro.DEFAULT_SCENE.sunRadius, positions.sun),
+          },
+          earth: {
+            ...toScreen(positions.earth),
+            radius: radiusPx(Astro.DEFAULT_SCENE.earthRadius, positions.earth),
+          },
+          moon: {
+            ...toScreen(positions.moon),
+            radius: radiusPx(Astro.DEFAULT_SCENE.moonRadius, positions.moon),
+          },
+        },
+      };
+    },
     getCamera: () => ({
       distance: camera ? camera.position.distanceTo(controls.target) : 0,
       position: camera ? camera.position.toArray() : null,

@@ -88,3 +88,4 @@ PLAYWRIGHT_MODULE=/path/to/playwright node scripts/verify-eclipse.cjs
 - `dome.py`、`Dockerfile` 保持原样，未引入任何第三方运行时库
 - 返工：页面资源与站内链接由根绝对路径改为相对路径，修复 GitHub Pages `/test/` 子路径部署下 CSS/JS/图标 404 的问题
 - 新增蚀象仪 ECLIPSARIUM：`/eclipse` 页面、`eclipse-core.mjs` 天文几何、本地 three.js、服务端路由与 4 组自动化测试；既有页面、`dome.py` 与联系接口未变
+- 返工（评审 R1–R3）：桌面取景按扣除右侧控制台后的可视舞台计算（`setViewOffset` + 包围球自适应距离，`resize` 重算），修复 1280×800 初始全景地球被面板遮挡；E2E 改为屏幕投影可见性/遮挡/多视口与返回链接命中断言；「返回澄屿科技」移至左上区域并提升层级

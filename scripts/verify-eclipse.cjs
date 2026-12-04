@@ -89,6 +89,85 @@ function distance(a, b) {
   return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 }
 
+function circleRectOverlap(circle, rect) {
+  const nearestX = Math.min(Math.max(circle.x, rect.x), rect.right);
+  const nearestY = Math.min(Math.max(circle.y, rect.y), rect.bottom);
+  return Math.hypot(circle.x - nearestX, circle.y - nearestY) < circle.radius;
+}
+
+async function waitScreenPositions(page) {
+  return poll(
+    () => page.evaluate(() => window.__eclipse.getScreenPositions()),
+    Boolean,
+  );
+}
+
+// 断言日/地/月三体整圆位于“扣除控制台后”的可视舞台内，且地球圆盘不被面板遮挡。
+async function checkPanoramaVisible(page, label) {
+  const data = await page.evaluate(() => {
+    const panel = document.getElementById('console').getBoundingClientRect();
+    return {
+      screen: window.__eclipse.getScreenPositions(),
+      panel: {
+        x: panel.x,
+        y: panel.y,
+        right: panel.right,
+        bottom: panel.bottom,
+        width: panel.width,
+        height: panel.height,
+      },
+    };
+  });
+  const { screen, panel } = data;
+  if (!screen) {
+    check(false, `${label}：无法获取屏幕坐标`);
+    return;
+  }
+  const stage = screen.stage;
+  const margin = 8;
+  for (const key of ['sun', 'earth', 'moon']) {
+    const body = screen.bodies[key];
+    const inside =
+      body.x - body.radius >= stage.x + margin &&
+      body.x + body.radius <= stage.right - margin &&
+      body.y - body.radius >= stage.y + margin &&
+      body.y + body.radius <= stage.bottom - margin;
+    check(
+      inside,
+      `${label}：${key} 整圆位于可视舞台内（x=${body.x.toFixed(1)}, y=${body.y.toFixed(1)}, r=${body.radius.toFixed(1)}）`,
+    );
+  }
+  check(
+    !circleRectOverlap(screen.bodies.earth, panel),
+    `${label}：地球圆盘与控制台无重叠`,
+  );
+}
+
+// 断言桌面返回链接可见、命中自身且不与控制台重叠。
+async function checkBackHome(page, label) {
+  const info = await page.evaluate(() => {
+    const link = document.querySelector('.back-home');
+    const rect = link.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    const panel = document.getElementById('console').getBoundingClientRect();
+    const overlapsPanel = !(
+      rect.right <= panel.x ||
+      rect.x >= panel.right ||
+      rect.bottom <= panel.y ||
+      rect.y >= panel.bottom
+    );
+    return {
+      visible: rect.width > 0 && rect.height > 0,
+      hitIsLink: hit === link || link.contains(hit),
+      hitTag: hit ? `${hit.tagName}.${typeof hit.className === 'string' ? hit.className : ''}` : 'null',
+      overlapsPanel,
+    };
+  });
+  check(info.visible, `${label}：返回链接可见`);
+  check(info.hitIsLink, `${label}：返回链接命中自身（命中 ${info.hitTag}）`);
+  check(!info.overlapsPanel, `${label}：返回链接不与控制台重叠`);
+}
+
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -129,10 +208,15 @@ async function main() {
     check(hudPhase && hudPhase !== '—', `HUD 月相已填充：${hudPhase}`);
 
     console.log('预设：全景');
+    await waitScreenPositions(page);
+    await checkPanoramaVisible(page, '初始加载 1280x800');
+    await checkBackHome(page, '1280x800');
+    await page.screenshot({ path: path.join(OUT_DIR, 'eclipse-panorama-1280x800.png') });
     await page.click('[data-preset="panorama"]');
     await settle(page);
+    await checkPanoramaVisible(page, '全景预设 1280x800');
     const panoramaCam = await page.evaluate(() => window.__eclipse.getCamera());
-    check(panoramaCam.distance > 60, '全景预设镜头可同时容纳日地月');
+    check(panoramaCam.distance > 60, '全景预设镜头距离足够容纳三体');
     await page.screenshot({ path: path.join(OUT_DIR, 'eclipse-panorama.png') });
 
     console.log('预设：日食');
@@ -273,6 +357,30 @@ async function main() {
     check(requestFailures.length === 0, `无资源加载失败${requestFailures.length ? `：${requestFailures.join(' | ')}` : ''}`);
 
     await context.close();
+
+    console.log('多视口全景可见性');
+    const viewports = [
+      { width: 1440, height: 900, checkVisibility: true },
+      { width: 1920, height: 1080, checkVisibility: false },
+    ];
+    for (const size of viewports) {
+      const viewportContext = await browser.newContext({
+        viewport: { width: size.width, height: size.height },
+      });
+      const viewportPage = await viewportContext.newPage();
+      await viewportPage.goto(`${baseUrl}/eclipse`, { waitUntil: 'load' });
+      await waitReady(viewportPage);
+      await waitScreenPositions(viewportPage);
+      const label = `${size.width}x${size.height}`;
+      if (size.checkVisibility) {
+        await checkPanoramaVisible(viewportPage, `初始加载 ${label}`);
+      }
+      await checkBackHome(viewportPage, label);
+      await viewportPage.screenshot({
+        path: path.join(OUT_DIR, `eclipse-panorama-${label}.png`),
+      });
+      await viewportContext.close();
+    }
 
     console.log('移动端控制台');
     const mobileContext = await browser.newContext({

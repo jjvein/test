@@ -93,8 +93,8 @@ body.eclipse-page {
 .back-home {
   position: absolute;
   top: 16px;
-  right: 16px;
-  z-index: 12;
+  left: 16px;
+  z-index: 13;
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -115,7 +115,7 @@ body.eclipse-page {
 
 .hud {
   position: absolute;
-  top: 16px;
+  top: 62px;
   left: 16px;
   z-index: 12;
   display: flex;
@@ -510,11 +510,11 @@ a:focus-visible {
 
   .back-home {
     top: 12px;
-    right: 12px;
+    left: 12px;
   }
 
   .hud {
-    top: 12px;
+    top: 56px;
     left: 12px;
     right: 76px;
     max-width: none;
