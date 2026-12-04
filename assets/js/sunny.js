@@ -243,7 +243,12 @@
 
     function enableFallback() {
       document.body.classList.add('sunny--no-webgl');
-      if (els.snapshotBtn) els.snapshotBtn.disabled = true;
+      Object.values(sliders).forEach((pair) => {
+        if (pair.input) pair.input.disabled = true;
+      });
+      [els.snapshotBtn, els.resetBtn, els.randomBtn].forEach((button) => {
+        if (button) button.disabled = true;
+      });
       if (els.dockStatus) els.dockStatus.textContent = t('dock.webglOff');
       if (els.hudParticles) els.hudParticles.textContent = '—';
       if (els.hudOrbits) els.hudOrbits.textContent = '—';
@@ -268,7 +273,11 @@
       } else {
         scene.start();
       }
-      window.addEventListener('resize', () => scene && scene.ok && scene.resize(), { passive: true });
+      window.addEventListener('resize', () => {
+        if (!scene || !scene.ok) return;
+        scene.resize();
+        if (!scene.running) scene.renderOnce();
+      }, { passive: true });
     }
 
     async function legacyCopy(text) {

@@ -305,23 +305,14 @@ ul {
 }
 
 .sunny-fallback {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
   display: none;
-  place-items: center;
-  padding: 32px;
-  background:
-    radial-gradient(circle at 50% 40%, rgba(255, 179, 71, 0.18) 0%, transparent 55%),
-    radial-gradient(1px 1px at 18% 30%, #ffe7c2 0 1px, transparent 1px),
-    radial-gradient(1px 1px at 72% 22%, #ffe7c2 0 1px, transparent 1px),
-    radial-gradient(1.5px 1.5px at 40% 68%, #ffd9a0 0 1px, transparent 1px),
-    radial-gradient(1px 1px at 84% 74%, #ffd9a0 0 1px, transparent 1px),
-    linear-gradient(180deg, #0c0817 0%, #06050d 100%);
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 560px);
 }
 
 body.sunny--no-webgl .sunny-fallback {
-  display: grid;
+  display: block;
 }
 
 body.sunny--no-webgl #sunny-canvas {

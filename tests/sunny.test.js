@@ -124,11 +124,9 @@ test('HUD 格式化：任务时间、指针、粒子数与轨道数', () => {
   assert.equal(Core.formatParticleCount(30000, 'en'), '30,000');
   assert.equal(Core.formatInstallCount(12846, 'zh'), '12,846');
 
-  const tilted = Core.orbitCount(0);
-  const flat = Core.orbitCount(1.2);
-  assert.ok(tilted >= flat, '轨道数应随倾角增大不增');
-  assert.ok(flat >= 3);
-  assert.equal(Core.orbitCount(undefined), Core.orbitCount(Core.RANGES.inclination.default));
+  assert.equal(Core.orbitCount(0), 7);
+  assert.equal(Core.orbitCount(1.2), 7);
+  assert.equal(Core.orbitCount(undefined), 7);
 });
 
 test('复制反馈状态机在成功、失败与复位之间迁移', () => {
@@ -180,7 +178,7 @@ test('sunny.html 具备完整语义结构、i18n 钩子与无障碍属性', () =
   const html = read('sunny.html');
   assert.match(html, /^<!DOCTYPE html>/i);
   assert.match(html, /<html lang="zh-CN"/);
-  assert.match(html, /<a class="skip-link" href="#main">/);
+  assert.match(html, /<a class="skip-link" data-i="skip" href="#main">/);
   assert.match(html, /<main id="main">/);
   assert.match(html, /<canvas id="sunny-canvas"[^>]*role="img"[^>]*data-i-aria="hero\.canvasAlt"/);
   assert.match(html, /<dialog[^>]*id="film-dialog"/);
@@ -231,6 +229,21 @@ test('sunny.js 实现剪贴板、模态、降级与 reduced-motion', () => {
   assert.match(js, /prefers-reduced-motion/);
   assert.match(js, /aria-valuetext/);
   assert.match(js, /snapshotFilename/);
+});
+
+test('WebGL 降级提示位于英雄区流内，且降级态禁用粒子控件并重绘静态画面', () => {
+  const html = read('sunny.html');
+  const canvasIndex = html.indexOf('id="sunny-canvas"');
+  const stageClose = html.indexOf('</div>', canvasIndex);
+  const fallbackIndex = html.indexOf('class="sunny-fallback"');
+  const heroInnerIndex = html.indexOf('class="sunny-hero-inner"');
+  assert.ok(canvasIndex > -1 && stageClose > -1 && fallbackIndex > stageClose, '降级提示应移出背景 stage');
+  assert.ok(fallbackIndex < heroInnerIndex, '降级提示应位于英雄内容之前');
+
+  const js = read('assets/js/sunny.js');
+  assert.match(js, /if \(!scene\.running\) scene\.renderOnce\(\);/);
+  assert.match(js, /pair\.input\.disabled = true/);
+  assert.match(js, /button\) button\.disabled = true/);
 });
 
 test('package.json 保持零依赖且脚本不变', () => {

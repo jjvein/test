@@ -19,7 +19,7 @@
     </div>
   </noscript>
 
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" data-i="skip" href="#main">跳到主要内容</a>
 
   <div class="sunny-shell">
     <header class="sunny-header">
@@ -53,16 +53,17 @@
           <div class="sunny-corona" aria-hidden="true"></div>
           <div class="sunny-glow" aria-hidden="true"></div>
           <canvas id="sunny-canvas" role="img" aria-label="可交互的 WebGL 粒子恒星背景：粒子沿轨道环绕中心运动，并受指针力影响" data-i-aria="hero.canvasAlt"></canvas>
-          <div class="sunny-fallback">
-            <div class="sunny-fallback-card">
-              <span class="fallback-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                  <path d="M3 12h4l2.5 6L14 6l2.5 6H21"></path>
-                </svg>
-              </span>
-              <p class="fallback-title" data-i="fallback.title">当前环境无法启用 WebGL</p>
-              <p class="fallback-desc" data-i="fallback.desc">已切换为静态星空渐变背景，页面其余功能仍可正常使用。</p>
-            </div>
+        </div>
+
+        <div class="sunny-fallback">
+          <div class="sunny-fallback-card">
+            <span class="fallback-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M3 12h4l2.5 6L14 6l2.5 6H21"></path>
+              </svg>
+            </span>
+            <p class="fallback-title" data-i="fallback.title">当前环境无法启用 WebGL</p>
+            <p class="fallback-desc" data-i="fallback.desc">已切换为静态星空渐变背景，页面其余功能仍可正常使用。</p>
           </div>
         </div>
 

@@ -59,7 +59,7 @@
       'dock.snapshotError': '快照导出失败',
       'dock.resetDone': '参数已重置',
       'dock.randomized': '已生成新的随机参数',
-      'dock.webglOff': 'WebGL 不可用，控制坞已停用',
+      'dock.webglOff': 'WebGL 不可用，粒子调节已停用',
       'film.title': 'Sunny 概念片',
       'film.duration': '02:14',
       'film.close': '关闭影片',
@@ -165,7 +165,7 @@
       'dock.snapshotError': 'Snapshot export failed',
       'dock.resetDone': 'Parameters reset',
       'dock.randomized': 'Randomized a new preset',
-      'dock.webglOff': 'WebGL unavailable — dock disabled',
+      'dock.webglOff': 'WebGL unavailable — particle controls disabled',
       'film.title': 'Sunny concept film',
       'film.duration': '02:14',
       'film.close': 'Close film',
@@ -387,9 +387,10 @@
     return String(count).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
-  function orbitCount(inclination) {
-    const tilt = clampRange('inclination', inclination);
-    return Math.max(3, Math.round(3 + (RANGES.inclination.max - tilt) * 6));
+  const ORBIT_BANDS = 7;
+
+  function orbitCount() {
+    return ORBIT_BANDS;
   }
 
   function copyFeedbackReducer(state, event) {
