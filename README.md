@@ -32,21 +32,44 @@ npm test           # Node 20 内置测试运行器，零依赖
 ├── company.html           # 公司介绍：概况、业务版图、历程、办公地点
 ├── contact.html           # 联系我们：联系表单与联系信息
 ├── 404.html               # 未知路径兜底页
+├── helios.html            # HELIOS 太阳表面观测台（独立 WebGL 页面）
 ├── assets/
 │   ├── css/styles.css     # 设计令牌、布局、组件、响应式与动效降级
+│   ├── css/helios.css     # 观测台专用样式（面板、控制坞、降级、响应式）
 │   ├── js/main.js         # 滚动进度、入场、计数、视差、菜单、表单
+│   ├── js/helios-core.js  # 观测台纯逻辑（分级、日志、坐标、参数）可单测
+│   ├── js/helios-shaders.js # 太阳渲染 GLSL 源码
+│   ├── js/helios.js       # WebGL 渲染与交互控制器
 │   └── img/               # 本地 SVG 品牌标记与 favicon
 ├── data/                  # 运行期写入 inquiries.jsonl（已 gitignore）
-└── tests/                 # server / contact / static 三组 node:test
+└── tests/                 # server / contact / static / helios 四组 node:test + e2e
 ```
 
 ## 服务器与接口
 
-- 干净 URL：`/`、`/about`、`/company`、`/contact`；`/about.html`、`/about/` 会 301 到 `/about`
+- 干净 URL：`/`、`/about`、`/company`、`/contact`、`/helios`；`/about.html`、`/about/` 会 301 到 `/about`（`/helios` 同理）
 - `GET /healthz` → `200 {"status":"ok","uptime":...}`
 - `POST /api/contact` → 校验 `name`、`email`、`message`（必填）与 `company`（选填），限制请求体 32KB 与单 IP 频率，成功后追加写入 `data/inquiries.jsonl`
 - 安全响应头：CSP、`X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy`、`Permissions-Policy` 等
 - 静态资源长缓存并带 ETag；HTML 不缓存；未知路径返回 404 页面
+
+## HELIOS 太阳表面观测台
+
+独立页面 `/helios`（亦可直接访问 `helios.html`），原生 WebGL 片元着色器实时模拟太阳，不依赖任何第三方运行时库，不影响品牌官网既有页面。
+
+- 渲染：程序化球面、Voronoi 米粒组织、固定活动区黑子（本影/半影/纤维）、临边昏暗、日冕光晕、耀斑爆发、星野与暗角
+- 观测波段：白光 5772K（琥珀）、Hα 6563Å（橙红）、EUV 171Å（青绿）、X 射线（蓝）
+- 画质档位：流畅 / 标准 / 极致（渲染分辨率与采样细节）
+- 交互：拖拽旋转（带惯性）、滚轮缩放、点击日面触发耀斑并分级（C/M/X）记入日志
+- 控制坞：7 个滑杆、波段与画质下拉、触发耀斑 / 暂停 / 重置 / 随机 / 快照 PNG
+- 工程质量：桌面/平板/手机断点、控制坞横滑、`prefers-reduced-motion` 降级、WebGL 不可用时静态太阳降级、noscript 提示、aria 与 focus-visible
+
+真实浏览器验收（需本机 Chromium 与离线可用的 playwright-core）：
+
+```bash
+npm install --offline --no-save playwright-core
+npm run test:e2e            # 可附加证据输出目录：npm run test:e2e -- <dir>
+```
 
 ## 部署路径兼容
 

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HELIOS · 太阳表面观测台 | 澄屿科技 CHENGYU</title>
+  <meta name="description" content="HELIOS 太阳表面观测台：原生 WebGL 程序化实时模拟米粒组织、黑子、耀斑与日冕，支持白光、Hα、EUV 与 X 射线四个观测波段。">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/helios.css">
+  <script src="assets/js/helios-core.js" defer></script>
+  <script src="assets/js/helios-shaders.js" defer></script>
+  <script src="assets/js/helios.js" defer></script>
+</head>
+<body data-app="helios">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="helios-app">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="返回澄屿科技 CHENGYU 首页">
+        <img class="brand-mark" src="assets/img/logo-mark.svg" alt="" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">HELIOS</span>
+          <span class="brand-sub">太阳表面观测台</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button id="sound-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="声音开关">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path>
+            <path class="sound-wave" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+          <span class="icon-btn-label">声音</span>
+        </button>
+        <button id="fullscreen-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="全屏切换">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="icon-btn-label">全屏</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <canvas id="helios-canvas" tabindex="0" role="img"
+        aria-label="实时渲染的太阳表面：可见米粒组织、黑子与日冕。使用拖拽旋转、滚轮缩放、点击触发耀斑。"></canvas>
+
+      <div id="webgl-fallback" class="webgl-fallback" hidden>
+        <div class="fallback-sun" aria-hidden="true"></div>
+        <div class="fallback-copy">
+          <h1>HELIOS · 太阳表面观测台</h1>
+          <p>当前浏览器或设备未启用 WebGL，已切换为静态太阳视图。请更换支持 WebGL 的浏览器以体验实时观测。</p>
+        </div>
+      </div>
+
+      <aside class="telemetry" aria-label="太阳遥测面板">
+        <div class="panel-head">
+          <h2>太阳遥测</h2>
+          <span class="panel-tag">LIVE</span>
+        </div>
+        <dl class="telemetry-grid">
+          <div><dt>光球温度</dt><dd id="telemetry-temperature">5772 K</dd></div>
+          <div><dt>米粒组织</dt><dd id="telemetry-granules">—</dd></div>
+          <div><dt>自转周期</dt><dd id="telemetry-rotation">—</dd></div>
+          <div><dt>视场缩放</dt><dd id="telemetry-zoom">—</dd></div>
+          <div><dt>观测波段</dt><dd id="telemetry-band">—</dd></div>
+        </dl>
+        <div class="activity">
+          <span class="activity-light" id="activity-light" aria-hidden="true"></span>
+          <span>活动状态：<strong id="telemetry-activity">平静</strong></span>
+        </div>
+        <h3 class="log-title">耀斑日志</h3>
+        <ul id="flare-log" class="flare-log" aria-live="polite" aria-label="耀斑日志"></ul>
+        <p id="flare-log-empty" class="flare-log-empty">暂无耀斑记录</p>
+      </aside>
+
+      <div class="hud" aria-label="任务状态">
+        <span id="hud-time">T+00:00:00</span>
+        <span id="hud-coords">0.0°N 0.0°E</span>
+      </div>
+
+      <p class="hint">拖拽旋转 · 滚轮缩放 · 点击日面触发耀斑</p>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="dock" aria-label="控制坞">
+      <div class="dock-scroll">
+        <div class="dock-group dock-sliders">
+          <label class="slider">
+            <span class="slider-label">米粒尺度</span>
+            <input id="param-granuleScale" type="range" min="0.5" max="2" step="0.01" value="1" data-param="granuleScale">
+            <output for="param-granuleScale" id="out-granuleScale">1.00</output>
+          </label>
+          <label class="slider">
+            <span class="slider-label">对流强度</span>
+            <input id="param-convection" type="range" min="0" max="1" step="0.01" value="0.55" data-param="convection">
+            <output for="param-convection" id="out-convection">0.55</output>
+          </label>
+          <label class="slider">
+            <span class="slider-label">黑子数量</span>
+            <input id="param-spotCount" type="range" min="1" max="5" step="1" value="3" data-param="spotCount">
+            <output for="param-spotCount" id="out-spotCount">3</output>
+          </label>
+          <label class="slider">
+            <span class="slider-label">自转速度</span>
+            <input id="param-rotation" type="range" min="0" max="1" step="0.01" value="0.35" data-param="rotation">
+            <output for="param-rotation" id="out-rotation">0.35</output>
+          </label>
+          <label class="slider">
+            <span class="slider-label">临边昏暗</span>
+            <input id="param-limbDarkening" type="range" min="0" max="1" step="0.01" value="0.65" data-param="limbDarkening">
+            <output for="param-limbDarkening" id="out-limbDarkening">0.65</output>
+          </label>
+          <label class="slider">
+            <span class="slider-label">日冕强度</span>
+            <input id="param-corona" type="range" min="0" max="1" step="0.01" value="0.55" data-param="corona">
+            <output for="param-corona" id="out-corona">0.55</output>
+          </label>
+          <label class="slider">
+            <span class="slider-label">耀斑活动</span>
+            <input id="param-flareActivity" type="range" min="0" max="1" step="0.01" value="0.4" data-param="flareActivity">
+            <output for="param-flareActivity" id="out-flareActivity">0.40</output>
+          </label>
+        </div>
+
+        <div class="dock-group dock-selects">
+          <label class="select">
+            <span class="slider-label">观测波段</span>
+            <select id="band-select">
+              <option value="white">白光 5772K</option>
+              <option value="halpha">Hα 6563Å</option>
+              <option value="euv">EUV 171Å</option>
+              <option value="xray">X 射线</option>
+            </select>
+          </label>
+          <label class="select">
+            <span class="slider-label">画质档位</span>
+            <select id="quality-select">
+              <option value="smooth">流畅</option>
+              <option value="standard" selected>标准</option>
+              <option value="ultra">极致</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="dock-group dock-actions">
+          <button id="flare-button" class="dock-btn dock-btn--primary" type="button">触发耀斑</button>
+          <button id="pause-button" class="dock-btn" type="button" aria-pressed="false">暂停</button>
+          <button id="reset-button" class="dock-btn" type="button">重置</button>
+          <button id="random-button" class="dock-btn" type="button">随机</button>
+          <button id="snapshot-button" class="dock-btn" type="button">快照</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">HELIOS 观测台需要启用 JavaScript 与 WebGL 才能运行。请在浏览器设置中开启后重新载入页面。</div>
+  </noscript>
+</body>
+</html>
