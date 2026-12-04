@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蚀象仪 ECLIPSARIUM · 日地月三维演示 | 澄屿科技</title>
+  <meta name="description" content="蚀象仪 ECLIPSARIUM：用 Three.js 构建的日地月三维天文演示，实时呈现日全食、月全食、血月、晨昏线与月相。">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/eclipse.css">
+</head>
+<body class="eclipse-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <main id="main" class="stage">
+    <h1 class="visually-hidden">蚀象仪三维日食演示</h1>
+
+    <canvas id="eclipse-canvas" class="stage-canvas" width="1280" height="720" tabindex="0" aria-label="日地月三维演示场景：太阳、地球、月球及其轨道，可拖拽旋转、滚轮缩放">您的浏览器不支持 canvas，无法显示三维演示。</canvas>
+
+    <p class="visually-hidden" id="scene-description">三维场景包含发光的太阳、自转的地球与绕地公转的月球。顶部状态栏实时显示月相、日食与月食状态，可通过控制台切换预设、调整时间与轨道参数。</p>
+
+    <div class="body-labels" data-label-layer aria-hidden="true">
+      <span class="body-label body-label-sun" data-label="sun">太阳</span>
+      <span class="body-label body-label-earth" data-label="earth">地球</span>
+      <span class="body-label body-label-moon" data-label="moon">月球</span>
+    </div>
+
+    <a class="back-home" href="./">← 返回澄屿科技</a>
+
+    <header class="hud" aria-label="实时状态">
+      <div class="hud-brand">
+        <span class="hud-brand-la">ECLIPSARIUM</span>
+        <span class="hud-brand-cn">蚀象仪</span>
+      </div>
+      <div class="hud-status" role="status" aria-live="polite" aria-atomic="true">
+        <div class="hud-item">
+          <span class="hud-key">月相</span>
+          <strong class="hud-val" data-hud="phase">—</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-key">日食</span>
+          <strong class="hud-val" data-hud="solar">—</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-key">月食</span>
+          <strong class="hud-val" data-hud="lunar">—</strong>
+        </div>
+      </div>
+      <div class="hud-time" data-hud="time" aria-hidden="true">第 0.0 天</div>
+    </header>
+
+    <p class="stage-hint" aria-hidden="true">拖拽旋转 · 滚轮缩放 · 方向键微调 · 双击重置视角</p>
+
+    <button class="console-toggle" type="button" aria-expanded="false" aria-controls="console">控制台</button>
+
+    <aside id="console" class="console" aria-label="演示控制台">
+      <div class="console-head">
+        <h2 class="console-title">演示控制台</h2>
+        <button class="console-close" type="button" aria-label="收起控制台">×</button>
+      </div>
+
+      <fieldset class="control-group">
+        <legend>演示预设</legend>
+        <div class="preset-row" role="group" aria-label="演示场景预设">
+          <button class="preset-btn" type="button" data-preset="panorama" aria-pressed="true">全景漫游</button>
+          <button class="preset-btn" type="button" data-preset="solar" aria-pressed="false">日食</button>
+          <button class="preset-btn" type="button" data-preset="lunar" aria-pressed="false">月食</button>
+          <button class="preset-btn" type="button" data-preset="terminator" aria-pressed="false">晨昏线</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>时间与运动</legend>
+        <label class="control-row" for="time-speed">
+          <span class="control-label">时间流速 <em>天/秒</em></span>
+          <output class="control-out" for="time-speed" data-out="time-speed">0.35</output>
+        </label>
+        <input id="time-speed" class="control-range" type="range" min="0" max="2" step="0.05" value="0.35">
+
+        <label class="control-row" for="spin-multiplier">
+          <span class="control-label">地球自转倍率</span>
+          <output class="control-out" for="spin-multiplier" data-out="spin-multiplier">1.0</output>
+        </label>
+        <input id="spin-multiplier" class="control-range" type="range" min="0" max="8" step="0.1" value="1">
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>轨道几何</legend>
+        <label class="control-row" for="inclination">
+          <span class="control-label">月球轨道倾角 <em>度</em></span>
+          <output class="control-out" for="inclination" data-out="inclination">5.1</output>
+        </label>
+        <input id="inclination" class="control-range" type="range" min="0" max="25" step="0.1" value="5.1">
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>光影</legend>
+        <label class="control-row" for="sun-brightness">
+          <span class="control-label">太阳亮度</span>
+          <output class="control-out" for="sun-brightness" data-out="sun-brightness">1.60</output>
+        </label>
+        <input id="sun-brightness" class="control-range" type="range" min="0.4" max="3" step="0.05" value="1.6">
+
+        <label class="control-row" for="glow-intensity">
+          <span class="control-label">辉光强度</span>
+          <output class="control-out" for="glow-intensity" data-out="glow-intensity">0.80</output>
+        </label>
+        <input id="glow-intensity" class="control-range" type="range" min="0" max="2" step="0.05" value="0.8">
+
+        <label class="control-row" for="terminator-width">
+          <span class="control-label">晨昏线宽度</span>
+          <output class="control-out" for="terminator-width" data-out="terminator-width">0.08</output>
+        </label>
+        <input id="terminator-width" class="control-range" type="range" min="0.01" max="0.4" step="0.01" value="0.08">
+
+        <label class="control-row" for="cloud-opacity">
+          <span class="control-label">云层透明度</span>
+          <output class="control-out" for="cloud-opacity" data-out="cloud-opacity">0.45</output>
+        </label>
+        <input id="cloud-opacity" class="control-range" type="range" min="0" max="1" step="0.05" value="0.45">
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>显示开关</legend>
+        <label class="check-row"><input id="toggle-terminator" type="checkbox" checked> 晨昏线高亮</label>
+        <label class="check-row"><input id="toggle-orbits" type="checkbox" checked> 轨道线</label>
+        <label class="check-row"><input id="toggle-labels" type="checkbox" checked> 天体标签</label>
+        <label class="check-row"><input id="toggle-atmosphere" type="checkbox" checked> 大气辉光</label>
+        <label class="check-row"><input id="toggle-clouds" type="checkbox" checked> 云层</label>
+        <label class="check-row"><input id="toggle-umbra" type="checkbox"> 本影锥</label>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>操作</legend>
+        <div class="action-grid">
+          <button id="action-toggle-play" class="action-btn" type="button" aria-pressed="false">暂停</button>
+          <button id="action-reset" class="action-btn" type="button">重置</button>
+          <button id="action-random" class="action-btn" type="button">随机</button>
+          <button id="action-export" class="action-btn" type="button">导出 PNG</button>
+        </div>
+      </fieldset>
+    </aside>
+
+    <div class="fallback" data-fallback hidden role="alert">
+      <h2>无法启动三维演示</h2>
+      <p>当前浏览器未启用 WebGL 或显卡不可用，蚀象仪需要 WebGL 渲染三维场景。</p>
+      <p class="fallback-hint">请尝试更新浏览器、启用硬件加速，或改用支持 WebGL 的设备访问。</p>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/eclipse.js"></script>
+</body>
+</html>
