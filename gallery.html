@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>效果画廊 · 澄屿科技 CHENGYU</title>
+  <meta name="description" content="澄屿科技效果画廊：集中浏览品牌官网、HELIOS 太阳观测台、Sunny 产品落地页与蚀象仪 ECLIPSARIUM，一键进入各演示。">
+  <meta name="theme-color" content="#c9f24d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/gallery.css">
+  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/gallery.js"></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="澄屿科技 CHENGYU 首页">
+        <img class="brand-mark" src="assets/img/logo-mark.svg" alt="" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">CHENGYU</span>
+          <span class="brand-cn">澄屿科技</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="./">首页</a></li>
+          <li><a href="about">关于我们</a></li>
+          <li><a href="company">公司介绍</a></li>
+          <li><a href="gallery" aria-current="page">效果画廊</a></li>
+          <li><a href="contact">联系我们</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-small header-cta" href="contact">开始合作</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="打开导航菜单">
+        <span class="menu-toggle-line"></span>
+        <span class="menu-toggle-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog id="site-menu" class="site-menu" aria-label="移动端导航">
+    <div class="site-menu-head">
+      <span class="brand-name">CHENGYU</span>
+      <button class="menu-close" type="button" aria-label="关闭导航菜单">×</button>
+    </div>
+    <nav aria-label="移动端主导航">
+      <ul class="site-menu-nav">
+        <li><a href="./">首页</a></li>
+        <li><a href="about">关于我们</a></li>
+        <li><a href="company">公司介绍</a></li>
+        <li><a href="gallery" aria-current="page">效果画廊</a></li>
+        <li><a href="contact">联系我们</a></li>
+      </ul>
+    </nav>
+    <div class="site-menu-foot">
+      <p>上海市徐汇区澄屿大道 88 号 12 层</p>
+      <p><a href="mailto:hello@chengyu.example.com">hello@chengyu.example.com</a></p>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <section class="gallery-hero" aria-labelledby="gallery-title">
+      <div class="container">
+        <p class="eyebrow">效果画廊</p>
+        <h1 id="gallery-title">每一个效果，<br>都是一座<span class="highlight">可抵达</span>的岛</h1>
+        <p class="gallery-lede">把分散的演示作品收进同一座画廊：品牌官网、太阳观测台、产品落地页与日食模拟。清单由数据驱动，新作品只需追加一条记录，无需改动画廊结构。</p>
+        <p class="gallery-status" id="gallery-status" role="status" aria-live="polite">正在加载效果清单…</p>
+      </div>
+    </section>
+
+    <section class="section gallery-section" aria-labelledby="gallery-grid-title">
+      <div class="container">
+        <h2 id="gallery-grid-title" class="visually-hidden">效果列表</h2>
+
+        <div class="gallery-filters" id="gallery-filters" hidden>
+          <div class="filter-row">
+            <span class="filter-label" id="filter-category-label">分类</span>
+            <div class="filter-chips" id="gallery-categories" role="group" aria-labelledby="filter-category-label"></div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label" id="filter-tag-label">标签</span>
+            <div class="filter-chips" id="gallery-tag-filters" role="group" aria-labelledby="filter-tag-label"></div>
+          </div>
+        </div>
+
+        <div class="gallery-empty" id="gallery-empty" hidden></div>
+
+        <div class="gallery-load-error" id="gallery-load-error" hidden>
+          <h3>效果清单加载失败</h3>
+          <p>请检查网络后重试；你也可以直接访问下方各效果页面。</p>
+          <button class="btn btn-ghost" id="gallery-retry" type="button">重新加载</button>
+        </div>
+
+        <ul class="gallery-grid" id="gallery-grid" aria-label="效果列表"></ul>
+
+        <noscript>
+          <div class="gallery-noscript">
+            <h2>画廊需要 JavaScript 渲染</h2>
+            <p>当前浏览器未启用 JavaScript，效果清单无法加载。你可以直接访问这些作品：</p>
+            <ul>
+              <li><a href="index.html">澄屿科技品牌官网</a></li>
+              <li><a href="helios.html">HELIOS 太阳表面观测台</a></li>
+              <li><a href="sunny.html">Sunny AI Agent 产品落地页</a></li>
+              <li><a href="eclipse.html">蚀象仪 ECLIPSARIUM</a></li>
+            </ul>
+          </div>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="澄屿科技 CHENGYU 首页">
+          <img class="brand-mark" src="assets/img/logo-mark.svg" alt="" width="42" height="42">
+          <span class="brand-text">
+            <span class="brand-name">CHENGYU</span>
+            <span class="brand-cn">澄屿科技</span>
+          </span>
+        </a>
+        <p>把复杂的数字世界，变成清晰可抵达的岛屿。品牌、产品与工程，一体化交付。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <h2 class="footer-title">站点</h2>
+        <ul>
+          <li><a href="./">首页</a></li>
+          <li><a href="about">关于我们</a></li>
+          <li><a href="company">公司介绍</a></li>
+          <li><a href="contact">联系我们</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h2 class="footer-title">联系</h2>
+        <ul>
+          <li><a href="mailto:hello@chengyu.example.com">hello@chengyu.example.com</a></li>
+          <li>400-820-0000</li>
+          <li>上海市徐汇区澄屿大道 88 号 12 层</li>
+          <li>周一至周五 9:30 – 18:30</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 澄屿科技 CHENGYU. 保留所有权利。</p>
+      <p>沪ICP备00000000号-1</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Sunny AI Agent 产品落地页缩略图">
+  <defs>
+    <radialGradient id="glow" cx="62%" cy="40%" r="55%">
+      <stop offset="0" stop-color="#c9f24d" stop-opacity="0.7"/>
+      <stop offset="0.55" stop-color="#a6d92c" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#0a0c12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="#0a0c12"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <g fill="#f5f2e9">
+    <circle cx="402" cy="150" r="3"/>
+    <circle cx="452" cy="98" r="2"/>
+    <circle cx="500" cy="176" r="2.6"/>
+    <circle cx="536" cy="120" r="1.8"/>
+    <circle cx="560" cy="212" r="2.2"/>
+    <circle cx="466" cy="238" r="1.6"/>
+    <circle cx="590" cy="86" r="1.4"/>
+    <circle cx="420" cy="288" r="2"/>
+    <circle cx="612" cy="300" r="2.4"/>
+  </g>
+  <g stroke="#c9f24d" fill="none" opacity="0.45">
+    <path d="M420 170C470 120 520 130 574 96" stroke-width="1.4"/>
+    <path d="M430 208C486 196 524 220 588 200" stroke-width="1.2"/>
+  </g>
+  <circle cx="470" cy="168" r="74" fill="none" stroke="#c9f24d" stroke-width="2" opacity="0.65"/>
+  <circle cx="470" cy="168" r="46" fill="#c9f24d" opacity="0.9"/>
+  <circle cx="470" cy="168" r="46" fill="#f5f2e9" opacity="0.25"/>
+  <rect x="52" y="96" width="176" height="20" rx="10" fill="#f5f2e9"/>
+  <rect x="52" y="136" width="122" height="10" rx="5" fill="#8c9384"/>
+  <rect x="52" y="158" width="148" height="10" rx="5" fill="#8c9384"/>
+  <rect x="52" y="204" width="120" height="36" rx="18" fill="#c9f24d"/>
+  <rect x="64" y="217" width="96" height="10" rx="5" fill="#10130e"/>
+  <text x="52" y="316" fill="#c9f24d" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="6">SUNNY / AI AGENT</text>
+</svg>

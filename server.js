@@ -14,6 +14,7 @@ const PAGE_ROUTES = new Map([
   ['/sunny', 'sunny.html'],
   ['/helios', 'helios.html'],
   ['/eclipse', 'eclipse.html'],
+  ['/gallery', 'gallery.html'],
 ]);
 
 const HTML_REDIRECTS = new Map([
@@ -24,6 +25,7 @@ const HTML_REDIRECTS = new Map([
   ['/sunny.html', '/sunny'],
   ['/helios.html', '/helios'],
   ['/eclipse.html', '/eclipse'],
+  ['/gallery.html', '/gallery'],
 ]);
 
 const MIME_TYPES = Object.freeze({
@@ -171,7 +173,9 @@ async function handleGet(req, res, pathname, config) {
       sendJson(res, 400, { ok: false, error: 'bad_path' });
       return;
     }
-    const served = await serveFile(req, res, target, { immutable: true });
+    // 画廊清单需要随新增条目及时生效，不能沿用 assets 的 immutable 长缓存。
+    const immutable = pathname !== '/assets/data/gallery.json';
+    const served = await serveFile(req, res, target, { immutable });
     if (!served) await sendNotFound(res, config);
     return;
   }
