@@ -12,6 +12,7 @@ const PAGE_ROUTES = new Map([
   ['/company', 'company.html'],
   ['/contact', 'contact.html'],
   ['/sunny', 'sunny.html'],
+  ['/helios', 'helios.html'],
 ]);
 
 const HTML_REDIRECTS = new Map([
@@ -20,6 +21,7 @@ const HTML_REDIRECTS = new Map([
   ['/company.html', '/company'],
   ['/contact.html', '/contact'],
   ['/sunny.html', '/sunny'],
+  ['/helios.html', '/helios'],
 ]);
 
 const MIME_TYPES = Object.freeze({
