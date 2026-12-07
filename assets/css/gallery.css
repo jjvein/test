@@ -1,0 +1,356 @@
+/* ==========================================================================
+   效果画廊 · 数据驱动作品汇总
+   复用 styles.css 设计令牌；独立网格、筛选、空态与降级样式
+   ========================================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+.gallery-hero {
+  padding: clamp(40px, 6vw, 84px) 0 clamp(20px, 3vw, 36px);
+}
+
+.gallery-hero h1 {
+  max-width: 20em;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+}
+
+.gallery-lede {
+  max-width: 62ch;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+}
+
+.gallery-status {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.gallery-section {
+  padding-top: clamp(4px, 1.2vw, 16px);
+  padding-bottom: var(--section-space);
+}
+
+/* ---------- 筛选 ---------- */
+
+.gallery-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.filter-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-chip {
+  padding: 7px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.filter-chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- 网格与卡片 ---------- */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.gallery-card-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.gallery-card-inner:hover {
+  transform: translateY(-6px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-card:focus-within .gallery-card-inner {
+  border-color: var(--accent-strong);
+}
+
+.gallery-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent-soft), var(--paper));
+}
+
+.gallery-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.gallery-card-inner:hover .gallery-thumb img {
+  transform: scale(1.04);
+}
+
+.gallery-thumb.is-broken img {
+  display: none;
+}
+
+.gallery-thumb-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(201, 242, 77, 0.5), transparent 55%),
+    linear-gradient(135deg, var(--accent-soft), var(--paper));
+  color: var(--ink);
+  font-size: 2.4rem;
+  font-weight: 800;
+}
+
+.gallery-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 19, 14, 0.82);
+  color: var(--paper);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(4px);
+}
+
+.gallery-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 22px;
+}
+
+.gallery-card-title {
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.gallery-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gallery-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius-lg);
+}
+
+.gallery-card-title a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-strong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.gallery-summary {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.gallery-tags {
+  margin-top: 2px;
+}
+
+.gallery-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.gallery-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gallery-arrow {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.gallery-card-inner:hover .gallery-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- 空态 / 错误 / noscript ---------- */
+
+.gallery-empty,
+.gallery-load-error,
+.gallery-noscript {
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 253, 247, 0.6);
+  text-align: center;
+}
+
+.gallery-empty-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gallery-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  font-size: 1.5rem;
+}
+
+.gallery-empty h3,
+.gallery-load-error h3,
+.gallery-noscript h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.gallery-empty p,
+.gallery-load-error p,
+.gallery-noscript p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.gallery-empty .btn,
+.gallery-load-error .btn {
+  margin-top: 10px;
+}
+
+.gallery-noscript {
+  margin-top: 24px;
+  text-align: left;
+}
+
+.gallery-noscript ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.gallery-noscript a {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+/* ---------- 响应式与动效降级 ---------- */
+
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-filters {
+    padding: 16px;
+  }
+
+  .gallery-card-foot {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card-inner,
+  .gallery-thumb img,
+  .filter-chip,
+  .gallery-arrow {
+    transition: none;
+  }
+
+  .gallery-card-inner:hover {
+    transform: none;
+  }
+
+  .gallery-card-inner:hover .gallery-thumb img,
+  .gallery-card-inner:hover .gallery-arrow {
+    transform: none;
+  }
+}

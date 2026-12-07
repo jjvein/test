@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "brand-site",
+      "title": "澄屿科技品牌官网",
+      "summary": "以品牌策略、产品设计与工程交付为支点的响应式企业官网，四页面完整叙事与可用联系表单。",
+      "category": "官网",
+      "tags": ["响应式", "品牌设计"],
+      "path": "index.html",
+      "thumbnail": "assets/img/gallery/brand-site.svg",
+      "tech": ["HTML", "CSS", "原生 JS"]
+    },
+    {
+      "id": "helios",
+      "title": "HELIOS 太阳表面观测台",
+      "summary": "原生 WebGL 程序化太阳，实时模拟米粒组织、固定黑子、临边昏暗与耀斑爆发。",
+      "category": "WebGL",
+      "tags": ["WebGL", "着色器", "天文"],
+      "path": "helios.html",
+      "thumbnail": "assets/img/gallery/helios.svg",
+      "tech": ["原生 WebGL", "GLSL"]
+    },
+    {
+      "id": "sunny",
+      "title": "Sunny AI Agent 产品落地页",
+      "summary": "WebGL 粒子恒星背景与产品叙事结合的 AI Agent 落地页，兼顾降级与动效可读性。",
+      "category": "产品页",
+      "tags": ["WebGL", "粒子", "产品设计"],
+      "path": "sunny.html",
+      "thumbnail": "assets/img/gallery/sunny.svg",
+      "tech": ["WebGL", "原生 JS"]
+    },
+    {
+      "id": "eclipse",
+      "title": "蚀象仪 ECLIPSARIUM",
+      "summary": "Three.js 驱动日地月实时几何，完整呈现日食本影与月食血月的天文演示。",
+      "category": "Three.js",
+      "tags": ["Three.js", "天文", "交互"],
+      "path": "eclipse.html",
+      "thumbnail": "assets/img/gallery/eclipse.svg",
+      "tech": ["Three.js", "WebGL"]
+    }
+  ]
+}
