@@ -275,7 +275,7 @@ async function main() {
       await emptyContext.close();
     }
 
-    // ---------- 可扩展性：临时追加第 5 条 ----------
+    // ---------- 可扩展性：临时追加第 7 条 ----------
     console.log('\n[可扩展性：追加清单记录]');
     const original = fs.readFileSync(DATA_FILE, 'utf8');
     const extraContext = await browser.newContext({ viewport: { width: 1280, height: 800 } });

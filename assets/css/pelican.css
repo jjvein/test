@@ -175,6 +175,15 @@
   }
 }
 
+@keyframes pelican-wing-sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
 .pelican-art .wheel {
   transform-box: view-box;
   animation: pelican-wheel-spin 1.4s linear infinite;
@@ -254,6 +263,12 @@
   animation: pelican-cloud-drift 9s ease-in-out infinite alternate;
 }
 
+.pelican-art .pelican-wing {
+  transform-box: view-box;
+  transform-origin: 300px 178px;
+  animation: pelican-wing-sway 3.6s ease-in-out infinite alternate;
+}
+
 /* 手动暂停：按钮切换 .is-paused，仅暂停、不移除动画 */
 .pelican-art.is-paused .wheel,
 .pelican-art.is-paused .crank,
@@ -262,6 +277,7 @@
 .pelican-art.is-paused .leg,
 .pelican-art.is-paused .pelican-head,
 .pelican-art.is-paused .pelican-pouch,
+.pelican-art.is-paused .pelican-wing,
 .pelican-art.is-paused .pelican-speed,
 .pelican-art.is-paused .pelican-ground,
 .pelican-art.is-paused .pelican-clouds {
@@ -277,6 +293,7 @@
   .pelican-art .leg,
   .pelican-art .pelican-head,
   .pelican-art .pelican-pouch,
+  .pelican-art .pelican-wing,
   .pelican-art .pelican-speed,
   .pelican-art .pelican-ground,
   .pelican-art .pelican-clouds {
@@ -292,6 +309,7 @@
 .pelican-art.is-playing .leg,
 .pelican-art.is-playing .pelican-head,
 .pelican-art.is-playing .pelican-pouch,
+.pelican-art.is-playing .pelican-wing,
 .pelican-art.is-playing .pelican-speed,
 .pelican-art.is-playing .pelican-ground,
 .pelican-art.is-playing .pelican-clouds {
@@ -325,6 +343,11 @@
 
   .pelican-art.is-playing .pelican-pouch {
     animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .pelican-art.is-playing .pelican-wing {
+    animation-duration: 3.6s !important;
     animation-iteration-count: infinite !important;
   }
 

@@ -13,7 +13,7 @@ function readManifest() {
   return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 }
 
-test('gallery.json 可被规范化且包含 5 个作品', async () => {
+test('gallery.json 可被规范化且包含 6 个作品', async () => {
   const core = await corePromise;
   const raw = readManifest();
   const { items, issues } = core.normalizeManifest(raw);

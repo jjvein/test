@@ -137,7 +137,7 @@ PLAYWRIGHT_MODULE=/path/to/playwright node scripts/verify-eclipse.cjs
 - 返工（评审 R1–R3）：桌面取景按扣除右侧控制台后的可视舞台计算（`setViewOffset` + 包围球自适应距离，`resize` 重算），修复 1280×800 初始全景地球被面板遮挡；E2E 改为屏幕投影可见性/遮挡/多视口与返回链接命中断言；「返回澄屿科技」移至左上区域并提升层级
 - 新增效果画廊：`/gallery` 页面、`assets/data/gallery.json` 数据清单、`gallery-core.mjs` 纯函数、画廊控制器与样式、4 张本地 SVG 缩略图；新增作品只需追加清单记录，服务端对清单使用 `no-cache`，品牌站导航加入入口；补充单测与 `scripts/verify-gallery.cjs` 浏览器验收
 - 修复基线遗留的 `README.md` 合并冲突标记（合并保留 helios 与 eclipse 两份目录/路由说明），属存量问题归因，非本次需求引入
-- 新增鹈鹕骑自行车 SVG 插画：`/pelican` 页面（内联手工 SVG）、`assets/css/pelican.css`、`assets/img/gallery/pelican.svg` 缩略图与 `gallery.json` 第 5 条记录；返工修复 `scripts/verify-gallery.cjs` 的条数硬编码（改为按清单长度驱动并补鹈鹕卡片断言），并同步本 README
+- 新增鹈鹕骑自行车 SVG 插画：`/pelican` 页面（内联手工 SVG）、`assets/css/pelican.css`、`assets/img/gallery/pelican.svg` 缩略图与 `gallery.json` 第 6 条记录；返工修复 `scripts/verify-gallery.cjs` 的条数硬编码（改为按清单长度驱动并补鹈鹕卡片断言），并同步本 README
 - 按验收反馈补充骑行动效：纯 CSS 实现车轮持续旋转、车身骑行起伏、双腿蹬踏、头部与喉囊轻摆、速度线后掠与云朵漂移；`prefers-reduced-motion: reduce` 时默认暂停在首帧，保持静态插画可读
 - 第二轮返工：车轮增加非对称旋转标记（亮色辐条/偏心轮毂点/气门嘴）让转动一眼可辨，新增地面参照循环后移；曲柄改为 ±18° 往复蹬踏并让踏板反向自转保持水平、蹼足随踏板移动；新增「暂停/播放动效」按钮，减少动态下默认暂停且可显式播放（覆盖 `styles.css` 全局 `!important` 的动画时长限制）
 - 合并 `origin/master` 的机械镂空腕表（工单 10008）：画廊清单 6 条、`/watch` 与 `/pelican` 路由并存，画廊 E2E 改为按清单长度驱动并同步 README

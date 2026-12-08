@@ -106,6 +106,7 @@ test('骑行场景具备真实动效（车轮/曲柄/蹬踏/地面）且车轮�
     'leg leg-rear',
     'pelican-head',
     'pelican-pouch',
+    'pelican-wing',
     'pelican-speed',
     'pelican-clouds',
     'crank',
@@ -173,6 +174,26 @@ test('骑行场景具备真实动效（车轮/曲柄/蹬踏/地面）且车轮�
     /@keyframes pelican-ground-scroll\s*{[\s\S]*?translateX\(-640px\)/,
     '地面应有循环后移动画',
   );
+
+  // 近侧翅膀独立成组并自然微动，满足「翅膀与头部自然微动」
+  assert.match(
+    html,
+    /<g class="pelican-wing">[\s\S]*?M300 178[\s\S]*?<\/g>/,
+    '翅膀应独立成组且保留原有轮廓',
+  );
+  assert.match(css, /@keyframes pelican-wing-sway\s*{[\s\S]*?rotate\(1\.5deg\)/, '翅膀应有自然微动关键帧');
+  assert.match(
+    css,
+    /\.pelican-art \.pelican-wing\s*{[^}]*transform-origin: 300px 178px[^}]*animation: pelican-wing-sway 3\.6s/,
+    '翅膀应绕肩部缓慢微动',
+  );
+  assert.match(css, /\.pelican-art\.is-paused \.pelican-wing/, '手动暂停应覆盖翅膀');
+  assert.match(css, /\.pelican-art\.is-playing \.pelican-wing/, '显式播放应覆盖翅膀');
+  assert.match(
+    css,
+    /@media \(prefers-reduced-motion: reduce\)\s*{[\s\S]*?\.pelican-art \.pelican-wing[\s\S]*?animation-play-state: paused/,
+    '减少动态偏好下翅膀应默认暂停',
+  );
 });
 
 test('动效开关与减少动态降级：默认播放、可暂停，减少动态时默认暂停且可显式播放', () => {
@@ -213,7 +234,8 @@ test('动效开关与减少动态降级：默认播放、可暂停，减少动�
   const overrideBlock = css.slice(overrideMediaIndex);
   assert.match(overrideBlock, /animation-duration: 1\.4s !important/, '车轮应恢复 1.4s 时长');
   assert.match(overrideBlock, /animation-iteration-count: infinite !important/, '应恢复无限循环');
-  for (const duration of ['0.7s', '0.9s', '2.4s', '1.6s', '1.2s', '2s', '9s']) {
+  assert.match(overrideBlock, /animation-duration: 3\.6s !important/, '翅膀应恢复 3.6s 时长');
+  for (const duration of ['0.7s', '0.9s', '2.4s', '1.6s', '1.2s', '2s', '9s', '3.6s']) {
     assert.ok(
       overrideBlock.includes(`animation-duration: ${duration} !important`),
       `显式播放应为对应分组恢复 ${duration} 时长`,
