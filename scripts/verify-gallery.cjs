@@ -20,6 +20,18 @@ const CHROMIUM_PATH =
   process.env.CHROMIUM_PATH || '/root/.cache/ms-playwright/chromium-1117/chrome-linux/chrome';
 const DATA_FILE = path.join(ROOT, 'assets/data/gallery.json');
 
+// 以清单实际长度驱动期望值，避免新增作品后浏览器 E2E 硬编码失效。
+const manifest = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+const ITEM_COUNT = manifest.items.length;
+const EXPECTED_TITLES = [
+  '澄屿科技品牌官网',
+  'HELIOS 太阳表面观测台',
+  'Sunny AI Agent 产品落地页',
+  '蚀象仪 ECLIPSARIUM',
+  '机械镂空腕表',
+  '鹈鹕骑自行车',
+];
+
 let chromium;
 try {
   ({ chromium } = require(PLAYWRIGHT_MODULE));
@@ -88,15 +100,15 @@ async function main() {
     await page.goto(`${baseUrl}/gallery`, { waitUntil: 'networkidle' });
     await waitReady(page);
 
-    check((await cardCount(page)) === 5, '桌面渲染 5 张作品卡片');
+    check((await cardCount(page)) === ITEM_COUNT, `桌面渲染 ${ITEM_COUNT} 张作品卡片`);
 
     const titles = await page.locator('.gallery-card-title').allTextContents();
-    for (const expected of ['澄屿科技品牌官网', 'HELIOS 太阳表面观测台', 'Sunny AI Agent 产品落地页', '蚀象仪 ECLIPSARIUM', '机械镂空腕表']) {
+    for (const expected of EXPECTED_TITLES) {
       check(titles.some((title) => title.includes(expected)), `卡片包含「${expected}」`);
     }
     check(
-      (await page.locator('#gallery-status').textContent()).includes('共 5 个效果'),
-      '状态区显示共 5 个效果',
+      (await page.locator('#gallery-status').textContent()).includes(`共 ${ITEM_COUNT} 个效果`),
+      `状态区显示共 ${ITEM_COUNT} 个效果`,
     );
 
     const hrefs = await page.locator('.gallery-card-link').evaluateAll((links) =>
@@ -108,6 +120,11 @@ async function main() {
       await res.arrayBuffer();
     }
 
+    const pelicanCard = page.locator('.gallery-card[data-id="pelican"]');
+    check((await pelicanCard.count()) === 1, '画廊包含「鹈鹕骑自行车」卡片');
+    const pelicanHref = await pelicanCard.locator('.gallery-card-link').getAttribute('href');
+    check(pelicanHref === 'pelican.html', `鹈鹕卡片入口为 pelican.html（${pelicanHref}）`);
+
     const visuals = await page.locator('.gallery-thumb img').evaluateAll((images) =>
       images.map((image) => ({
         lazy: image.getAttribute('loading'),
@@ -115,7 +132,7 @@ async function main() {
         loaded: image.complete && image.naturalWidth > 0,
       })),
     );
-    check(visuals.length === 5, '每张卡片都有缩略图');
+    check(visuals.length === ITEM_COUNT, '每张卡片都有缩略图');
     check(visuals.every((v) => v.lazy === 'lazy'), '缩略图使用懒加载');
     check(visuals.every((v) => v.decoded === 'async'), '缩略图异步解码');
     check(visuals.every((v) => v.loaded), '缩略图全部成功加载');
@@ -125,8 +142,8 @@ async function main() {
     await page.locator('#gallery-categories button', { hasText: 'WebGL' }).click();
     check((await cardCount(page)) === 1, '按分类 WebGL 筛选得到 1 张卡片');
     check(
-      (await page.locator('#gallery-status').textContent()).includes('显示 1 / 共 5 个效果'),
-      '筛选后状态区显示 1 / 4',
+      (await page.locator('#gallery-status').textContent()).includes(`显示 1 / 共 ${ITEM_COUNT} 个效果`),
+      `筛选后状态区显示 1 / ${ITEM_COUNT}`,
     );
 
     await page.locator('#gallery-tag-filters button', { hasText: '交互' }).click();
@@ -142,7 +159,7 @@ async function main() {
     });
 
     await page.locator('#gallery-empty [data-reset="filters"]').click();
-    check((await cardCount(page)) === 5, '重置筛选后恢复 5 张卡片');
+    check((await cardCount(page)) === ITEM_COUNT, `重置筛选后恢复 ${ITEM_COUNT} 张卡片`);
 
     await page.goto(`${baseUrl}/gallery`, { waitUntil: 'networkidle' });
     await waitReady(page);
@@ -180,7 +197,7 @@ async function main() {
     watch(mobile);
     await mobile.goto(`${baseUrl}/gallery`, { waitUntil: 'networkidle' });
     await waitReady(mobile);
-    check((await cardCount(mobile)) === 5, '移动端渲染 5 张卡片');
+    check((await cardCount(mobile)) === ITEM_COUNT, `移动端渲染 ${ITEM_COUNT} 张卡片`);
 
     const boxes = await mobile.locator('.gallery-card').evaluateAll((cards) =>
       cards.map((card) => {
@@ -189,7 +206,7 @@ async function main() {
       }),
     );
     check(
-      boxes.length === 5 && boxes.every((box) => Math.abs(box.x - boxes[0].x) < 1),
+      boxes.length === ITEM_COUNT && boxes.every((box) => Math.abs(box.x - boxes[0].x) < 1),
       '移动端卡片单列对齐',
     );
     check(boxes[1].y > boxes[0].bottom - 1, '移动端卡片纵向堆叠');
@@ -258,7 +275,7 @@ async function main() {
       await emptyContext.close();
     }
 
-    // ---------- 可扩展性：临时追加第 5 条 ----------
+    // ---------- 可扩展性：临时追加第 7 条 ----------
     console.log('\n[可扩展性：追加清单记录]');
     const original = fs.readFileSync(DATA_FILE, 'utf8');
     const extraContext = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -280,7 +297,7 @@ async function main() {
 
       await extra.goto(`${baseUrl}/gallery`, { waitUntil: 'networkidle' });
       await waitReady(extra);
-      check((await cardCount(extra)) === 6, '追加记录后刷新出现 6 张卡片');
+      check((await cardCount(extra)) === ITEM_COUNT + 1, `追加记录后刷新出现 ${ITEM_COUNT + 1} 张卡片`);
       check(
         await extra.locator('.gallery-card[data-id="e2e-temp"]').isVisible(),
         '新记录卡片可见',
@@ -299,7 +316,7 @@ async function main() {
       check(restored === original, '验收后清单已恢复原样（测试记录已移除）');
       await extra.reload({ waitUntil: 'networkidle' });
       await waitReady(extra);
-      check((await cardCount(extra)) === 5, '恢复清单后回到 5 张卡片');
+      check((await cardCount(extra)) === ITEM_COUNT, `恢复清单后回到 ${ITEM_COUNT} 张卡片`);
       await extraContext.close();
     }
 
