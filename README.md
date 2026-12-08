@@ -1,6 +1,10 @@
 # 澄屿科技 CHENGYU · 品牌官网
 
+<<<<<<< HEAD
 响应式品牌官网，包含首页、关于我们、公司介绍、联系我们四个页面，以及 HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪三维日食演示、鹈鹕骑自行车 SVG 插画与数据驱动的效果画廊，配套零第三方依赖的 Node 静态服务器、可用的联系表单接口与自动化测试。
+=======
+响应式品牌官网，包含首页、关于我们、公司介绍、联系我们四个页面，以及 HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪三维日食演示、可玩 3D 我的世界与数据驱动的效果画廊，配套零第三方依赖的 Node 静态服务器、可用的联系表单接口与自动化测试。
+>>>>>>> origin/feat/minecraft
 
 ## 快速开始
 
@@ -32,6 +36,7 @@ npm test           # Node 20 内置测试运行器，零依赖
 ├── company.html           # 公司介绍：概况、业务版图、历程、办公地点
 ├── contact.html           # 联系我们：联系表单与联系信息
 ├── eclipse.html           # 蚀象仪 ECLIPSARIUM 三维日食演示
+├── minecraft.html         # 可玩 3D 我的世界：第一人称体素世界
 ├── gallery.html           # 效果画廊：数据驱动作品汇总、筛选与跳转
 <<<<<<< HEAD
 ├── pelican.html           # 鹈鹕骑自行车 SVG 插画（手工内联 SVG）
@@ -44,6 +49,7 @@ npm test           # Node 20 内置测试运行器，零依赖
 ├── assets/
 │   ├── css/styles.css     # 设计令牌、布局、组件、响应式与动效降级
 │   ├── css/eclipse.css    # 蚀象仪深色主题、移动端控制台与降级样式
+│   ├── css/minecraft.css  # 体素世界 HUD、快捷栏、遮罩与移动端提示
 │   ├── css/gallery.css    # 画廊网格、筛选、空态与动效降级
 <<<<<<< HEAD
 │   ├── css/pelican.css    # 鹈鹕插画页布局与自适应样式
@@ -61,6 +67,8 @@ npm test           # Node 20 内置测试运行器，零依赖
 │   ├── js/helios.js       # WebGL 渲染与交互控制器
 │   ├── js/eclipse.js      # WebGL 场景、着色器、控制器与状态同步
 │   ├── js/eclipse-core.mjs# 纯函数日地月几何与日/月食判定（浏览器与测试共用）
+│   ├── js/minecraft.js    # Three.js 体素渲染、第一人称物理与方块交互
+│   ├── js/minecraft-core.mjs # 纯函数地形/世界/射线/昼夜换算（浏览器与测试共用）
 │   ├── data/gallery.json  # 效果画廊清单：新增作品只追加一条记录
 │   ├── vendor/            # 本地 three.js r160 与 OrbitControls
 │   └── img/               # 本地 SVG 品牌标记、favicon 与画廊缩略图
@@ -75,10 +83,14 @@ npm test           # Node 20 内置测试运行器，零依赖
 ## 服务器与接口
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 - 干净 URL：`/`、`/about`、`/company`、`/contact`、`/sunny`、`/helios`、`/eclipse`、`/gallery`、`/pelican`；各页 `.html` 与尾斜杠地址会 301 到对应干净 URL
 =======
 - 干净 URL：`/`、`/about`、`/company`、`/contact`、`/sunny`、`/helios`、`/eclipse`、`/gallery`、`/hexagon`；各页 `.html` 与尾斜杠地址会 301 到对应干净 URL
 >>>>>>> origin/feat/hexagon
+=======
+- 干净 URL：`/`、`/about`、`/company`、`/contact`、`/sunny`、`/helios`、`/eclipse`、`/gallery`、`/minecraft`；各页 `.html` 与尾斜杠地址会 301 到对应干净 URL
+>>>>>>> origin/feat/minecraft
 - `GET /healthz` → `200 {"status":"ok","uptime":...}`
 - `POST /api/contact` → 校验 `name`、`email`、`message`（必填）与 `company`（选填），限制请求体 32KB 与单 IP 频率，成功后追加写入 `data/inquiries.jsonl`
 - 安全响应头：CSP、`X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy`、`Permissions-Policy` 等
@@ -122,9 +134,31 @@ npm run test:e2e            # 可附加证据输出目录：npm run test:e2e -- 
 PLAYWRIGHT_MODULE=/path/to/playwright node scripts/verify-eclipse.cjs
 ```
 
+## 可玩 3D 我的世界
+
+访问 `/minecraft`：原生 Three.js 体素世界，不加载任何外部图片、模型或字体，纹理全部由 Canvas 程序化绘制。
+
+- 第一人称：Pointer Lock 鼠标转向、WASD 移动、空格跳跃、Shift 加速；重力与分轴 AABB 碰撞，不穿地、不越界
+- 方块交互：准星射线拾取，左键破坏、右键在命中面相邻空位放置；草/泥土/石头/木头/树叶/沙六种材质，数字键 1-6 或滚轮切换
+- 昼夜光影：太阳方向光随时间绕转，天空、雾、环境光与太阳光强度连续渐变；HUD 显示世界时间与相位，`T` 键或 HUD 按钮切换 ×0/×1/×4 时间流速
+- 地形：种子化 value-noise 高度图，有限 64×64 世界，分层材质（草/沙表层、三层泥土、深层石头）与确定性树木
+- 性能：按 16×16 区块合并几何并剔除隐藏面，编辑时仅重建受影响区块；移动端/无 Pointer Lock 设备显示桌面键鼠提示并保持场景渲染，WebGL 不可用时显示降级说明
+- 核心逻辑在 `assets/js/minecraft-core.mjs`，浏览器与 `tests/minecraft-core.test.js` 共用；`window.__minecraft` 暴露只读状态与测试操作供真实浏览器验收使用
+
+真实浏览器验收（headless Chromium + SwiftShader 软件 WebGL）：
+
+```bash
+npm install --offline --no-save playwright-core
+npm run test:e2e:minecraft   # 可附加证据输出目录：npm run test:e2e:minecraft -- <dir>
+```
+
 ## 效果画廊
 
+<<<<<<< HEAD
 访问 `/gallery`：以卡片网格集中展示全部效果作品，首批收录品牌官网、HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪 ECLIPSARIUM、机械镂空腕表与鹈鹕骑自行车（SVG 插画），卡片包含名称、一句话简介、分类标签、缩略图与进入入口。
+=======
+访问 `/gallery`：以卡片网格集中展示全部效果作品，首批收录品牌官网、HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪 ECLIPSARIUM 与可玩 3D 我的世界，卡片包含名称、一句话简介、分类标签、缩略图与进入入口。
+>>>>>>> origin/feat/minecraft
 
 - 清单集中在 `assets/data/gallery.json`，每条含 `id`、`title`、`summary`、`category`、`tags`、`path`、`thumbnail`、`tech`；**新增效果只需追加一条记录**（及对应页面），无需改动画廊 HTML/JS
 - 运行时读取清单渲染；支持分类与标签组合筛选，空清单或筛选无结果均有占位；缩略图懒加载，缺失或加载失败降级为程序化色块
@@ -165,6 +199,7 @@ PLAYWRIGHT_MODULE=/path/to/playwright node scripts/verify-eclipse.cjs
 - 新增效果画廊：`/gallery` 页面、`assets/data/gallery.json` 数据清单、`gallery-core.mjs` 纯函数、画廊控制器与样式、4 张本地 SVG 缩略图；新增作品只需追加清单记录，服务端对清单使用 `no-cache`，品牌站导航加入入口；补充单测与 `scripts/verify-gallery.cjs` 浏览器验收
 - 修复基线遗留的 `README.md` 合并冲突标记（合并保留 helios 与 eclipse 两份目录/路由说明），属存量问题归因，非本次需求引入
 <<<<<<< HEAD
+<<<<<<< HEAD
 - 新增鹈鹕骑自行车 SVG 插画：`/pelican` 页面（内联手工 SVG）、`assets/css/pelican.css`、`assets/img/gallery/pelican.svg` 缩略图与 `gallery.json` 第 6 条记录；返工修复 `scripts/verify-gallery.cjs` 的条数硬编码（改为按清单长度驱动并补鹈鹕卡片断言），并同步本 README
 - 按验收反馈补充骑行动效：纯 CSS 实现车轮持续旋转、车身骑行起伏、双腿蹬踏、头部与喉囊轻摆、速度线后掠与云朵漂移；`prefers-reduced-motion: reduce` 时默认暂停在首帧，保持静态插画可读
 - 第二轮返工：车轮增加非对称旋转标记（亮色辐条/偏心轮毂点/气门嘴）让转动一眼可辨，新增地面参照循环后移；曲柄改为 ±18° 往复蹬踏并让踏板反向自转保持水平、蹼足随踏板移动；新增「暂停/播放动效」按钮，减少动态下默认暂停且可显式播放（覆盖 `styles.css` 全局 `!important` 的动画时长限制）
@@ -172,3 +207,6 @@ PLAYWRIGHT_MODULE=/path/to/playwright node scripts/verify-eclipse.cjs
 =======
 - 新增旋转六边形弹球：`/hexagon` 页面、`hexagon-core.mjs` 自写物理（旋转壁相对速度碰撞 + 凸多边形硬约束）、渲染控制器与样式、本地 SVG 缩略图、`server.js` 路由与画廊清单条目；补充物理单测（含 60 秒长跑）与 `scripts/verify-hexagon.cjs` 浏览器验收；画廊 E2E 改为按清单动态计数，既有路由与页面未改动
 >>>>>>> origin/feat/hexagon
+=======
+- 新增可玩 3D 我的世界：`/minecraft` 页面、`minecraft-core.mjs` 体素/地形/射线/昼夜纯逻辑、`minecraft.js` 区块合并渲染与第一人称交互、程序化 Canvas 纹理图集、本地 SVG 缩略图、画廊「3D 游戏」条目与服务端路由；补充核心逻辑/页面/服务测试与 SwiftShader 真实浏览器验收；既有页面与画廊结构未改
+>>>>>>> origin/feat/minecraft

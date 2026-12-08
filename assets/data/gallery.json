@@ -120,6 +120,23 @@
         "原生 Canvas",
         "自写物理"
       ]
+    },
+    {
+      "id": "minecraft",
+      "title": "可玩 3D 我的世界",
+      "summary": "原生 Three.js 体素世界：第一人称探索、破坏与放置方块、程序化地形与完整昼夜光影循环。",
+      "category": "3D 游戏",
+      "tags": [
+        "Three.js",
+        "体素",
+        "第一人称"
+      ],
+      "path": "minecraft.html",
+      "thumbnail": "assets/img/gallery/minecraft.svg",
+      "tech": [
+        "Three.js",
+        "程序化纹理"
+      ]
     }
   ]
 }

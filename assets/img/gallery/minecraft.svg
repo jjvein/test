@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="可玩 3D 我的世界：体素地形与昼夜光影预览">
+  <defs>
+    <linearGradient id="mc-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12203b"/>
+      <stop offset="0.55" stop-color="#2d5a86"/>
+      <stop offset="1" stop-color="#e59a63"/>
+    </linearGradient>
+    <linearGradient id="mc-grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#79c952"/>
+      <stop offset="1" stop-color="#4d8f35"/>
+    </linearGradient>
+    <linearGradient id="mc-dirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a653a"/>
+      <stop offset="1" stop-color="#6d4424"/>
+    </linearGradient>
+    <radialGradient id="mc-sun-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe7a8" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffb35c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#mc-sky)"/>
+  <circle cx="500" cy="92" r="88" fill="url(#mc-sun-glow)"/>
+  <circle cx="500" cy="92" r="26" fill="#ffe9ad"/>
+  <circle cx="500" cy="92" r="26" fill="none" stroke="#ffcf7a" stroke-width="2" opacity="0.8"/>
+
+  <g opacity="0.85" fill="#dfe9ff">
+    <circle cx="96" cy="54" r="1.6"/>
+    <circle cx="168" cy="92" r="1.2"/>
+    <circle cx="248" cy="42" r="1.4"/>
+    <circle cx="352" cy="78" r="1.1"/>
+    <circle cx="420" cy="38" r="1.5"/>
+    <circle cx="588" cy="180" r="1.2"/>
+    <circle cx="64" cy="130" r="1.1"/>
+  </g>
+
+  <g stroke="#0d1a12" stroke-width="2" stroke-linejoin="round">
+    <polygon points="150,300 250,357 350,300 250,243" fill="url(#mc-grass)"/>
+    <polygon points="150,300 250,357 250,377 150,320" fill="url(#mc-dirt)"/>
+    <polygon points="250,357 350,300 350,320 250,377" fill="#5c3d22"/>
+
+    <polygon points="350,300 450,357 550,300 450,243" fill="url(#mc-grass)"/>
+    <polygon points="350,300 450,357 450,377 350,320" fill="url(#mc-dirt)"/>
+    <polygon points="450,357 550,300 550,320 450,377" fill="#5c3d22"/>
+
+    <polygon points="250,243 350,186 450,243 350,300" fill="#8fd96b"/>
+    <polygon points="250,243 350,300 350,320 250,263" fill="#6aa945"/>
+    <polygon points="350,300 450,243 450,263 350,320" fill="#4d8f35"/>
+
+    <polygon points="350,186 350,98 398,72 398,160" fill="#7d5834"/>
+    <polygon points="350,98 398,72 446,98 398,124" fill="#a07c4e"/>
+    <polygon points="398,72 398,160 446,134 446,98" fill="#5c3f24"/>
+
+    <polygon points="398,72 350,44 398,16 446,44" fill="#4d8f35"/>
+    <polygon points="350,44 398,16 398,-8 350,20" fill="#3d7a2e"/>
+    <polygon points="398,16 446,44 446,20 398,-8" fill="#2f6423"/>
+    <polygon points="350,44 398,72 398,48 350,20" fill="#356f27"/>
+    <polygon points="398,72 446,44 446,20 398,48" fill="#2b5a20"/>
+    <polygon points="398,16 350,44 398,72 446,44" fill="#5aa044"/>
+  </g>
+
+  <g stroke="#0d1a12" stroke-width="2" stroke-linejoin="round" opacity="0.95">
+    <polygon points="120,214 170,243 220,214 170,185" fill="#e2d59a"/>
+    <polygon points="120,214 170,243 170,253 120,224" fill="#cdbd84"/>
+    <polygon points="170,243 220,214 220,224 170,253" fill="#b3a370"/>
+  </g>
+
+  <g transform="translate(320 180)" stroke="#ffffff" stroke-width="3" opacity="0.9">
+    <line x1="-14" y1="0" x2="14" y2="0"/>
+    <line x1="0" y1="-14" x2="0" y2="14"/>
+  </g>
+
+  <g font-family="Consolas, Menlo, monospace" fill="#eaf2ff">
+    <rect x="24" y="24" width="158" height="52" rx="10" fill="rgba(8,14,24,0.65)" stroke="#7ed957" stroke-opacity="0.5"/>
+    <text x="40" y="47" font-size="16" font-weight="bold" fill="#7ed957">MINECRAFT</text>
+    <text x="40" y="65" font-size="11" fill="#9db0c7">Voxel · First-person · Day/Night</text>
+  </g>
+</svg>
