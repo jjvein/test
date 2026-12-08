@@ -1,0 +1,452 @@
+/* ==========================================================================
+   机械镂空腕表 SKELETON · 作品页
+   深色舞台 → 腕表 SVG → 机芯说明 → 响应式与动效降级
+   ========================================================================== */
+
+.watch-page {
+  background: #0b0d10;
+}
+
+.watch-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(36px, 6vw, 76px) 0 clamp(48px, 8vw, 96px);
+  background:
+    radial-gradient(90% 70% at 74% 8%, rgba(201, 242, 77, 0.09) 0%, rgba(201, 242, 77, 0) 52%),
+    radial-gradient(120% 90% at 20% 0%, #1c2228 0%, #0f1316 44%, #07090b 100%);
+  color: #ece7db;
+}
+
+.watch-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(70% 70% at 50% 40%, #000 20%, transparent 100%);
+}
+
+.watch-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+.watch-eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.watch-intro h1 {
+  margin: 0 0 18px;
+  color: #f7f3e7;
+  font-size: clamp(38px, 5.4vw, 62px);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+}
+
+.watch-title-en {
+  display: block;
+  margin-top: 12px;
+  color: #98a196;
+  font-size: 0.34em;
+  font-weight: 500;
+  letter-spacing: 0.46em;
+}
+
+.watch-lede {
+  max-width: 48ch;
+  margin: 0 0 24px;
+  color: #b5bdb2;
+  line-height: 1.85;
+}
+
+.watch-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 3vw, 32px);
+  margin: 0 0 26px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  list-style: none;
+}
+
+.watch-facts li {
+  display: grid;
+  gap: 2px;
+}
+
+.watch-facts strong {
+  color: #ead9a8;
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.watch-facts li:nth-child(2) strong {
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: #d8c894;
+}
+
+.watch-facts span {
+  color: #848d82;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.watch-clock-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 12px;
+}
+
+.watch-clock-label {
+  color: #7f887d;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+
+.watch-clock {
+  color: var(--accent);
+  font-size: clamp(26px, 3.4vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 26px rgba(201, 242, 77, 0.28);
+}
+
+.watch-note {
+  max-width: 46ch;
+  margin: 0 0 26px;
+  color: #8f988c;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.watch-actions {
+  margin: 0;
+}
+
+.watch-back {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  color: #e7e2d4;
+}
+
+.watch-back:hover,
+.watch-back:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.watch-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.watch-stage::before {
+  content: "";
+  position: absolute;
+  width: min(74%, 440px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 242, 77, 0.12) 0%, rgba(201, 242, 77, 0) 68%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.watch-svg {
+  position: relative;
+  width: min(100%, 520px);
+  height: auto;
+  filter: drop-shadow(0 36px 70px rgba(0, 0, 0, 0.62));
+}
+
+.watch-noscript {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-sm);
+  color: #b9c0b5;
+  font-size: 13px;
+}
+
+/* ---------- 腕表 SVG 细节 ---------- */
+
+.watch-stitch {
+  fill: none;
+  stroke: #9b7c4f;
+  stroke-width: 2.4;
+  stroke-dasharray: 7 7;
+  opacity: 0.55;
+}
+
+.watch-stitch-fine {
+  stroke-width: 1.2;
+  opacity: 0.34;
+}
+
+.watch-crown-line {
+  stroke: #4a4d4f;
+  stroke-width: 3;
+}
+
+.watch-tick {
+  stroke: #66705f;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.watch-tick-major {
+  stroke: #d9cba0;
+  stroke-width: 4;
+  opacity: 0.9;
+}
+
+.watch-tick-cardinal {
+  stroke: #f2e5ba;
+  stroke-width: 5.5;
+  opacity: 1;
+}
+
+.watch-gear-body {
+  fill: url(#watch-gold);
+  stroke: #5d4415;
+  stroke-width: 1.1;
+}
+
+.watch-gear-cutout {
+  fill: #0d1114;
+}
+
+.watch-gear-hub {
+  fill: url(#watch-gold);
+  stroke: #5d4415;
+  stroke-width: 1;
+}
+
+.watch-gear-pin {
+  fill: #171108;
+}
+
+.watch-movement-ring {
+  fill: none;
+  stroke: #232b31;
+  stroke-width: 1.3;
+  opacity: 0.85;
+}
+
+.watch-movement-ring-inner {
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.watch-perlage {
+  stroke: #1b2228;
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.watch-jewel {
+  fill: url(#watch-ruby);
+  stroke: #490310;
+  stroke-width: 1;
+}
+
+.watch-jewel-core {
+  fill: #ffd9df;
+  opacity: 0.92;
+}
+
+.watch-screw {
+  fill: #c9ced3;
+  stroke: #5b6166;
+  stroke-width: 1.4;
+}
+
+.watch-brand {
+  fill: #e9dcbb;
+  font-family: var(--font-sans);
+  font-size: 19px;
+  letter-spacing: 6px;
+  text-anchor: middle;
+}
+
+.watch-model {
+  fill: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 9px;
+  text-anchor: middle;
+}
+
+.watch-sub {
+  fill: #8d948a;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-anchor: middle;
+}
+
+.watch-hand-hour {
+  fill: #f6ecd2;
+  stroke: #2a2a25;
+  stroke-width: 1.2;
+}
+
+.watch-hand-minute {
+  fill: #f6ecd2;
+  stroke: #2a2a25;
+  stroke-width: 1;
+}
+
+.watch-hand-second,
+.watch-second-tip,
+.watch-second-weight {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 5px rgba(201, 242, 77, 0.55));
+}
+
+.watch-balance-rim {
+  fill: none;
+  stroke: url(#watch-steel);
+  stroke-width: 5;
+}
+
+.watch-balance-inner {
+  fill: none;
+  stroke: #6d747a;
+  stroke-width: 1.6;
+  opacity: 0.8;
+}
+
+.watch-balance-spoke {
+  stroke: #aeb5bb;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.watch-balance-jewel {
+  fill: url(#watch-ruby);
+  stroke: #490310;
+  stroke-width: 1;
+}
+
+/* ---------- 机芯说明 ---------- */
+
+.watch-detail {
+  background: var(--paper);
+}
+
+.watch-detail-title {
+  margin: 0 0 clamp(22px, 4vw, 36px);
+  color: var(--ink);
+  font-size: clamp(26px, 3.4vw, 38px);
+  letter-spacing: 0.02em;
+}
+
+.watch-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.6vw, 26px);
+}
+
+.watch-card {
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+.watch-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.watch-card h3 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.watch-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+
+.watch-card code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--ink-soft);
+  font-size: 0.92em;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 900px) {
+  .watch-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .watch-stage {
+    order: -1;
+  }
+
+  .watch-svg {
+    width: min(100%, 430px);
+  }
+
+  .watch-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .watch-lede {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .watch-facts {
+    gap: 16px 22px;
+  }
+
+  .watch-facts strong {
+    font-size: 20px;
+  }
+
+  .watch-svg {
+    width: min(100%, 360px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watch-card,
+  .watch-card:hover {
+    transform: none;
+    transition: none;
+  }
+}

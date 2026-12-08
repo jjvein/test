@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机械镂空腕表 SKELETON · 机械插画 | 澄屿科技</title>
+  <meta name="description" content="澄屿科技效果画廊机械插画：纯 SVG 绘制的镂空腕表，六个齿轮相互啮合持续转动，时/分/秒针同步本地系统真实时间。">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/watch.css">
+  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/watch.js"></script>
+</head>
+<body class="watch-page">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="澄屿科技 CHENGYU 首页">
+        <img class="brand-mark" src="assets/img/logo-mark.svg" alt="" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">CHENGYU</span>
+          <span class="brand-cn">澄屿科技</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="./">首页</a></li>
+          <li><a href="about">关于我们</a></li>
+          <li><a href="company">公司介绍</a></li>
+          <li><a href="gallery">效果画廊</a></li>
+          <li><a href="contact">联系我们</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-small header-cta" href="contact">开始合作</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="打开导航菜单">
+        <span class="menu-toggle-line"></span>
+        <span class="menu-toggle-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog id="site-menu" class="site-menu" aria-label="移动端导航">
+    <div class="site-menu-head">
+      <span class="brand-name">CHENGYU</span>
+      <button class="menu-close" type="button" aria-label="关闭导航菜单">×</button>
+    </div>
+    <nav aria-label="移动端主导航">
+      <ul class="site-menu-nav">
+        <li><a href="./">首页</a></li>
+        <li><a href="about">关于我们</a></li>
+        <li><a href="company">公司介绍</a></li>
+        <li><a href="gallery">效果画廊</a></li>
+        <li><a href="contact">联系我们</a></li>
+      </ul>
+    </nav>
+    <div class="site-menu-foot">
+      <p>上海市徐汇区澄屿大道 88 号 12 层</p>
+      <p><a href="mailto:hello@chengyu.example.com">hello@chengyu.example.com</a></p>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <section class="watch-hero" aria-labelledby="watch-title">
+      <div class="container watch-hero-inner">
+        <div class="watch-intro">
+          <p class="watch-eyebrow">机械插画 · 镂空机芯</p>
+          <h1 id="watch-title">镂空腕表 <span class="watch-title-en">SKELETON</span></h1>
+          <p class="watch-lede">表盘被整片镂空，机芯的六个齿轮沿弧线排布、两两咬合。秒轮带动整条传动链，相邻齿轮反向旋转，转速比只由齿数决定；时针、分针与秒针直接读取本地系统时间，连续推进、不靠动画记忆位置。</p>
+
+          <ul class="watch-facts" aria-label="作品参数">
+            <li><strong>6</strong><span>啮合齿轮</span></li>
+            <li><strong>48/16/36/12/30/14</strong><span>齿数序列</span></li>
+            <li><strong>0</strong><span>第三方依赖</span></li>
+          </ul>
+
+          <p class="watch-clock-row">
+            <span class="watch-clock-label">本地时间</span>
+            <time id="watch-clock" class="watch-clock" aria-live="polite">--:--:--</time>
+          </p>
+          <p class="watch-note" id="watch-note">秒针平滑推进，分针与时针随真实时间连续转动；齿轮传动由同一时间快照驱动。</p>
+
+          <p class="watch-actions">
+            <a class="btn btn-small watch-back" href="gallery">← 返回效果画廊</a>
+          </p>
+        </div>
+
+        <div class="watch-stage">
+          <svg id="watch-dial" class="watch-svg" viewBox="0 0 800 1040" role="img" aria-labelledby="watch-art-title watch-art-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="watch-art-title">机械镂空腕表：六个啮合齿轮与真实时间指针</title>
+            <desc id="watch-art-desc">深色金属表壳与皮革表带中央是镂空表盘，露出六个相互啮合的金属齿轮；时、分、秒三根指针覆盖在机芯之上，指向当前本地时间。</desc>
+
+            <defs>
+              <linearGradient id="watch-steel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f3f1ea"/>
+                <stop offset="0.32" stop-color="#b9bfc6"/>
+                <stop offset="0.55" stop-color="#7d858e"/>
+                <stop offset="0.78" stop-color="#d6dade"/>
+                <stop offset="1" stop-color="#8a9199"/>
+              </linearGradient>
+              <linearGradient id="watch-case" x1="0" y1="0" x2="0.9" y2="1">
+                <stop offset="0" stop-color="#e8e4d8"/>
+                <stop offset="0.35" stop-color="#a9a394"/>
+                <stop offset="0.62" stop-color="#6e6a5f"/>
+                <stop offset="1" stop-color="#cfc8b6"/>
+              </linearGradient>
+              <linearGradient id="watch-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f6e2a6"/>
+                <stop offset="0.35" stop-color="#d9b05c"/>
+                <stop offset="0.68" stop-color="#a97c2c"/>
+                <stop offset="1" stop-color="#e7c878"/>
+              </linearGradient>
+              <linearGradient id="watch-strap" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#20160f"/>
+                <stop offset="0.28" stop-color="#3a2a1c"/>
+                <stop offset="0.55" stop-color="#2a1d13"/>
+                <stop offset="0.8" stop-color="#43301f"/>
+                <stop offset="1" stop-color="#1d140e"/>
+              </linearGradient>
+              <radialGradient id="watch-dial-base" cx="0.38" cy="0.3" r="0.85">
+                <stop offset="0" stop-color="#1b2026"/>
+                <stop offset="0.55" stop-color="#101418"/>
+                <stop offset="1" stop-color="#07090b"/>
+              </radialGradient>
+              <radialGradient id="watch-plate" cx="0.42" cy="0.32" r="0.9">
+                <stop offset="0" stop-color="#232a30"/>
+                <stop offset="0.6" stop-color="#12171b"/>
+                <stop offset="1" stop-color="#080b0d"/>
+              </radialGradient>
+              <radialGradient id="watch-ruby" cx="0.35" cy="0.3" r="0.8">
+                <stop offset="0" stop-color="#ff9aa6"/>
+                <stop offset="0.45" stop-color="#d21f3c"/>
+                <stop offset="1" stop-color="#6c0618"/>
+              </radialGradient>
+              <radialGradient id="watch-glow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#c9f24d" stop-opacity="0.16"/>
+                <stop offset="0.7" stop-color="#c9f24d" stop-opacity="0.04"/>
+                <stop offset="1" stop-color="#c9f24d" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <g id="watch-strap">
+              <path class="watch-strap-top" d="M304 196 L292 20 Q291 0 311 0 L489 0 Q509 0 508 20 L496 196 Z" fill="url(#watch-strap)"/>
+              <path class="watch-strap-bottom" d="M304 764 L296 1018 Q295 1038 315 1038 L485 1038 Q505 1038 504 1018 L496 764 Z" fill="url(#watch-strap)"/>
+              <path class="watch-stitch" d="M318 186 L309 26 M482 186 L491 26 M318 774 L311 1012 M482 774 L489 1012"/>
+              <path class="watch-stitch watch-stitch-fine" d="M334 190 L326 22 M466 190 L474 22 M334 770 L328 1014 M466 770 L472 1014"/>
+            </g>
+
+            <g id="watch-lugs" fill="url(#watch-steel)">
+              <rect x="282" y="132" width="46" height="92" rx="20" transform="rotate(-6 305 178)"/>
+              <rect x="472" y="132" width="46" height="92" rx="20" transform="rotate(6 495 178)"/>
+              <rect x="282" y="736" width="46" height="92" rx="20" transform="rotate(6 305 782)"/>
+              <rect x="472" y="736" width="46" height="92" rx="20" transform="rotate(-6 495 782)"/>
+            </g>
+
+            <g id="watch-crown" fill="url(#watch-steel)">
+              <rect x="718" y="446" width="46" height="68" rx="10"/>
+              <path class="watch-crown-line" d="M730 452 L730 508 M740 452 L740 508 M750 452 L750 508"/>
+            </g>
+
+            <g id="watch-case">
+              <circle cx="400" cy="480" r="330" fill="url(#watch-case)"/>
+              <circle cx="400" cy="480" r="316" fill="none" stroke="url(#watch-steel)" stroke-width="24"/>
+              <circle cx="400" cy="480" r="300" fill="none" stroke="#2a2a26" stroke-width="2" opacity="0.7"/>
+              <circle cx="400" cy="480" r="286" fill="#0c0f12"/>
+              <circle cx="400" cy="480" r="238" fill="url(#watch-plate)"/>
+              <circle cx="400" cy="480" r="238" fill="url(#watch-glow)"/>
+            </g>
+
+            <g id="watch-ticks"></g>
+            <g id="watch-gears"></g>
+            <g id="watch-jewels"></g>
+            <g id="watch-bridges">
+              <path class="watch-bridge" d="M262 452 Q296 372 372 352" fill="none" stroke="url(#watch-steel)" stroke-width="15" stroke-linecap="round" opacity="0.9"/>
+              <path class="watch-bridge" d="M536 566 Q470 622 396 618" fill="none" stroke="url(#watch-steel)" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+              <circle class="watch-screw" cx="372" cy="352" r="6"/>
+              <circle class="watch-screw" cx="262" cy="452" r="6"/>
+              <circle class="watch-screw" cx="536" cy="566" r="6"/>
+              <circle class="watch-screw" cx="396" cy="618" r="6"/>
+            </g>
+
+            <g id="watch-signature" aria-hidden="true">
+              <text class="watch-brand" x="400" y="222">CHENGYU</text>
+              <text class="watch-model" x="400" y="734">SKELETON</text>
+              <text class="watch-sub" x="400" y="752">AUTOMATIC · 6 GEARS</text>
+            </g>
+
+            <g id="watch-hands" transform="translate(400 480)">
+              <g data-hand="hour">
+                <path class="watch-hand-hour" d="M-8 16 L-6 -88 L0 -118 L6 -88 L8 16 Z"/>
+              </g>
+              <g data-hand="minute">
+                <path class="watch-hand-minute" d="M-5 19 L-3.5 -150 L0 -182 L3.5 -150 L5 19 Z"/>
+              </g>
+              <g data-hand="second">
+                <path class="watch-hand-second" d="M-1.6 30 L-1.6 -226 L1.6 -226 L1.6 30 Z"/>
+                <circle class="watch-second-tip" cx="0" cy="-226" r="6"/>
+                <circle class="watch-second-weight" cx="0" cy="28" r="7"/>
+              </g>
+            </g>
+
+            <g id="watch-hub">
+              <circle cx="400" cy="480" r="17" fill="url(#watch-gold)"/>
+              <circle cx="400" cy="480" r="8" fill="#101418"/>
+              <circle cx="400" cy="480" r="3.5" fill="url(#watch-ruby)"/>
+            </g>
+          </svg>
+
+          <noscript>
+            <p class="watch-noscript">腕表的齿轮与指针需要 JavaScript 驱动。启用 JavaScript 后即可看到六个齿轮啮合运转，并与本地时间同步。</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="watch-detail section" aria-labelledby="watch-detail-title">
+      <div class="container">
+        <h2 id="watch-detail-title" class="watch-detail-title">机芯拆解</h2>
+        <div class="watch-detail-grid">
+          <article class="watch-card">
+            <h3>六轮啮合</h3>
+            <p>48 齿秒轮经 16 齿二轮、36 齿三轮、12 齿四轮、30 齿五轮带到 14 齿末轮。相邻齿轮中心距严格等于两节圆半径之和，齿槽与齿顶交替咬合。</p>
+          </article>
+          <article class="watch-card">
+            <h3>齿数决定转速</h3>
+            <p>每经过一次啮合，转向反转，角速度按两轮齿数比缩放：ω₂ = −ω₁·Z₁/Z₂。整条传动链由秒轮的一转每分钟推出，不额外调参。</p>
+          </article>
+          <article class="watch-card">
+            <h3>真实时间指针</h3>
+            <p>三根指针每帧直接读取 <code>Date</code> 重新换算角度：秒针平滑扫过，分针与时针连续推进。没有角度累加，因此长时间运行也不会漂移。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="澄屿科技 CHENGYU 首页">
+          <img class="brand-mark" src="assets/img/logo-mark.svg" alt="" width="42" height="42">
+          <span class="brand-text">
+            <span class="brand-name">CHENGYU</span>
+            <span class="brand-cn">澄屿科技</span>
+          </span>
+        </a>
+        <p>把复杂的数字世界，变成清晰可抵达的岛屿。品牌、产品与工程，一体化交付。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <h2 class="footer-title">站点</h2>
+        <ul>
+          <li><a href="./">首页</a></li>
+          <li><a href="about">关于我们</a></li>
+          <li><a href="company">公司介绍</a></li>
+          <li><a href="gallery">效果画廊</a></li>
+          <li><a href="contact">联系我们</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h2 class="footer-title">联系</h2>
+        <ul>
+          <li><a href="mailto:hello@chengyu.example.com">hello@chengyu.example.com</a></li>
+          <li>400-820-0000</li>
+          <li>上海市徐汇区澄屿大道 88 号 12 层</li>
+          <li>周一至周五 9:30 – 18:30</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 澄屿科技 CHENGYU. 保留所有权利。</p>
+      <p>沪ICP备00000000号-1</p>
+    </div>
+  </footer>
+</body>
+</html>

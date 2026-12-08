@@ -40,6 +40,16 @@
       "path": "eclipse.html",
       "thumbnail": "assets/img/gallery/eclipse.svg",
       "tech": ["Three.js", "WebGL"]
+    },
+    {
+      "id": "watch",
+      "title": "机械镂空腕表",
+      "summary": "纯 SVG 绘制的镂空腕表：六个齿轮沿弧线啮合转动，时、分、秒针由本地系统时间直接驱动。",
+      "category": "机械插画",
+      "tags": ["SVG", "机械", "实时时间"],
+      "path": "watch.html",
+      "thumbnail": "assets/img/gallery/watch.svg",
+      "tech": ["SVG", "原生 JS"]
     }
   ]
 }
