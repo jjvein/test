@@ -16,6 +16,7 @@ const PAGE_ROUTES = new Map([
   ['/eclipse', 'eclipse.html'],
   ['/gallery', 'gallery.html'],
   ['/watch', 'watch.html'],
+  ['/pelican', 'pelican.html'],
 ]);
 
 const HTML_REDIRECTS = new Map([
@@ -28,6 +29,7 @@ const HTML_REDIRECTS = new Map([
   ['/eclipse.html', '/eclipse'],
   ['/gallery.html', '/gallery'],
   ['/watch.html', '/watch'],
+  ['/pelican.html', '/pelican'],
 ]);
 
 const MIME_TYPES = Object.freeze({

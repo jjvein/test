@@ -1,0 +1,419 @@
+/* ==========================================================================
+   鹈鹕骑自行车 · SVG 插画页
+   复用 styles.css 设计令牌；居中自适应舞台与图形缩放
+   ========================================================================== */
+
+.pelican-main {
+  overflow: hidden;
+}
+
+.pelican-hero {
+  padding: clamp(40px, 6vw, 84px) 0 clamp(16px, 2.4vw, 28px);
+  text-align: center;
+}
+
+.pelican-hero h1 {
+  margin: 10px auto 0;
+  max-width: 16em;
+  font-size: clamp(2.1rem, 5vw, 3.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.pelican-lede {
+  max-width: 54ch;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+}
+
+.pelican-stage {
+  padding-bottom: var(--section-space);
+}
+
+.pelican-figure {
+  margin: 0 auto;
+  max-width: 860px;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.pelican-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.pelican-caption {
+  margin-top: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+}
+
+.pelican-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(26px, 4vw, 40px);
+}
+
+@media (max-width: 640px) {
+  .pelican-figure {
+    padding: 10px;
+    border-radius: var(--radius-md);
+  }
+
+  .pelican-actions .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   骑行动效：车轮转动、曲柄蹬踏、车身起伏、头与喉囊轻摆、速度线后掠、地面后移
+   仅使用 CSS 动画，不引入运行时库
+   - 车轮/曲柄带非对称旋转标记（亮色辐条、气门嘴、偏心轮毂点），转动一眼可辨
+   - 系统「减少动态」偏好下默认暂停在首帧，页面提供显式「播放骑行动画」按钮
+   -------------------------------------------------------------------------- */
+
+@keyframes pelican-wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pelican-crank-pump {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes pelican-pedal-level {
+  from {
+    transform: rotate(18deg);
+  }
+  to {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes pelican-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pelican-leg-pump {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes pelican-head-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes pelican-pouch-sway {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes pelican-rush {
+  0% {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(-36px);
+    opacity: 0;
+  }
+}
+
+@keyframes pelican-ground-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-640px);
+  }
+}
+
+@keyframes pelican-cloud-drift {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes pelican-wing-sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+.pelican-art .wheel {
+  transform-box: view-box;
+  animation: pelican-wheel-spin 1.4s linear infinite;
+}
+
+.pelican-art .wheel-rear {
+  transform-origin: 214px 330px;
+}
+
+.pelican-art .wheel-front {
+  transform-origin: 440px 330px;
+}
+
+.pelican-art .crank {
+  transform-box: view-box;
+  transform-origin: 330px 342px;
+  animation: pelican-crank-pump 0.7s ease-in-out infinite alternate;
+}
+
+.pelican-art .pedal {
+  transform-box: view-box;
+  animation: pelican-pedal-level 0.7s ease-in-out infinite alternate;
+}
+
+.pelican-art .pedal-low {
+  transform-origin: 369px 372.5px;
+}
+
+.pelican-art .pedal-high {
+  transform-origin: 297px 310.5px;
+}
+
+.pelican-art .pelican-rider {
+  transform-box: view-box;
+  transform-origin: 50% 100%;
+  animation: pelican-bob 0.9s ease-in-out infinite alternate;
+}
+
+.pelican-art .leg {
+  transform-box: view-box;
+  animation: pelican-leg-pump 0.7s ease-in-out infinite alternate;
+}
+
+.pelican-art .leg-front {
+  transform-origin: 308px 246px;
+}
+
+.pelican-art .leg-rear {
+  transform-origin: 286px 254px;
+  animation-direction: alternate-reverse;
+}
+
+.pelican-art .pelican-head {
+  transform-box: view-box;
+  transform-origin: 368px 152px;
+  animation: pelican-head-sway 2.4s ease-in-out infinite alternate;
+}
+
+.pelican-art .pelican-pouch {
+  transform-box: view-box;
+  transform-origin: 406px 132px;
+  animation: pelican-pouch-sway 1.6s ease-in-out infinite alternate;
+}
+
+.pelican-art .pelican-speed {
+  transform-box: view-box;
+  animation: pelican-rush 1.2s linear infinite;
+}
+
+.pelican-art .pelican-ground {
+  transform-box: view-box;
+  animation: pelican-ground-scroll 2s linear infinite;
+}
+
+.pelican-art .pelican-clouds {
+  transform-box: view-box;
+  animation: pelican-cloud-drift 9s ease-in-out infinite alternate;
+}
+
+.pelican-art .pelican-wing {
+  transform-box: view-box;
+  transform-origin: 300px 178px;
+  animation: pelican-wing-sway 3.6s ease-in-out infinite alternate;
+}
+
+/* 手动暂停：按钮切换 .is-paused，仅暂停、不移除动画 */
+.pelican-art.is-paused .wheel,
+.pelican-art.is-paused .crank,
+.pelican-art.is-paused .pedal,
+.pelican-art.is-paused .pelican-rider,
+.pelican-art.is-paused .leg,
+.pelican-art.is-paused .pelican-head,
+.pelican-art.is-paused .pelican-pouch,
+.pelican-art.is-paused .pelican-wing,
+.pelican-art.is-paused .pelican-speed,
+.pelican-art.is-paused .pelican-ground,
+.pelican-art.is-paused .pelican-clouds {
+  animation-play-state: paused;
+}
+
+/* 减少动态偏好：默认暂停在首帧，保留完整插画与显式播放按钮 */
+@media (prefers-reduced-motion: reduce) {
+  .pelican-art .wheel,
+  .pelican-art .crank,
+  .pelican-art .pedal,
+  .pelican-art .pelican-rider,
+  .pelican-art .leg,
+  .pelican-art .pelican-head,
+  .pelican-art .pelican-pouch,
+  .pelican-art .pelican-wing,
+  .pelican-art .pelican-speed,
+  .pelican-art .pelican-ground,
+  .pelican-art .pelican-clouds {
+    animation-play-state: paused;
+  }
+}
+
+/* 显式播放：置于减少动态媒体查询之后，供其手动开启 */
+.pelican-art.is-playing .wheel,
+.pelican-art.is-playing .crank,
+.pelican-art.is-playing .pedal,
+.pelican-art.is-playing .pelican-rider,
+.pelican-art.is-playing .leg,
+.pelican-art.is-playing .pelican-head,
+.pelican-art.is-playing .pelican-pouch,
+.pelican-art.is-playing .pelican-wing,
+.pelican-art.is-playing .pelican-speed,
+.pelican-art.is-playing .pelican-ground,
+.pelican-art.is-playing .pelican-clouds {
+  animation-play-state: running;
+}
+
+/* styles.css 在减少动态下以 !important 把全局动画压到 0.001ms/1 次，
+   这里按组件恢复完整时长与无限循环，否则显式播放会瞬间跳到终帧 */
+@media (prefers-reduced-motion: reduce) {
+  .pelican-art.is-playing .wheel {
+    animation-duration: 1.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .pelican-art.is-playing .crank,
+  .pelican-art.is-playing .pedal,
+  .pelican-art.is-playing .leg {
+    animation-duration: 0.7s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .pelican-art.is-playing .pelican-rider {
+    animation-duration: 0.9s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .pelican-art.is-playing .pelican-head {
+    animation-duration: 2.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .pelican-art.is-playing .pelican-pouch {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .pelican-art.is-playing .pelican-wing {
+    animation-duration: 3.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .pelican-art.is-playing .pelican-speed {
+    animation-duration: 1.2s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .pelican-art.is-playing .pelican-ground {
+    animation-duration: 2s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .pelican-art.is-playing .pelican-clouds {
+    animation-duration: 9s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* 动效开关 */
+.pelican-motion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.pelican-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pelican-motion-toggle:hover {
+  border-color: var(--accent-strong);
+}
+
+.pelican-motion-toggle:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.pelican-motion-icon {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.pelican-motion-note {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.no-js .pelican-motion {
+  display: none;
+}

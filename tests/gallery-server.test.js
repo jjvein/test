@@ -46,8 +46,9 @@ test('画廊清单以 JSON 且 no-cache 提供，便于追加条目后即时生�
   assert.match(res.headers.get('content-type'), /application\/json/);
   assert.match(res.headers.get('cache-control') || '', /no-cache/);
   const data = await res.json();
-  assert.equal(data.items.length, 5);
+  assert.equal(data.items.length, 6);
   assert.equal(data.items[0].id, 'brand-site');
+  assert.ok(data.items.some((item) => item.id === 'pelican'), '清单应包含鹈鹕插画条目');
 });
 
 test('画廊脚本、样式与缩略图以正确 MIME 提供', async () => {

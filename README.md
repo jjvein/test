@@ -1,6 +1,6 @@
 # 澄屿科技 CHENGYU · 品牌官网
 
-响应式品牌官网，包含首页、关于我们、公司介绍、联系我们四个页面，以及 HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪三维日食演示与数据驱动的效果画廊，配套零第三方依赖的 Node 静态服务器、可用的联系表单接口与自动化测试。
+响应式品牌官网，包含首页、关于我们、公司介绍、联系我们四个页面，以及 HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪三维日食演示、鹈鹕骑自行车 SVG 插画与数据驱动的效果画廊，配套零第三方依赖的 Node 静态服务器、可用的联系表单接口与自动化测试。
 
 ## 快速开始
 
@@ -33,6 +33,7 @@ npm test           # Node 20 内置测试运行器，零依赖
 ├── contact.html           # 联系我们：联系表单与联系信息
 ├── eclipse.html           # 蚀象仪 ECLIPSARIUM 三维日食演示
 ├── gallery.html           # 效果画廊：数据驱动作品汇总、筛选与跳转
+├── pelican.html           # 鹈鹕骑自行车 SVG 插画（手工内联 SVG）
 ├── 404.html               # 未知路径兜底页
 ├── helios.html            # HELIOS 太阳表面观测台（独立 WebGL 页面）
 ├── sunny.html             # Sunny AI Agent 产品落地页（WebGL 粒子背景）
@@ -40,6 +41,7 @@ npm test           # Node 20 内置测试运行器，零依赖
 │   ├── css/styles.css     # 设计令牌、布局、组件、响应式与动效降级
 │   ├── css/eclipse.css    # 蚀象仪深色主题、移动端控制台与降级样式
 │   ├── css/gallery.css    # 画廊网格、筛选、空态与动效降级
+│   ├── css/pelican.css    # 鹈鹕插画页布局与自适应样式
 │   ├── css/helios.css     # 观测台专用样式（面板、控制坞、降级、响应式）
 │   ├── js/main.js         # 滚动进度、入场、计数、视差、菜单、表单
 │   ├── js/gallery.js      # 画廊清单加载、筛选与卡片渲染控制器
@@ -52,6 +54,7 @@ npm test           # Node 20 内置测试运行器，零依赖
 │   ├── data/gallery.json  # 效果画廊清单：新增作品只追加一条记录
 │   ├── vendor/            # 本地 three.js r160 与 OrbitControls
 │   └── img/               # 本地 SVG 品牌标记、favicon 与画廊缩略图
+│       └── gallery/pelican.svg # 鹈鹕骑自行车画廊缩略图
 ├── scripts/verify-eclipse.cjs # Playwright + SwiftShader 浏览器端到端验证
 ├── scripts/verify-gallery.cjs # 画廊桌面/移动端、筛选与可扩展性端到端验证
 ├── data/                  # 运行期写入 inquiries.jsonl（已 gitignore）
@@ -60,7 +63,7 @@ npm test           # Node 20 内置测试运行器，零依赖
 
 ## 服务器与接口
 
-- 干净 URL：`/`、`/about`、`/company`、`/contact`、`/sunny`、`/helios`、`/eclipse`、`/gallery`；各页 `.html` 与尾斜杠地址会 301 到对应干净 URL
+- 干净 URL：`/`、`/about`、`/company`、`/contact`、`/sunny`、`/helios`、`/eclipse`、`/gallery`、`/pelican`；各页 `.html` 与尾斜杠地址会 301 到对应干净 URL
 - `GET /healthz` → `200 {"status":"ok","uptime":...}`
 - `POST /api/contact` → 校验 `name`、`email`、`message`（必填）与 `company`（选填），限制请求体 32KB 与单 IP 频率，成功后追加写入 `data/inquiries.jsonl`
 - 安全响应头：CSP、`X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy`、`Permissions-Policy` 等
@@ -106,7 +109,7 @@ PLAYWRIGHT_MODULE=/path/to/playwright node scripts/verify-eclipse.cjs
 
 ## 效果画廊
 
-访问 `/gallery`：以卡片网格集中展示全部效果作品，首批收录品牌官网、HELIOS 太阳观测台、Sunny 产品落地页与蚀象仪 ECLIPSARIUM，卡片包含名称、一句话简介、分类标签、缩略图与进入入口。
+访问 `/gallery`：以卡片网格集中展示全部效果作品，首批收录品牌官网、HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪 ECLIPSARIUM、机械镂空腕表与鹈鹕骑自行车（SVG 插画），卡片包含名称、一句话简介、分类标签、缩略图与进入入口。
 
 - 清单集中在 `assets/data/gallery.json`，每条含 `id`、`title`、`summary`、`category`、`tags`、`path`、`thumbnail`、`tech`；**新增效果只需追加一条记录**（及对应页面），无需改动画廊 HTML/JS
 - 运行时读取清单渲染；支持分类与标签组合筛选，空清单或筛选无结果均有占位；缩略图懒加载，缺失或加载失败降级为程序化色块
@@ -134,3 +137,7 @@ PLAYWRIGHT_MODULE=/path/to/playwright node scripts/verify-eclipse.cjs
 - 返工（评审 R1–R3）：桌面取景按扣除右侧控制台后的可视舞台计算（`setViewOffset` + 包围球自适应距离，`resize` 重算），修复 1280×800 初始全景地球被面板遮挡；E2E 改为屏幕投影可见性/遮挡/多视口与返回链接命中断言；「返回澄屿科技」移至左上区域并提升层级
 - 新增效果画廊：`/gallery` 页面、`assets/data/gallery.json` 数据清单、`gallery-core.mjs` 纯函数、画廊控制器与样式、4 张本地 SVG 缩略图；新增作品只需追加清单记录，服务端对清单使用 `no-cache`，品牌站导航加入入口；补充单测与 `scripts/verify-gallery.cjs` 浏览器验收
 - 修复基线遗留的 `README.md` 合并冲突标记（合并保留 helios 与 eclipse 两份目录/路由说明），属存量问题归因，非本次需求引入
+- 新增鹈鹕骑自行车 SVG 插画：`/pelican` 页面（内联手工 SVG）、`assets/css/pelican.css`、`assets/img/gallery/pelican.svg` 缩略图与 `gallery.json` 第 6 条记录；返工修复 `scripts/verify-gallery.cjs` 的条数硬编码（改为按清单长度驱动并补鹈鹕卡片断言），并同步本 README
+- 按验收反馈补充骑行动效：纯 CSS 实现车轮持续旋转、车身骑行起伏、双腿蹬踏、头部与喉囊轻摆、速度线后掠与云朵漂移；`prefers-reduced-motion: reduce` 时默认暂停在首帧，保持静态插画可读
+- 第二轮返工：车轮增加非对称旋转标记（亮色辐条/偏心轮毂点/气门嘴）让转动一眼可辨，新增地面参照循环后移；曲柄改为 ±18° 往复蹬踏并让踏板反向自转保持水平、蹼足随踏板移动；新增「暂停/播放动效」按钮，减少动态下默认暂停且可显式播放（覆盖 `styles.css` 全局 `!important` 的动画时长限制）
+- 合并 `origin/master` 的机械镂空腕表（工单 10008）：画廊清单 6 条、`/watch` 与 `/pelican` 路由并存，画廊 E2E 改为按清单长度驱动并同步 README
