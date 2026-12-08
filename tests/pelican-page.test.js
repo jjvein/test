@@ -94,7 +94,7 @@ test('画廊清单已收录鹈鹕条目且指向 pelican.html 与缩略图', () 
   assert.ok(fs.existsSync(path.join(ROOT, entry.thumbnail)), '缩略图应存在');
 });
 
-test('骑行场景具备真实动效（车轮转动/蹬踏/速度线）且尊重减少动态偏好', () => {
+test('骑行场景具备真实动效（车轮/曲柄/蹬踏/地面）且车轮带非对称旋转标记', () => {
   const html = read('pelican.html');
   const css = read('assets/css/pelican.css');
 
@@ -108,6 +108,10 @@ test('骑行场景具备真实动效（车轮转动/蹬踏/速度线）且尊重
     'pelican-pouch',
     'pelican-speed',
     'pelican-clouds',
+    'crank',
+    'pedal pedal-low',
+    'pedal pedal-high',
+    'pelican-ground',
   ]) {
     assert.ok(html.includes(`class="${cls}"`), `SVG 应包含 ${cls} 分组`);
   }
@@ -124,13 +128,99 @@ test('骑行场景具备真实动效（车轮转动/蹬踏/速度线）且尊重
     '前轮应有辐条与轮毂',
   );
 
+  // 非对称旋转标记：亮色辐条、偏心轮毂点、气门嘴，打破 4 辐条 90° 对称
+  assert.equal((html.match(/class="wheel-mark"/g) || []).length, 2, '两个车轮都应有亮色辐条');
+  assert.equal((html.match(/class="wheel-hub-mark"/g) || []).length, 2, '两个车轮都应有偏心轮毂点');
+  assert.equal((html.match(/class="wheel-valve"/g) || []).length, 2, '两个车轮都应有气门嘴');
+  assert.match(
+    html,
+    /class="wheel wheel-rear">(?:(?!class="wheel wheel-front")[\s\S])*?class="wheel-valve"/,
+    '后轮标记应位于后轮分组内',
+  );
+
+  // 曲柄与踏板成组绕牙盘中心往复蹬踏，踏板反向自转保持水平；蹼足随踏板移动
+  assert.match(html, /class="crank">[\s\S]*?<g class="pedal pedal-low">/, '曲柄应包含踏板分组');
+  assert.match(
+    html,
+    /class="pedal pedal-low">[\s\S]*?<path d="M354 352/,
+    '近侧蹼足应位于低位踏板组内',
+  );
+  assert.match(
+    html,
+    /class="pedal pedal-high">[\s\S]*?<path d="M292 300/,
+    '远侧蹼足应位于高位踏板组内',
+  );
+
   assert.match(css, /@keyframes pelican-wheel-spin\s*{[^}]*rotate\(360deg\)/, '车轮应有整圈旋转关键帧');
-  assert.match(css, /\.pelican-art \.wheel\s*{[^}]*animation: pelican-wheel-spin 1s linear infinite/, '车轮应持续旋转');
+  assert.match(css, /@keyframes pelican-crank-pump\s*{[\s\S]*?rotate\(18deg\)/, '曲柄应有往复蹬踏关键帧');
+  assert.match(css, /@keyframes pelican-pedal-level\s*{[\s\S]*?rotate\(-18deg\)/, '踏板应反向自转保持水平');
+  assert.match(
+    css,
+    /\.pelican-art \.wheel\s*{[^}]*animation: pelican-wheel-spin 1\.4s linear infinite/,
+    '车轮应持续旋转',
+  );
   assert.match(css, /transform-origin: 214px 330px/, '后轮应绕自身轴心旋转');
   assert.match(css, /transform-origin: 440px 330px/, '前轮应绕自身轴心旋转');
+  assert.match(
+    css,
+    /\.pelican-art \.crank\s*{[^}]*transform-origin: 330px 342px/,
+    '曲柄应绕牙盘中心旋转',
+  );
   assert.match(css, /@keyframes pelican-leg-pump/, '腿部应有蹬踏动画');
   assert.match(css, /@keyframes pelican-rush/, '速度线应有后掠动画');
+  assert.match(
+    css,
+    /@keyframes pelican-ground-scroll\s*{[\s\S]*?translateX\(-640px\)/,
+    '地面应有循环后移动画',
+  );
+});
 
-  const reduced = css.slice(css.indexOf('prefers-reduced-motion'));
-  assert.match(reduced, /animation: none/, 'prefers-reduced-motion 时应停止全部动画');
+test('动效开关与减少动态降级：默认播放、可暂停，减少动态时默认暂停且可显式播放', () => {
+  const html = read('pelican.html');
+  const css = read('assets/css/pelican.css');
+  const js = read('assets/js/pelican-motion.js');
+
+  assert.match(html, /<script src="assets\/js\/pelican-motion\.js" defer><\/script>/, '应引用动效开关脚本');
+  assert.match(
+    html,
+    /class="pelican-motion-toggle" type="button" data-motion-toggle aria-pressed="true"/,
+    '应有默认播放的动效开关按钮',
+  );
+  assert.match(html, /data-motion-label/, '开关应有文本标签');
+  assert.match(html, /data-motion-note hidden/, '减少动态提示默认隐藏');
+
+  assert.match(
+    css,
+    /\.pelican-art\.is-paused[^{]*{[^}]*animation-play-state: paused/,
+    '手动暂停应只暂停动画',
+  );
+  assert.match(
+    css,
+    /@media \(prefers-reduced-motion: reduce\)\s*{[\s\S]*?animation-play-state: paused/,
+    '减少动态偏好下应默认暂停',
+  );
+
+  const mediaIndex = css.indexOf('@media (prefers-reduced-motion: reduce)');
+  const playingIndex = css.indexOf('.pelican-art.is-playing');
+  assert.ok(mediaIndex > 0, '应存在减少动态媒体查询');
+  assert.ok(playingIndex > mediaIndex, '显式播放规则应置于减少动态媒体查询之后，才能覆盖暂停');
+  assert.match(css.slice(playingIndex), /animation-play-state: running/, '显式播放应恢复动画');
+
+  // styles.css 的全局减少动态规则用 !important 把动画压到 0.001ms/1 次，
+  // 显式播放必须恢复组件自身的时长与无限循环，否则会瞬间停在终帧
+  const overrideMediaIndex = css.lastIndexOf('@media (prefers-reduced-motion: reduce)');
+  assert.ok(overrideMediaIndex > playingIndex, '应存在减少动态下恢复时长的第二个媒体查询');
+  const overrideBlock = css.slice(overrideMediaIndex);
+  assert.match(overrideBlock, /animation-duration: 1\.4s !important/, '车轮应恢复 1.4s 时长');
+  assert.match(overrideBlock, /animation-iteration-count: infinite !important/, '应恢复无限循环');
+  for (const duration of ['0.7s', '0.9s', '2.4s', '1.6s', '1.2s', '2s', '9s']) {
+    assert.ok(
+      overrideBlock.includes(`animation-duration: ${duration} !important`),
+      `显式播放应为对应分组恢复 ${duration} 时长`,
+    );
+  }
+
+  assert.match(js, /prefers-reduced-motion: reduce/, '脚本应识别减少动态偏好');
+  assert.match(js, /classList\.toggle\('is-playing', playing\)/, '脚本应切换播放类');
+  assert.match(js, /aria-pressed/, '脚本应同步 aria-pressed');
 });
