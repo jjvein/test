@@ -6,60 +6,137 @@
       "title": "澄屿科技品牌官网",
       "summary": "以品牌策略、产品设计与工程交付为支点的响应式企业官网，四页面完整叙事与可用联系表单。",
       "category": "官网",
-      "tags": ["响应式", "品牌设计"],
+      "tags": [
+        "响应式",
+        "品牌设计"
+      ],
       "path": "index.html",
       "thumbnail": "assets/img/gallery/brand-site.svg",
-      "tech": ["HTML", "CSS", "原生 JS"]
+      "tech": [
+        "HTML",
+        "CSS",
+        "原生 JS"
+      ]
     },
     {
       "id": "helios",
       "title": "HELIOS 太阳表面观测台",
       "summary": "原生 WebGL 程序化太阳，实时模拟米粒组织、固定黑子、临边昏暗与耀斑爆发。",
       "category": "WebGL",
-      "tags": ["WebGL", "着色器", "天文"],
+      "tags": [
+        "WebGL",
+        "着色器",
+        "天文"
+      ],
       "path": "helios.html",
       "thumbnail": "assets/img/gallery/helios.svg",
-      "tech": ["原生 WebGL", "GLSL"]
+      "tech": [
+        "原生 WebGL",
+        "GLSL"
+      ]
     },
     {
       "id": "sunny",
       "title": "Sunny AI Agent 产品落地页",
       "summary": "WebGL 粒子恒星背景与产品叙事结合的 AI Agent 落地页，兼顾降级与动效可读性。",
       "category": "产品页",
-      "tags": ["WebGL", "粒子", "产品设计"],
+      "tags": [
+        "WebGL",
+        "粒子",
+        "产品设计"
+      ],
       "path": "sunny.html",
       "thumbnail": "assets/img/gallery/sunny.svg",
-      "tech": ["WebGL", "原生 JS"]
+      "tech": [
+        "WebGL",
+        "原生 JS"
+      ]
     },
     {
       "id": "eclipse",
       "title": "蚀象仪 ECLIPSARIUM",
       "summary": "Three.js 驱动日地月实时几何，完整呈现日食本影与月食血月的天文演示。",
       "category": "Three.js",
-      "tags": ["Three.js", "天文", "交互"],
+      "tags": [
+        "Three.js",
+        "天文",
+        "交互"
+      ],
       "path": "eclipse.html",
       "thumbnail": "assets/img/gallery/eclipse.svg",
-      "tech": ["Three.js", "WebGL"]
+      "tech": [
+        "Three.js",
+        "WebGL"
+      ]
     },
     {
       "id": "watch",
       "title": "机械镂空腕表",
       "summary": "纯 SVG 绘制的镂空腕表：六个齿轮沿弧线啮合转动，时、分、秒针由本地系统时间直接驱动。",
       "category": "机械插画",
-      "tags": ["SVG", "机械", "实时时间"],
+      "tags": [
+        "SVG",
+        "机械",
+        "实时时间"
+      ],
       "path": "watch.html",
       "thumbnail": "assets/img/gallery/watch.svg",
-      "tech": ["SVG", "原生 JS"]
+      "tech": [
+        "SVG",
+        "原生 JS"
+      ]
     },
     {
       "id": "pelican",
       "title": "鹈鹕骑自行车",
       "summary": "一幅手工 SVG 插画：白色鹈鹕坐在车座上，蹼足踩着踏板、翅膀扶着车把，车轮飞转、车身起伏，一路骑过晴天草地。",
       "category": "SVG 插画",
-      "tags": ["SVG", "插画", "手绘"],
+      "tags": [
+        "SVG",
+        "插画",
+        "手绘"
+      ],
       "path": "pelican.html",
       "thumbnail": "assets/img/gallery/pelican.svg",
-      "tech": ["SVG", "HTML", "CSS"]
+      "tech": [
+        "SVG",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "id": "hexagon",
+      "title": "旋转六边形弹球",
+      "summary": "原生 Canvas 自写物理：顺时针旋转的六边形容器内，彩色小球受重力下落并与旋转壁及彼此碰撞。",
+      "category": "物理动画",
+      "tags": [
+        "物理",
+        "重力",
+        "Canvas"
+      ],
+      "path": "hexagon.html",
+      "thumbnail": "assets/img/gallery/hexagon.svg",
+      "tech": [
+        "原生 Canvas",
+        "自写物理"
+      ]
+    },
+    {
+      "id": "minecraft",
+      "title": "可玩 3D 我的世界",
+      "summary": "原生 Three.js 体素世界：第一人称探索、破坏与放置方块、程序化地形与完整昼夜光影循环。",
+      "category": "3D 游戏",
+      "tags": [
+        "Three.js",
+        "体素",
+        "第一人称"
+      ],
+      "path": "minecraft.html",
+      "thumbnail": "assets/img/gallery/minecraft.svg",
+      "tech": [
+        "Three.js",
+        "程序化纹理"
+      ]
     }
   ]
 }
