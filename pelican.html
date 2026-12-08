@@ -66,7 +66,7 @@
       <div class="container">
         <p class="eyebrow">SVG 插画 · 效果画廊</p>
         <h1 id="pelican-title">鹈鹕骑自行车</h1>
-        <p class="pelican-lede">一只白色鹈鹕，长喙垂着喉囊，坐在车座上；蹼足踩着踏板，翅膀扶着车把，慢悠悠穿过晴天的草地。全部由手绘 SVG 勾勒，未借助任何运行时库。</p>
+        <p class="pelican-lede">一只白色鹈鹕，长喙垂着喉囊，坐在车座上；蹼足踩着踏板，翅膀扶着车把，车轮飞转着穿过晴天的草地。全部由手绘 SVG 勾勒、CSS 驱动骑行循环，未借助任何运行时库。</p>
       </div>
     </section>
 
@@ -100,7 +100,7 @@
             <rect width="640" height="460" fill="url(#p-sky)"/>
             <circle cx="536" cy="86" r="44" fill="#ffe7a0"/>
             <circle cx="536" cy="86" r="30" fill="#ffd76b"/>
-            <g fill="#ffffff" opacity="0.92">
+            <g fill="#ffffff" opacity="0.92" class="pelican-clouds">
               <ellipse cx="132" cy="84" rx="54" ry="26"/>
               <ellipse cx="176" cy="74" rx="36" ry="22"/>
               <ellipse cx="430" cy="118" rx="44" ry="20"/>
@@ -112,28 +112,32 @@
               <path d="M548 410 h16 l-3 -12 l9 10 l-1 -14 z"/>
             </g>
 
+            <!-- 骑行者（整体随骑行起伏） -->
+            <g class="pelican-rider">
             <!-- 自行车 -->
             <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <!-- 车轮 -->
-              <g stroke="#232821">
-                <circle cx="214" cy="330" r="74" stroke-width="10"/>
-                <circle cx="440" cy="330" r="74" stroke-width="10"/>
+              <!-- 车轮（骑行时持续旋转） -->
+              <g class="wheel wheel-rear">
+                <circle cx="214" cy="330" r="74" stroke="#232821" stroke-width="10"/>
+                <circle cx="214" cy="330" r="64" stroke="#8d9384" stroke-width="2"/>
+                <g stroke="#8d9384" stroke-width="2">
+                  <line x1="150" y1="330" x2="278" y2="330"/>
+                  <line x1="214" y1="266" x2="214" y2="394"/>
+                  <line x1="168.7" y1="284.7" x2="259.3" y2="375.3"/>
+                  <line x1="168.7" y1="375.3" x2="259.3" y2="284.7"/>
+                </g>
+                <circle cx="214" cy="330" r="7" fill="#2b2f27" stroke="none"/>
               </g>
-              <g stroke="#8d9384" stroke-width="2">
-                <circle cx="214" cy="330" r="64"/>
-                <circle cx="440" cy="330" r="64"/>
-                <line x1="150" y1="330" x2="278" y2="330"/>
-                <line x1="376" y1="330" x2="504" y2="330"/>
-                <line x1="214" y1="266" x2="214" y2="394"/>
-                <line x1="440" y1="266" x2="440" y2="394"/>
-                <line x1="168.7" y1="284.7" x2="259.3" y2="375.3"/>
-                <line x1="394.7" y1="284.7" x2="485.3" y2="375.3"/>
-                <line x1="168.7" y1="375.3" x2="259.3" y2="284.7"/>
-                <line x1="394.7" y1="375.3" x2="485.3" y2="284.7"/>
-              </g>
-              <g fill="#2b2f27" stroke="none">
-                <circle cx="214" cy="330" r="7"/>
-                <circle cx="440" cy="330" r="7"/>
+              <g class="wheel wheel-front">
+                <circle cx="440" cy="330" r="74" stroke="#232821" stroke-width="10"/>
+                <circle cx="440" cy="330" r="64" stroke="#8d9384" stroke-width="2"/>
+                <g stroke="#8d9384" stroke-width="2">
+                  <line x1="376" y1="330" x2="504" y2="330"/>
+                  <line x1="440" y1="266" x2="440" y2="394"/>
+                  <line x1="394.7" y1="284.7" x2="485.3" y2="375.3"/>
+                  <line x1="394.7" y1="375.3" x2="485.3" y2="284.7"/>
+                </g>
+                <circle cx="440" cy="330" r="7" fill="#2b2f27" stroke="none"/>
               </g>
 
               <!-- 车架 -->
@@ -171,39 +175,47 @@
               <path d="M232 214 q-44 -4 -62 18 q40 8 66 -2 z" fill="#eef0e6" stroke="#cfd4c2" stroke-width="2"/>
               <!-- 身体 -->
               <ellipse cx="272" cy="204" rx="76" ry="60" fill="url(#p-body)" stroke="#cfd4c2" stroke-width="2"/>
-              <!-- 远侧腿（后） -->
-              <path d="M286 254 q8 30 12 56" fill="none" stroke="#e8962a" stroke-width="9" stroke-linecap="round"/>
+              <!-- 远侧腿（后，随蹬踏摆动） -->
+              <g class="leg leg-rear">
+                <path d="M286 254 q8 30 12 56" fill="none" stroke="#e8962a" stroke-width="9" stroke-linecap="round"/>
+              </g>
               <!-- 脖子与头 -->
               <path d="M312 176 q30 -34 56 -18 q18 12 8 40" fill="none" stroke="#f7f8f1" stroke-width="34" stroke-linecap="round"/>
-              <circle cx="386" cy="128" r="32" fill="#fbfcf6" stroke="#cfd4c2" stroke-width="2"/>
-              <!-- 长喙与喉囊 -->
-              <path d="M410 116 q70 10 92 34 q-6 16 -26 14 q-40 -6 -74 -22 z" fill="#f4b041" stroke="#d8892a" stroke-width="2"/>
-              <path d="M406 132 q34 26 74 32 q-4 26 -34 30 q-40 4 -52 -34 z" fill="url(#p-pouch)" stroke="#d8892a" stroke-width="2" opacity="0.96"/>
-              <path d="M402 118 q60 8 96 30" fill="none" stroke="#d8892a" stroke-width="2"/>
-              <!-- 眼睛 -->
-              <circle cx="388" cy="120" r="6" fill="#232821"/>
-              <circle cx="390" cy="118" r="2" fill="#ffffff"/>
-              <!-- 头羽 -->
-              <path d="M360 100 q10 -14 24 -10 q-4 8 -10 12" fill="#eef0e6" stroke="#cfd4c2" stroke-width="2"/>
+              <!-- 头部（随骑行轻摆） -->
+              <g class="pelican-head">
+                <circle cx="386" cy="128" r="32" fill="#fbfcf6" stroke="#cfd4c2" stroke-width="2"/>
+                <!-- 长喙与喉囊 -->
+                <path d="M410 116 q70 10 92 34 q-6 16 -26 14 q-40 -6 -74 -22 z" fill="#f4b041" stroke="#d8892a" stroke-width="2"/>
+                <path class="pelican-pouch" d="M406 132 q34 26 74 32 q-4 26 -34 30 q-40 4 -52 -34 z" fill="url(#p-pouch)" stroke="#d8892a" stroke-width="2" opacity="0.96"/>
+                <path d="M402 118 q60 8 96 30" fill="none" stroke="#d8892a" stroke-width="2"/>
+                <!-- 眼睛 -->
+                <circle cx="388" cy="120" r="6" fill="#232821"/>
+                <circle cx="390" cy="118" r="2" fill="#ffffff"/>
+                <!-- 头羽 -->
+                <path d="M360 100 q10 -14 24 -10 q-4 8 -10 12" fill="#eef0e6" stroke="#cfd4c2" stroke-width="2"/>
+              </g>
               <!-- 近侧翅膀：伸向车把握住 -->
               <path d="M300 178 q56 6 118 58 q10 12 -4 18 q-14 6 -30 -6 q-56 -34 -92 -40 z" fill="#ffffff" stroke="#c8cdbb" stroke-width="2"/>
               <path d="M318 186 q54 14 92 48" fill="none" stroke="#d5d9c9" stroke-width="2"/>
               <path d="M330 196 q46 16 78 44" fill="none" stroke="#d5d9c9" stroke-width="2"/>
-              <!-- 近侧腿与蹼足踩踏板 -->
-              <path d="M308 246 q28 34 50 66" fill="none" stroke="#f0a233" stroke-width="10" stroke-linecap="round"/>
-              <path d="M354 310 q14 -2 28 4 q-20 14 -34 10 q-8 -8 6 -14 z" fill="#f4a838" stroke="#d8892a" stroke-width="2"/>
+              <!-- 近侧腿与蹼足踩踏板（随蹬踏摆动） -->
+              <g class="leg leg-front">
+                <path d="M308 246 q28 34 50 66" fill="none" stroke="#f0a233" stroke-width="10" stroke-linecap="round"/>
+                <path d="M354 310 q14 -2 28 4 q-20 14 -34 10 q-8 -8 6 -14 z" fill="#f4a838" stroke="#d8892a" stroke-width="2"/>
+              </g>
               <!-- 后脚蹼足（远侧） -->
               <path d="M292 300 q10 -4 22 0 q-14 12 -26 10 q-6 -6 4 -10 z" fill="#e8962a" stroke="#d8892a" stroke-width="2"/>
             </g>
+            </g>
 
-            <!-- 速度线 -->
-            <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.75">
+            <!-- 速度线（骑行时向后掠） -->
+            <g class="pelican-speed" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.75">
               <line x1="60" y1="268" x2="120" y2="268"/>
               <line x1="48" y1="292" x2="96" y2="292"/>
               <line x1="66" y1="316" x2="112" y2="316"/>
             </g>
           </svg>
-          <figcaption class="pelican-caption">手绘 SVG · 鹈鹕骑自行车 · 2026</figcaption>
+          <figcaption class="pelican-caption">手绘 SVG · 鹈鹕骑自行车 · 骑行循环动画 · 2026</figcaption>
         </figure>
 
         <div class="pelican-actions">

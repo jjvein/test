@@ -76,8 +76,142 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   骑行动效：车轮持续转动、车身起伏、双腿蹬踏、头与喉囊轻摆、速度线后掠
+   仅使用 CSS 动画，不引入运行时库；prefers-reduced-motion 时全部停用
+   -------------------------------------------------------------------------- */
+
+@keyframes pelican-wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pelican-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pelican-leg-pump {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes pelican-head-sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes pelican-pouch-sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes pelican-rush {
+  0% {
+    transform: translateX(26px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(-30px);
+    opacity: 0;
+  }
+}
+
+@keyframes pelican-cloud-drift {
+  from {
+    transform: translateX(-6px);
+  }
+  to {
+    transform: translateX(6px);
+  }
+}
+
+.pelican-art .wheel {
+  transform-box: view-box;
+  animation: pelican-wheel-spin 1s linear infinite;
+}
+
+.pelican-art .wheel-rear {
+  transform-origin: 214px 330px;
+}
+
+.pelican-art .wheel-front {
+  transform-origin: 440px 330px;
+}
+
+.pelican-art .pelican-rider {
+  transform-box: view-box;
+  transform-origin: 50% 100%;
+  animation: pelican-bob 0.9s ease-in-out infinite alternate;
+}
+
+.pelican-art .leg {
+  transform-box: view-box;
+  animation: pelican-leg-pump 1s ease-in-out infinite alternate;
+}
+
+.pelican-art .leg-front {
+  transform-origin: 308px 246px;
+}
+
+.pelican-art .leg-rear {
+  transform-origin: 286px 254px;
+  animation-direction: alternate-reverse;
+}
+
+.pelican-art .pelican-head {
+  transform-box: view-box;
+  transform-origin: 368px 152px;
+  animation: pelican-head-sway 2.2s ease-in-out infinite alternate;
+}
+
+.pelican-art .pelican-pouch {
+  transform-box: view-box;
+  transform-origin: 406px 132px;
+  animation: pelican-pouch-sway 1.4s ease-in-out infinite alternate;
+}
+
+.pelican-art .pelican-speed {
+  transform-box: view-box;
+  animation: pelican-rush 0.8s linear infinite;
+}
+
+.pelican-art .pelican-clouds {
+  transform-box: view-box;
+  animation: pelican-cloud-drift 7s ease-in-out infinite alternate;
+}
+
+/* 减少动态偏好：停用全部骑行与装饰动画，保持静态插画可读 */
 @media (prefers-reduced-motion: reduce) {
-  .pelican-art {
+  .pelican-art,
+  .pelican-art .wheel,
+  .pelican-art .pelican-rider,
+  .pelican-art .leg,
+  .pelican-art .pelican-head,
+  .pelican-art .pelican-pouch,
+  .pelican-art .pelican-speed,
+  .pelican-art .pelican-clouds {
+    animation: none;
     transition: none;
   }
 }

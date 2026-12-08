@@ -138,3 +138,4 @@ PLAYWRIGHT_MODULE=/path/to/playwright node scripts/verify-eclipse.cjs
 - 新增效果画廊：`/gallery` 页面、`assets/data/gallery.json` 数据清单、`gallery-core.mjs` 纯函数、画廊控制器与样式、4 张本地 SVG 缩略图；新增作品只需追加清单记录，服务端对清单使用 `no-cache`，品牌站导航加入入口；补充单测与 `scripts/verify-gallery.cjs` 浏览器验收
 - 修复基线遗留的 `README.md` 合并冲突标记（合并保留 helios 与 eclipse 两份目录/路由说明），属存量问题归因，非本次需求引入
 - 新增鹈鹕骑自行车 SVG 插画：`/pelican` 页面（内联手工 SVG）、`assets/css/pelican.css`、`assets/img/gallery/pelican.svg` 缩略图与 `gallery.json` 第 5 条记录；返工修复 `scripts/verify-gallery.cjs` 的条数硬编码（改为按清单长度驱动并补鹈鹕卡片断言），并同步本 README
+- 按验收反馈补充骑行动效：纯 CSS 实现车轮持续旋转、车身骑行起伏、双腿蹬踏、头部与喉囊轻摆、速度线后掠与云朵漂移；`prefers-reduced-motion: reduce` 时全部停用，保持静态插画可读；新增对应单测断言

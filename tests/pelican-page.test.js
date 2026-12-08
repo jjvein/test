@@ -93,3 +93,44 @@ test('画廊清单已收录鹈鹕条目且指向 pelican.html 与缩略图', () 
   assert.ok(fs.existsSync(path.join(ROOT, entry.path)), '入口页面应存在');
   assert.ok(fs.existsSync(path.join(ROOT, entry.thumbnail)), '缩略图应存在');
 });
+
+test('骑行场景具备真实动效（车轮转动/蹬踏/速度线）且尊重减少动态偏好', () => {
+  const html = read('pelican.html');
+  const css = read('assets/css/pelican.css');
+
+  for (const cls of [
+    'wheel wheel-rear',
+    'wheel wheel-front',
+    'pelican-rider',
+    'leg leg-front',
+    'leg leg-rear',
+    'pelican-head',
+    'pelican-pouch',
+    'pelican-speed',
+    'pelican-clouds',
+  ]) {
+    assert.ok(html.includes(`class="${cls}"`), `SVG 应包含 ${cls} 分组`);
+  }
+
+  // 每个车轮分组内都要有辐条与轮毂，旋转时才可感知
+  assert.match(
+    html,
+    /class="wheel wheel-rear">[\s\S]*?<line [\s\S]*?<circle cx="214" cy="330" r="7"/,
+    '后轮应有辐条与轮毂',
+  );
+  assert.match(
+    html,
+    /class="wheel wheel-front">[\s\S]*?<line [\s\S]*?<circle cx="440" cy="330" r="7"/,
+    '前轮应有辐条与轮毂',
+  );
+
+  assert.match(css, /@keyframes pelican-wheel-spin\s*{[^}]*rotate\(360deg\)/, '车轮应有整圈旋转关键帧');
+  assert.match(css, /\.pelican-art \.wheel\s*{[^}]*animation: pelican-wheel-spin 1s linear infinite/, '车轮应持续旋转');
+  assert.match(css, /transform-origin: 214px 330px/, '后轮应绕自身轴心旋转');
+  assert.match(css, /transform-origin: 440px 330px/, '前轮应绕自身轴心旋转');
+  assert.match(css, /@keyframes pelican-leg-pump/, '腿部应有蹬踏动画');
+  assert.match(css, /@keyframes pelican-rush/, '速度线应有后掠动画');
+
+  const reduced = css.slice(css.indexOf('prefers-reduced-motion'));
+  assert.match(reduced, /animation: none/, 'prefers-reduced-motion 时应停止全部动画');
+});
