@@ -46,7 +46,7 @@ test('画廊清单以 JSON 且 no-cache 提供，便于追加条目后即时生�
   assert.match(res.headers.get('content-type'), /application\/json/);
   assert.match(res.headers.get('cache-control') || '', /no-cache/);
   const data = await res.json();
-  assert.equal(data.items.length, 4);
+  assert.equal(data.items.length, 5);
   assert.equal(data.items[0].id, 'brand-site');
 });
 
@@ -68,7 +68,7 @@ test('画廊脚本、样式与缩略图以正确 MIME 提供', async () => {
 });
 
 test('新增画廊路由后既有页面路由全部仍可用', async () => {
-  const routes = ['/', '/about', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery'];
+  const routes = ['/', '/about', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery', '/hexagon'];
   for (const route of routes) {
     const res = await fetch(baseUrl + route);
     assert.equal(res.status, 200, `${route} 应返回 200`);

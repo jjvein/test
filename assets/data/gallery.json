@@ -40,6 +40,16 @@
       "path": "eclipse.html",
       "thumbnail": "assets/img/gallery/eclipse.svg",
       "tech": ["Three.js", "WebGL"]
+    },
+    {
+      "id": "hexagon",
+      "title": "旋转六边形弹球",
+      "summary": "原生 Canvas 自写物理：顺时针旋转的六边形容器内，彩色小球受重力下落并与旋转壁及彼此碰撞。",
+      "category": "物理动画",
+      "tags": ["物理", "重力", "Canvas"],
+      "path": "hexagon.html",
+      "thumbnail": "assets/img/gallery/hexagon.svg",
+      "tech": ["原生 Canvas", "自写物理"]
     }
   ]
 }
