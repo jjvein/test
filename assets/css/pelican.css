@@ -1,0 +1,83 @@
+/* ==========================================================================
+   鹈鹕骑自行车 · SVG 插画页
+   复用 styles.css 设计令牌；居中自适应舞台与图形缩放
+   ========================================================================== */
+
+.pelican-main {
+  overflow: hidden;
+}
+
+.pelican-hero {
+  padding: clamp(40px, 6vw, 84px) 0 clamp(16px, 2.4vw, 28px);
+  text-align: center;
+}
+
+.pelican-hero h1 {
+  margin: 10px auto 0;
+  max-width: 16em;
+  font-size: clamp(2.1rem, 5vw, 3.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.pelican-lede {
+  max-width: 54ch;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+}
+
+.pelican-stage {
+  padding-bottom: var(--section-space);
+}
+
+.pelican-figure {
+  margin: 0 auto;
+  max-width: 860px;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.pelican-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.pelican-caption {
+  margin-top: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+}
+
+.pelican-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(26px, 4vw, 40px);
+}
+
+@media (max-width: 640px) {
+  .pelican-figure {
+    padding: 10px;
+    border-radius: var(--radius-md);
+  }
+
+  .pelican-actions .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pelican-art {
+    transition: none;
+  }
+}
