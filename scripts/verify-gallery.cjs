@@ -20,6 +20,7 @@ const CHROMIUM_PATH =
   process.env.CHROMIUM_PATH || '/root/.cache/ms-playwright/chromium-1117/chrome-linux/chrome';
 const DATA_FILE = path.join(ROOT, 'assets/data/gallery.json');
 
+<<<<<<< HEAD
 // 以清单实际长度驱动期望值，避免新增作品后浏览器 E2E 硬编码失效。
 const manifest = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 const ITEM_COUNT = manifest.items.length;
@@ -31,6 +32,15 @@ const EXPECTED_TITLES = [
   '机械镂空腕表',
   '鹈鹕骑自行车',
 ];
+=======
+const manifest = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+const ITEM_COUNT = manifest.items.length;
+const countMatching = (predicate) => manifest.items.filter(predicate).length;
+const WEBGL_COUNT = countMatching((item) => item.category === 'WebGL');
+const WEBGL_INTERACTIVE_COUNT = countMatching(
+  (item) => item.category === 'WebGL' && item.tags.includes('交互'),
+);
+>>>>>>> origin/feat/hexagon
 
 let chromium;
 try {
@@ -103,7 +113,11 @@ async function main() {
     check((await cardCount(page)) === ITEM_COUNT, `桌面渲染 ${ITEM_COUNT} 张作品卡片`);
 
     const titles = await page.locator('.gallery-card-title').allTextContents();
+<<<<<<< HEAD
     for (const expected of EXPECTED_TITLES) {
+=======
+    for (const expected of ['澄屿科技品牌官网', 'HELIOS 太阳表面观测台', 'Sunny AI Agent 产品落地页', '蚀象仪 ECLIPSARIUM', '旋转六边形弹球']) {
+>>>>>>> origin/feat/hexagon
       check(titles.some((title) => title.includes(expected)), `卡片包含「${expected}」`);
     }
     check(
@@ -140,14 +154,24 @@ async function main() {
     await page.screenshot({ path: path.join(OUT_DIR, 'gallery-desktop.png'), fullPage: true });
 
     await page.locator('#gallery-categories button', { hasText: 'WebGL' }).click();
-    check((await cardCount(page)) === 1, '按分类 WebGL 筛选得到 1 张卡片');
+    check((await cardCount(page)) === WEBGL_COUNT, `按分类 WebGL 筛选得到 ${WEBGL_COUNT} 张卡片`);
     check(
+<<<<<<< HEAD
       (await page.locator('#gallery-status').textContent()).includes(`显示 1 / 共 ${ITEM_COUNT} 个效果`),
       `筛选后状态区显示 1 / ${ITEM_COUNT}`,
+=======
+      (await page.locator('#gallery-status').textContent()).includes(
+        `显示 ${WEBGL_COUNT} / 共 ${ITEM_COUNT} 个效果`,
+      ),
+      `筛选后状态区显示 ${WEBGL_COUNT} / ${ITEM_COUNT}`,
+>>>>>>> origin/feat/hexagon
     );
 
     await page.locator('#gallery-tag-filters button', { hasText: '交互' }).click();
-    check((await cardCount(page)) === 0, '分类 + 标签组合无结果时卡片清零');
+    check(
+      (await cardCount(page)) === WEBGL_INTERACTIVE_COUNT,
+      '分类 + 标签组合结果与清单一致',
+    );
     check(await page.locator('#gallery-empty').isVisible(), '无结果显示空态');
     check(
       (await page.locator('#gallery-empty').textContent()).includes('没有找到匹配的效果'),
@@ -307,7 +331,7 @@ async function main() {
         '新记录分类自动进入筛选',
       );
       await extra.screenshot({
-        path: path.join(OUT_DIR, 'gallery-extensibility-5-cards.png'),
+        path: path.join(OUT_DIR, 'gallery-extensibility-extra-card.png'),
         fullPage: true,
       });
     } finally {

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>旋转六边形弹球 · 重力与碰撞物理演示 | 澄屿科技</title>
+  <meta name="description" content="旋转六边形弹球：原生 Canvas 与自写物理引擎，在持续顺时针旋转的六边形容器内演示真实重力、球壁碰撞与球球碰撞。">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/hexagon.css">
+</head>
+<body class="hexagon-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <main id="main" class="hex-stage">
+    <h1 class="visually-hidden">旋转六边形弹球物理演示</h1>
+
+    <canvas id="hexagon-canvas" class="hex-canvas" width="1280" height="720" tabindex="0" aria-label="持续顺时针旋转的六边形容器，内部彩色小球受重力下落并与旋转的壁及彼此碰撞">您的浏览器不支持 canvas，无法显示物理演示。</canvas>
+
+    <p class="visually-hidden" id="scene-description">画面中央是一个透明描边的正六边形容器，它以恒定角速度顺时针旋转。容器内多个不同颜色的实心小球在重力作用下下落，与旋转的六条边以及彼此发生弹性碰撞，所有球始终被约束在容器内部。</p>
+
+    <header class="hex-hud" aria-label="实时状态">
+      <div class="hex-brand">
+        <span class="hex-brand-la">HEXA BALL</span>
+        <span class="hex-brand-cn">旋转六边形弹球</span>
+      </div>
+      <dl class="hex-stats">
+        <div class="hex-stat">
+          <dt>模拟时长</dt>
+          <dd data-stat="time">0.0s</dd>
+        </div>
+        <div class="hex-stat">
+          <dt>小球</dt>
+          <dd data-stat="balls">8</dd>
+        </div>
+        <div class="hex-stat">
+          <dt>最大穿透</dt>
+          <dd data-stat="penetration">0.000</dd>
+        </div>
+        <div class="hex-stat">
+          <dt>帧率</dt>
+          <dd data-stat="fps">—</dd>
+        </div>
+      </dl>
+    </header>
+
+    <a class="back-home" href="./">← 返回澄屿科技</a>
+
+    <section class="hex-console" aria-label="演示控制">
+      <p class="hex-status" id="hex-status" role="status" aria-live="polite">正在启动物理演示…</p>
+      <h2 class="hex-console-title">演示控制</h2>
+
+      <div class="hex-controls">
+        <div class="hex-control">
+          <label class="hex-control-row" for="gravity">
+            <span>重力加速度</span>
+            <output id="gravity-value" for="gravity">1000</output>
+          </label>
+          <input id="gravity" class="hex-range" type="range" min="100" max="2400" step="20" value="1000" aria-describedby="gravity-value">
+        </div>
+
+        <div class="hex-control">
+          <label class="hex-control-row" for="ball-count">
+            <span>小球数量</span>
+            <output id="ball-count-value" for="ball-count">8</output>
+          </label>
+          <input id="ball-count" class="hex-range" type="range" min="1" max="20" step="1" value="8" aria-describedby="ball-count-value">
+        </div>
+
+        <div class="hex-control">
+          <label class="hex-control-row" for="rotation-speed">
+            <span>旋转速度</span>
+            <output id="rotation-speed-value" for="rotation-speed">0.70</output>
+          </label>
+          <input id="rotation-speed" class="hex-range" type="range" min="0" max="2.4" step="0.05" value="0.7" aria-describedby="rotation-speed-value">
+        </div>
+
+        <div class="hex-control">
+          <label class="hex-control-row" for="restitution">
+            <span>弹性系数</span>
+            <output id="restitution-value" for="restitution">0.82</output>
+          </label>
+          <input id="restitution" class="hex-range" type="range" min="0.4" max="0.98" step="0.01" value="0.82" aria-describedby="restitution-value">
+        </div>
+      </div>
+
+      <div class="hex-actions">
+        <button id="toggle-play" class="hex-btn" type="button" aria-pressed="false">暂停</button>
+        <button id="reset" class="hex-btn hex-btn-ghost" type="button">重置</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="assets/js/hexagon.js"></script>
+</body>
+</html>
