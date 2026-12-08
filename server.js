@@ -15,6 +15,7 @@ const PAGE_ROUTES = new Map([
   ['/helios', 'helios.html'],
   ['/eclipse', 'eclipse.html'],
   ['/gallery', 'gallery.html'],
+  ['/minecraft', 'minecraft.html'],
 ]);
 
 const HTML_REDIRECTS = new Map([
@@ -26,6 +27,7 @@ const HTML_REDIRECTS = new Map([
   ['/helios.html', '/helios'],
   ['/eclipse.html', '/eclipse'],
   ['/gallery.html', '/gallery'],
+  ['/minecraft.html', '/minecraft'],
 ]);
 
 const MIME_TYPES = Object.freeze({

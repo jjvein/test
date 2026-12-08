@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/",
-    "test:e2e": "node tests/e2e/helios.e2e.js"
+    "test:e2e": "node tests/e2e/helios.e2e.js",
+    "test:e2e:minecraft": "node tests/e2e/minecraft.e2e.js"
   },
   "engines": {
     "node": ">=20"

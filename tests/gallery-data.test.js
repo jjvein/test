@@ -13,7 +13,7 @@ function readManifest() {
   return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 }
 
-test('gallery.json 可被规范化且包含 4 个首批作品', async () => {
+test('gallery.json 可被规范化且包含 5 个作品', async () => {
   const core = await corePromise;
   const raw = readManifest();
   const { items, issues } = core.normalizeManifest(raw);
@@ -22,7 +22,7 @@ test('gallery.json 可被规范化且包含 4 个首批作品', async () => {
   assert.deepEqual(issues, []);
   assert.deepEqual(
     items.map((item) => item.id),
-    ['brand-site', 'helios', 'sunny', 'eclipse'],
+    ['brand-site', 'helios', 'sunny', 'eclipse', 'minecraft'],
   );
   for (const item of items) {
     assert.ok(item.title && item.summary && item.category, `${item.id} 信息完整`);
@@ -54,10 +54,10 @@ test('清单分类与标签覆盖官网、WebGL 与 Three.js 等效果', async (
   const categories = facets.categories.map((facet) => facet.value);
   const tags = facets.tags.map((facet) => facet.value);
 
-  for (const category of ['官网', 'WebGL', 'Three.js']) {
+  for (const category of ['官网', 'WebGL', 'Three.js', '3D 游戏']) {
     assert.ok(categories.includes(category), `分类应包含 ${category}`);
   }
-  for (const tag of ['响应式', 'WebGL', 'Three.js']) {
+  for (const tag of ['响应式', 'WebGL', 'Three.js', '体素', '第一人称']) {
     assert.ok(tags.includes(tag), `标签应包含 ${tag}`);
   }
 });
