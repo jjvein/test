@@ -28,6 +28,7 @@ const EXPECTED_TITLES = [
   'HELIOS 太阳表面观测台',
   'Sunny AI Agent 产品落地页',
   '蚀象仪 ECLIPSARIUM',
+  '机械镂空腕表',
   '鹈鹕骑自行车',
 ];
 

@@ -15,6 +15,7 @@ const PAGE_ROUTES = new Map([
   ['/helios', 'helios.html'],
   ['/eclipse', 'eclipse.html'],
   ['/gallery', 'gallery.html'],
+  ['/watch', 'watch.html'],
   ['/pelican', 'pelican.html'],
 ]);
 
@@ -27,6 +28,7 @@ const HTML_REDIRECTS = new Map([
   ['/helios.html', '/helios'],
   ['/eclipse.html', '/eclipse'],
   ['/gallery.html', '/gallery'],
+  ['/watch.html', '/watch'],
   ['/pelican.html', '/pelican'],
 ]);
 

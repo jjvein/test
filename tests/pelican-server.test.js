@@ -60,7 +60,7 @@ test('画廊清单经服务端可见鹈鹕条目', async () => {
 });
 
 test('新增 /pelican 路由后既有全部页面路由仍可用', async () => {
-  const routes = ['/', '/about', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery'];
+  const routes = ['/', '/about', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery', '/watch'];
   for (const route of routes) {
     const res = await fetch(baseUrl + route);
     assert.equal(res.status, 200, `${route} 应返回 200`);

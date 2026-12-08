@@ -42,9 +42,19 @@
       "tech": ["Three.js", "WebGL"]
     },
     {
+      "id": "watch",
+      "title": "机械镂空腕表",
+      "summary": "纯 SVG 绘制的镂空腕表：六个齿轮沿弧线啮合转动，时、分、秒针由本地系统时间直接驱动。",
+      "category": "机械插画",
+      "tags": ["SVG", "机械", "实时时间"],
+      "path": "watch.html",
+      "thumbnail": "assets/img/gallery/watch.svg",
+      "tech": ["SVG", "原生 JS"]
+    },
+    {
       "id": "pelican",
       "title": "鹈鹕骑自行车",
-      "summary": "一幅手工 SVG 插画：白色鹈鹕坐在车座上，蹼足踩着踏板、翅膀扶着车把，穿行在晴天草地上。",
+      "summary": "一幅手工 SVG 插画：白色鹈鹕坐在车座上，蹼足踩着踏板、翅膀扶着车把，车轮飞转、车身起伏，一路骑过晴天草地。",
       "category": "SVG 插画",
       "tags": ["SVG", "插画", "手绘"],
       "path": "pelican.html",
