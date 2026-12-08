@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>可玩 3D 我的世界 · 体素世界 | 澄屿科技</title>
+  <meta name="description" content="用原生 Three.js 构建的可玩简易 3D 我的世界：第一人称探索、破坏与放置方块、程序化地形与昼夜光影循环，全程零外部素材。">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/minecraft.css">
+</head>
+<body class="mc-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <main id="main" class="mc-stage">
+    <h1 class="visually-hidden">可玩简易 3D 我的世界</h1>
+
+    <canvas id="minecraft-canvas" class="mc-canvas" width="1280" height="720" tabindex="0" aria-label="3D 体素世界：第一人称可移动、跳跃、破坏与放置方块，支持昼夜循环">您的浏览器不支持 canvas，无法显示 3D 世界。</canvas>
+
+    <div class="mc-vignette" aria-hidden="true"></div>
+    <div class="mc-crosshair" id="mc-crosshair" aria-hidden="true"></div>
+
+    <a class="mc-back" href="./">← 返回澄屿科技</a>
+
+    <section class="mc-hud" aria-label="游戏状态">
+      <div class="mc-hud-brand">
+        <span class="mc-hud-logo">VOXEL</span>
+        <span class="mc-hud-sub">体素世界</span>
+      </div>
+      <div class="mc-hud-row">
+        <span class="mc-hud-label">当前材质</span>
+        <span class="mc-swatch mc-swatch--grass" id="hud-swatch" aria-hidden="true"></span>
+        <strong class="mc-hud-value" id="hud-material-name">草方块</strong>
+      </div>
+      <div class="mc-hud-row">
+        <span class="mc-hud-label">世界时间</span>
+        <strong class="mc-hud-value" id="hud-time">—</strong>
+        <span class="mc-hud-phase" id="hud-phase">—</span>
+        <button class="mc-speed" id="hud-speed" type="button" aria-label="切换时间流速">时间 ×1</button>
+      </div>
+      <p class="mc-hint" id="hud-hint">点击画面锁定鼠标 · WASD 移动 · 空格跳跃 · Shift 加速 · 左键破坏 / 右键放置</p>
+    </section>
+
+    <ol class="mc-hotbar" id="mc-hotbar" aria-label="材质快捷栏">
+      <li><button type="button" class="mc-slot is-active" data-material="grass"><span class="mc-slot-key">1</span><span class="mc-swatch mc-swatch--grass" aria-hidden="true"></span><span class="mc-slot-name">草</span></button></li>
+      <li><button type="button" class="mc-slot" data-material="dirt"><span class="mc-slot-key">2</span><span class="mc-swatch mc-swatch--dirt" aria-hidden="true"></span><span class="mc-slot-name">泥土</span></button></li>
+      <li><button type="button" class="mc-slot" data-material="stone"><span class="mc-slot-key">3</span><span class="mc-swatch mc-swatch--stone" aria-hidden="true"></span><span class="mc-slot-name">石头</span></button></li>
+      <li><button type="button" class="mc-slot" data-material="wood"><span class="mc-slot-key">4</span><span class="mc-swatch mc-swatch--wood" aria-hidden="true"></span><span class="mc-slot-name">木头</span></button></li>
+      <li><button type="button" class="mc-slot" data-material="leaves"><span class="mc-slot-key">5</span><span class="mc-swatch mc-swatch--leaves" aria-hidden="true"></span><span class="mc-slot-name">树叶</span></button></li>
+      <li><button type="button" class="mc-slot" data-material="sand"><span class="mc-slot-key">6</span><span class="mc-swatch mc-swatch--sand" aria-hidden="true"></span><span class="mc-slot-name">沙</span></button></li>
+    </ol>
+
+    <div class="mc-overlay" id="pause-overlay">
+      <div class="mc-overlay-card">
+        <p class="mc-overlay-title">点击画面开始探索</p>
+        <p class="mc-overlay-text">WASD 移动 · 空格跳跃 · Shift 加速<br>左键破坏 / 右键放置 · 1-6 或滚轮切换材质<br>T 调节时间流速 · Esc 释放鼠标</p>
+      </div>
+    </div>
+
+    <div class="mc-notice" id="mobile-notice" hidden>
+      <p>检测到触屏设备：指针锁定与键鼠操作需在桌面浏览器体验，场景仍会正常渲染。</p>
+    </div>
+
+    <div class="mc-fallback" id="webgl-fallback" hidden>
+      <h2>无法启动 3D 世界</h2>
+      <p>当前浏览器或设备不支持 WebGL，或已被禁用。请更新浏览器后重试。</p>
+      <a class="mc-fallback-link" href="./">返回澄屿科技首页</a>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/minecraft.js"></script>
+</body>
+</html>
