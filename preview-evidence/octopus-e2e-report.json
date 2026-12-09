@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-09T11:52:53.117Z",
+  "baseUrl": "http://127.0.0.1:33389",
+  "total": 27,
+  "passed": 27,
+  "failed": 0,
+  "checks": [
+    {
+      "ok": true,
+      "message": "页面标题包含作品名"
+    },
+    {
+      "ok": true,
+      "message": "主标题正确"
+    },
+    {
+      "ok": true,
+      "message": "SVG 插画可见"
+    },
+    {
+      "ok": true,
+      "message": "底鼓存在"
+    },
+    {
+      "ok": true,
+      "message": "军鼓存在"
+    },
+    {
+      "ok": true,
+      "message": "两个桶鼓存在"
+    },
+    {
+      "ok": true,
+      "message": "踩镲存在"
+    },
+    {
+      "ok": true,
+      "message": "吊镲存在"
+    },
+    {
+      "ok": true,
+      "message": "八条触手存在"
+    },
+    {
+      "ok": true,
+      "message": "吸盘成排（43 个）"
+    },
+    {
+      "ok": true,
+      "message": "四根鼓槌存在"
+    },
+    {
+      "ok": true,
+      "message": "墨镜存在"
+    },
+    {
+      "ok": true,
+      "message": "底鼓踩锤存在"
+    },
+    {
+      "ok": true,
+      "message": "默认演奏动画运行中（running）"
+    },
+    {
+      "ok": true,
+      "message": "鼓槌持续挥动（matrix(0.970369, -0.241626, 0.241626, 0.970369, 0, 0) → matrix(0.998578, -0.0533075, 0.0533075, 0.998578, 0, 0)）"
+    },
+    {
+      "ok": true,
+      "message": "页面源码不含 base64 内嵌图片"
+    },
+    {
+      "ok": true,
+      "message": "零外部/内嵌图片请求（无）"
+    },
+    {
+      "ok": true,
+      "message": "移动端 SVG 可见"
+    },
+    {
+      "ok": true,
+      "message": "移动端无横向溢出"
+    },
+    {
+      "ok": true,
+      "message": "减少动态下默认静态（paused）"
+    },
+    {
+      "ok": true,
+      "message": "显式播放恢复动画（running）"
+    },
+    {
+      "ok": true,
+      "message": "动效开关 aria-pressed 同步"
+    },
+    {
+      "ok": true,
+      "message": "显式播放切换到 is-playing 状态"
+    },
+    {
+      "ok": true,
+      "message": "无未捕获页面异常（）"
+    },
+    {
+      "ok": true,
+      "message": "控制台无报错（）"
+    },
+    {
+      "ok": true,
+      "message": "无失败请求（）"
+    },
+    {
+      "ok": true,
+      "message": "无外部站外请求（）"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "externalRequests": [],
+  "imageRequests": [
+    "http://127.0.0.1:33389/assets/img/logo-mark.svg",
+    "http://127.0.0.1:33389/assets/img/logo-mark.svg",
+    "http://127.0.0.1:33389/assets/img/logo-mark.svg"
+  ]
+}

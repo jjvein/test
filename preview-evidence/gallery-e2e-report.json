@@ -1,0 +1,252 @@
+{
+  "generatedAt": "2026-12-09T11:53:02.460Z",
+  "baseUrl": "http://127.0.0.1:38035",
+  "total": 60,
+  "passed": 60,
+  "failed": 0,
+  "checks": [
+    {
+      "ok": true,
+      "message": "桌面渲染 9 张作品卡片"
+    },
+    {
+      "ok": true,
+      "message": "卡片包含「澄屿科技品牌官网」"
+    },
+    {
+      "ok": true,
+      "message": "卡片包含「HELIOS 太阳表面观测台」"
+    },
+    {
+      "ok": true,
+      "message": "卡片包含「Sunny AI Agent 产品落地页」"
+    },
+    {
+      "ok": true,
+      "message": "卡片包含「蚀象仪 ECLIPSARIUM」"
+    },
+    {
+      "ok": true,
+      "message": "卡片包含「机械镂空腕表」"
+    },
+    {
+      "ok": true,
+      "message": "卡片包含「鹈鹕骑自行车」"
+    },
+    {
+      "ok": true,
+      "message": "卡片包含「旋转六边形弹球」"
+    },
+    {
+      "ok": true,
+      "message": "卡片包含「可玩 3D 我的世界」"
+    },
+    {
+      "ok": true,
+      "message": "卡片包含「墨镜章鱼爵士鼓手」"
+    },
+    {
+      "ok": true,
+      "message": "状态区显示共 9 个效果"
+    },
+    {
+      "ok": true,
+      "message": "入口 index.html 可访问（200）"
+    },
+    {
+      "ok": true,
+      "message": "入口 helios.html 可访问（200）"
+    },
+    {
+      "ok": true,
+      "message": "入口 sunny.html 可访问（200）"
+    },
+    {
+      "ok": true,
+      "message": "入口 eclipse.html 可访问（200）"
+    },
+    {
+      "ok": true,
+      "message": "入口 watch.html 可访问（200）"
+    },
+    {
+      "ok": true,
+      "message": "入口 pelican.html 可访问（200）"
+    },
+    {
+      "ok": true,
+      "message": "入口 hexagon.html 可访问（200）"
+    },
+    {
+      "ok": true,
+      "message": "入口 minecraft.html 可访问（200）"
+    },
+    {
+      "ok": true,
+      "message": "入口 octopus.html 可访问（200）"
+    },
+    {
+      "ok": true,
+      "message": "画廊包含「鹈鹕骑自行车」卡片"
+    },
+    {
+      "ok": true,
+      "message": "鹈鹕卡片入口为 pelican.html（pelican.html）"
+    },
+    {
+      "ok": true,
+      "message": "画廊包含「墨镜章鱼爵士鼓手」卡片"
+    },
+    {
+      "ok": true,
+      "message": "章鱼卡片入口为 octopus.html（octopus.html）"
+    },
+    {
+      "ok": true,
+      "message": "每张卡片都有缩略图"
+    },
+    {
+      "ok": true,
+      "message": "缩略图使用懒加载"
+    },
+    {
+      "ok": true,
+      "message": "缩略图异步解码"
+    },
+    {
+      "ok": true,
+      "message": "缩略图全部成功加载"
+    },
+    {
+      "ok": true,
+      "message": "按分类 WebGL 筛选得到 1 张卡片"
+    },
+    {
+      "ok": true,
+      "message": "筛选后状态区显示 1 / 9"
+    },
+    {
+      "ok": true,
+      "message": "分类 + 标签组合结果与清单一致"
+    },
+    {
+      "ok": true,
+      "message": "无结果显示空态"
+    },
+    {
+      "ok": true,
+      "message": "空态文案正确"
+    },
+    {
+      "ok": true,
+      "message": "重置筛选后恢复 9 张卡片"
+    },
+    {
+      "ok": true,
+      "message": "Tab 键可聚焦到作品卡片入口"
+    },
+    {
+      "ok": true,
+      "message": "聚焦入口带无障碍名称：进入「澄屿科技品牌官网」"
+    },
+    {
+      "ok": true,
+      "message": "键盘 Enter 跳转到对应作品页"
+    },
+    {
+      "ok": true,
+      "message": "跳转后的页面为品牌官网首页"
+    },
+    {
+      "ok": true,
+      "message": "品牌官网导航可进入效果画廊"
+    },
+    {
+      "ok": true,
+      "message": "画廊页主标题可见"
+    },
+    {
+      "ok": true,
+      "message": "移动端渲染 9 张卡片"
+    },
+    {
+      "ok": true,
+      "message": "移动端卡片单列对齐"
+    },
+    {
+      "ok": true,
+      "message": "移动端卡片纵向堆叠"
+    },
+    {
+      "ok": true,
+      "message": "移动端无横向溢出"
+    },
+    {
+      "ok": true,
+      "message": "reduced-motion 下卡片过渡被禁用（1e-06s）"
+    },
+    {
+      "ok": true,
+      "message": "reduced-motion 下悬停位移被禁用（none）"
+    },
+    {
+      "ok": true,
+      "message": "空清单时不渲染卡片"
+    },
+    {
+      "ok": true,
+      "message": "空清单显示占位"
+    },
+    {
+      "ok": true,
+      "message": "空清单占位文案正确"
+    },
+    {
+      "ok": true,
+      "message": "空清单时隐藏筛选控件"
+    },
+    {
+      "ok": true,
+      "message": "空清单状态区显示暂无效果"
+    },
+    {
+      "ok": true,
+      "message": "空清单验收后已恢复原清单"
+    },
+    {
+      "ok": true,
+      "message": "追加记录后刷新出现 10 张卡片"
+    },
+    {
+      "ok": true,
+      "message": "新记录卡片可见"
+    },
+    {
+      "ok": true,
+      "message": "新记录分类自动进入筛选"
+    },
+    {
+      "ok": true,
+      "message": "验收后清单已恢复原样（测试记录已移除）"
+    },
+    {
+      "ok": true,
+      "message": "恢复清单后回到 9 张卡片"
+    },
+    {
+      "ok": true,
+      "message": "无未捕获页面异常（）"
+    },
+    {
+      "ok": true,
+      "message": "控制台无报错（）"
+    },
+    {
+      "ok": true,
+      "message": "无失败请求（）"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": []
+}
