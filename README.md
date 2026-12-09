@@ -1,10 +1,6 @@
 # 澄屿科技 CHENGYU · 品牌官网
 
-<<<<<<< HEAD
-响应式品牌官网，包含首页、关于我们、公司介绍、联系我们四个页面，以及 HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪三维日食演示、鹈鹕骑自行车 SVG 插画与数据驱动的效果画廊，配套零第三方依赖的 Node 静态服务器、可用的联系表单接口与自动化测试。
-=======
-响应式品牌官网，包含首页、关于我们、公司介绍、联系我们四个页面，以及 HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪三维日食演示、可玩 3D 我的世界与数据驱动的效果画廊，配套零第三方依赖的 Node 静态服务器、可用的联系表单接口与自动化测试。
->>>>>>> origin/feat/minecraft
+响应式品牌官网，包含首页、关于我们、公司介绍、联系我们四个页面，以及 HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪三维日食演示、鹈鹕骑自行车与墨镜章鱼爵士鼓手 SVG 插画、机械镂空腕表、旋转六边形弹球、可玩 3D 我的世界与数据驱动的效果画廊，配套零第三方依赖的 Node 静态服务器、可用的联系表单接口与自动化测试。
 
 ## 快速开始
 
@@ -38,11 +34,10 @@ npm test           # Node 20 内置测试运行器，零依赖
 ├── eclipse.html           # 蚀象仪 ECLIPSARIUM 三维日食演示
 ├── minecraft.html         # 可玩 3D 我的世界：第一人称体素世界
 ├── gallery.html           # 效果画廊：数据驱动作品汇总、筛选与跳转
-<<<<<<< HEAD
+├── octopus.html           # 墨镜章鱼爵士鼓手：内联手工 SVG 章鱼演奏爵士鼓与演奏动效
 ├── pelican.html           # 鹈鹕骑自行车 SVG 插画（手工内联 SVG）
-=======
+├── watch.html             # 机械镂空腕表：纯 SVG 机械表盘与走时动画
 ├── hexagon.html           # 旋转六边形弹球：旋转容器内的重力与碰撞物理演示
->>>>>>> origin/feat/hexagon
 ├── 404.html               # 未知路径兜底页
 ├── helios.html            # HELIOS 太阳表面观测台（独立 WebGL 页面）
 ├── sunny.html             # Sunny AI Agent 产品落地页（WebGL 粒子背景）
@@ -51,15 +46,16 @@ npm test           # Node 20 内置测试运行器，零依赖
 │   ├── css/eclipse.css    # 蚀象仪深色主题、移动端控制台与降级样式
 │   ├── css/minecraft.css  # 体素世界 HUD、快捷栏、遮罩与移动端提示
 │   ├── css/gallery.css    # 画廊网格、筛选、空态与动效降级
-<<<<<<< HEAD
+│   ├── css/octopus.css    # 章鱼鼓手页布局、演奏关键帧与减少动态降级
 │   ├── css/pelican.css    # 鹈鹕插画页布局与自适应样式
-=======
+│   ├── css/watch.css      # 腕表页布局与表盘样式
 │   ├── css/hexagon.css    # 弹球舞台、玻璃控制台、移动端与动效降级
->>>>>>> origin/feat/hexagon
 │   ├── css/helios.css     # 观测台专用样式（面板、控制坞、降级、响应式）
 │   ├── js/main.js         # 滚动进度、入场、计数、视差、菜单、表单
 │   ├── js/gallery.js      # 画廊清单加载、筛选与卡片渲染控制器
 │   ├── js/gallery-core.mjs# 清单校验、筛选与卡片渲染纯函数（浏览器与测试共用）
+│   ├── js/octopus-motion.js # 演奏动效开关与减少动态偏好联动
+│   ├── js/pelican-motion.js # 骑行插画动效开关与减少动态偏好联动
 │   ├── js/hexagon.js      # 弹球渲染、控制台绑定与验收钩子
 │   ├── js/hexagon-core.mjs# 六边形几何、重力、球壁/球球碰撞纯物理（浏览器与测试共用）
 │   ├── js/helios-core.js  # 观测台纯逻辑（分级、日志、坐标、参数）可单测
@@ -72,25 +68,19 @@ npm test           # Node 20 内置测试运行器，零依赖
 │   ├── data/gallery.json  # 效果画廊清单：新增作品只追加一条记录
 │   ├── vendor/            # 本地 three.js r160 与 OrbitControls
 │   └── img/               # 本地 SVG 品牌标记、favicon 与画廊缩略图
-│       └── gallery/pelican.svg # 鹈鹕骑自行车画廊缩略图
+│       └── gallery/       # 各作品本地 SVG 缩略图（含 octopus.svg 章鱼鼓手）
 ├── scripts/verify-eclipse.cjs # Playwright + SwiftShader 浏览器端到端验证
 ├── scripts/verify-gallery.cjs # 画廊桌面/移动端、筛选与可扩展性端到端验证
 ├── scripts/verify-hexagon.cjs # 弹球渲染、60 秒长跑边界、控制与移动端端到端验证
+├── scripts/verify-octopus.cjs # 章鱼鼓手渲染、演奏动效、减少动态与动效开关端到端验证
+├── scripts/verify-watch.cjs # 腕表走时与表盘渲染端到端验证
 ├── data/                  # 运行期写入 inquiries.jsonl（已 gitignore）
-└── tests/                 # server / contact / static / gallery / hexagon / helios / sunny / eclipse 等 node:test 套件
+└── tests/                 # server / contact / static / gallery / watch / pelican / hexagon / minecraft / octopus / helios / sunny / eclipse 等 node:test 套件
 ```
 
 ## 服务器与接口
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-- 干净 URL：`/`、`/about`、`/company`、`/contact`、`/sunny`、`/helios`、`/eclipse`、`/gallery`、`/pelican`；各页 `.html` 与尾斜杠地址会 301 到对应干净 URL
-=======
-- 干净 URL：`/`、`/about`、`/company`、`/contact`、`/sunny`、`/helios`、`/eclipse`、`/gallery`、`/hexagon`；各页 `.html` 与尾斜杠地址会 301 到对应干净 URL
->>>>>>> origin/feat/hexagon
-=======
-- 干净 URL：`/`、`/about`、`/company`、`/contact`、`/sunny`、`/helios`、`/eclipse`、`/gallery`、`/minecraft`；各页 `.html` 与尾斜杠地址会 301 到对应干净 URL
->>>>>>> origin/feat/minecraft
+- 干净 URL：`/`、`/about`、`/company`、`/contact`、`/sunny`、`/helios`、`/eclipse`、`/gallery`、`/watch`、`/pelican`、`/hexagon`、`/minecraft`、`/octopus`；各页 `.html` 与尾斜杠地址会 301 到对应干净 URL
 - `GET /healthz` → `200 {"status":"ok","uptime":...}`
 - `POST /api/contact` → 校验 `name`、`email`、`message`（必填）与 `company`（选填），限制请求体 32KB 与单 IP 频率，成功后追加写入 `data/inquiries.jsonl`
 - 安全响应头：CSP、`X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy`、`Permissions-Policy` 等
@@ -152,13 +142,24 @@ npm install --offline --no-save playwright-core
 npm run test:e2e:minecraft   # 可附加证据输出目录：npm run test:e2e:minecraft -- <dir>
 ```
 
+## 墨镜章鱼爵士鼓手
+
+访问 `/octopus`：一张内联手工 SVG 动画插画。戴墨镜的章鱼激情演奏完整爵士鼓组，纯 SVG 原生元素勾勒、CSS 驱动演奏循环，不引入外部图片、base64 图片或任何运行时库。
+
+- 鼓组按真实摆放：底鼓（含鼓耳、螺杆、八字鼓腿与 JAZZ 鼓面）、踩锤踏板、军鼓及支架、一高一低两个桶鼓、双片踩镲及支架、吊镲及支架
+- 八条触手分工：四条握槌分别敲击吊镲/高桶鼓/低桶鼓/军鼓（四条鼓槌节奏各异），一条踩底鼓踏板、一条扶踩镲支架，另两条随节奏卷曲托举；每条触手都带成排吸盘
+- 动效：鼓槌挥击、镲片振动、踩锤起落、身体律动、舞台光晕呼吸、音符上浮全部为 CSS 关键帧；`prefers-reduced-motion: reduce` 下默认暂停在完整静态画面，页面提供「暂停/播放演奏动画」按钮可显式播放（覆盖 `styles.css` 全局动画时长压缩）
+- 无障碍与响应式：SVG 带 `role="img"`、`title`/`desc` 与 `aria-label`，移动端 375px 无横向溢出；页面不内联样式/脚本/事件，符合 CSP `style-src 'self'` / `script-src 'self'`
+- 已加入效果画廊（分类「SVG 插画」），仅向 `assets/data/gallery.json` 追加一条记录即可出现入口
+- 自动化测试：`tests/octopus-page.test.js` 覆盖语义结构、鼓组/触手/吸盘、动效与减少动态规则；`tests/octopus-server.test.js` 覆盖 `/octopus` 路由、重定向、MIME、安全头与既有路由回归；浏览器端到端：
+  ```bash
+  npm install --offline --no-save playwright-core
+  node scripts/verify-octopus.cjs   # 证据输出目录可用 OUT_DIR 指定
+  ```
+
 ## 效果画廊
 
-<<<<<<< HEAD
-访问 `/gallery`：以卡片网格集中展示全部效果作品，首批收录品牌官网、HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪 ECLIPSARIUM、机械镂空腕表与鹈鹕骑自行车（SVG 插画），卡片包含名称、一句话简介、分类标签、缩略图与进入入口。
-=======
-访问 `/gallery`：以卡片网格集中展示全部效果作品，首批收录品牌官网、HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪 ECLIPSARIUM 与可玩 3D 我的世界，卡片包含名称、一句话简介、分类标签、缩略图与进入入口。
->>>>>>> origin/feat/minecraft
+访问 `/gallery`：以卡片网格集中展示全部效果作品，首批收录品牌官网、HELIOS 太阳观测台、Sunny 产品落地页、蚀象仪 ECLIPSARIUM、机械镂空腕表、鹈鹕骑自行车（SVG 插画）、旋转六边形弹球、可玩 3D 我的世界与墨镜章鱼爵士鼓手（SVG 插画），卡片包含名称、一句话简介、分类标签、缩略图与进入入口。
 
 - 清单集中在 `assets/data/gallery.json`，每条含 `id`、`title`、`summary`、`category`、`tags`、`path`、`thumbnail`、`tech`；**新增效果只需追加一条记录**（及对应页面），无需改动画廊 HTML/JS
 - 运行时读取清单渲染；支持分类与标签组合筛选，空清单或筛选无结果均有占位；缩略图懒加载，缺失或加载失败降级为程序化色块
@@ -198,15 +199,10 @@ npm run test:e2e:minecraft   # 可附加证据输出目录：npm run test:e2e:mi
 - 返工（评审 R1–R3）：桌面取景按扣除右侧控制台后的可视舞台计算（`setViewOffset` + 包围球自适应距离，`resize` 重算），修复 1280×800 初始全景地球被面板遮挡；E2E 改为屏幕投影可见性/遮挡/多视口与返回链接命中断言；「返回澄屿科技」移至左上区域并提升层级
 - 新增效果画廊：`/gallery` 页面、`assets/data/gallery.json` 数据清单、`gallery-core.mjs` 纯函数、画廊控制器与样式、4 张本地 SVG 缩略图；新增作品只需追加清单记录，服务端对清单使用 `no-cache`，品牌站导航加入入口；补充单测与 `scripts/verify-gallery.cjs` 浏览器验收
 - 修复基线遗留的 `README.md` 合并冲突标记（合并保留 helios 与 eclipse 两份目录/路由说明），属存量问题归因，非本次需求引入
-<<<<<<< HEAD
-<<<<<<< HEAD
 - 新增鹈鹕骑自行车 SVG 插画：`/pelican` 页面（内联手工 SVG）、`assets/css/pelican.css`、`assets/img/gallery/pelican.svg` 缩略图与 `gallery.json` 第 6 条记录；返工修复 `scripts/verify-gallery.cjs` 的条数硬编码（改为按清单长度驱动并补鹈鹕卡片断言），并同步本 README
 - 按验收反馈补充骑行动效：纯 CSS 实现车轮持续旋转、车身骑行起伏、双腿蹬踏、头部与喉囊轻摆、速度线后掠与云朵漂移；`prefers-reduced-motion: reduce` 时默认暂停在首帧，保持静态插画可读
 - 第二轮返工：车轮增加非对称旋转标记（亮色辐条/偏心轮毂点/气门嘴）让转动一眼可辨，新增地面参照循环后移；曲柄改为 ±18° 往复蹬踏并让踏板反向自转保持水平、蹼足随踏板移动；新增「暂停/播放动效」按钮，减少动态下默认暂停且可显式播放（覆盖 `styles.css` 全局 `!important` 的动画时长限制）
 - 合并 `origin/master` 的机械镂空腕表（工单 10008）：画廊清单 6 条、`/watch` 与 `/pelican` 路由并存，画廊 E2E 改为按清单长度驱动并同步 README
-=======
 - 新增旋转六边形弹球：`/hexagon` 页面、`hexagon-core.mjs` 自写物理（旋转壁相对速度碰撞 + 凸多边形硬约束）、渲染控制器与样式、本地 SVG 缩略图、`server.js` 路由与画廊清单条目；补充物理单测（含 60 秒长跑）与 `scripts/verify-hexagon.cjs` 浏览器验收；画廊 E2E 改为按清单动态计数，既有路由与页面未改动
->>>>>>> origin/feat/hexagon
-=======
 - 新增可玩 3D 我的世界：`/minecraft` 页面、`minecraft-core.mjs` 体素/地形/射线/昼夜纯逻辑、`minecraft.js` 区块合并渲染与第一人称交互、程序化 Canvas 纹理图集、本地 SVG 缩略图、画廊「3D 游戏」条目与服务端路由；补充核心逻辑/页面/服务测试与 SwiftShader 真实浏览器验收；既有页面与画廊结构未改
->>>>>>> origin/feat/minecraft
+- 新增墨镜章鱼爵士鼓手：`/octopus` 页面（内联手工 SVG 章鱼 + 完整爵士鼓组）、`assets/css/octopus.css` 演奏关键帧与减少动态降级、`assets/js/octopus-motion.js` 动效开关、`assets/img/gallery/octopus.svg` 缩略图与 `gallery.json` 第 9 条记录（分类「SVG 插画」）、`server.js` 路由；补充页面/服务单测与 `scripts/verify-octopus.cjs` 真实浏览器验收；订单范围内一并修复基线遗留的文件级合并冲突标记（`tests/gallery-*.test.js`、`scripts/verify-gallery.cjs`、本 README），并将画廊计数改为由清单长度驱动、更新 `tests/minecraft-server.test.js` 的过期条目数断言

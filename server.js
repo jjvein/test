@@ -19,6 +19,7 @@ const PAGE_ROUTES = new Map([
   ['/pelican', 'pelican.html'],
   ['/hexagon', 'hexagon.html'],
   ['/minecraft', 'minecraft.html'],
+  ['/octopus', 'octopus.html'],
 ]);
 
 const HTML_REDIRECTS = new Map([
@@ -34,6 +35,7 @@ const HTML_REDIRECTS = new Map([
   ['/pelican.html', '/pelican'],
   ['/hexagon.html', '/hexagon'],
   ['/minecraft.html', '/minecraft'],
+  ['/octopus.html', '/octopus'],
 ]);
 
 const MIME_TYPES = Object.freeze({

@@ -2,9 +2,14 @@
 
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { createServer } = require('../server.js');
+
+const MANIFEST = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '..', 'assets/data/gallery.json'), 'utf8'),
+);
 
 let server;
 let baseUrl;
@@ -69,7 +74,7 @@ test('画廊清单包含 minecraft 条目且入口、缩略图可访问', async 
   const res = await fetch(`${baseUrl}/assets/data/gallery.json`);
   assert.equal(res.status, 200);
   const data = await res.json();
-  assert.equal(data.items.length, 5);
+  assert.equal(data.items.length, MANIFEST.items.length);
   const entry = data.items.find((item) => item.id === 'minecraft');
   assert.ok(entry, '清单应包含 minecraft');
   assert.equal(entry.category, '3D 游戏');
