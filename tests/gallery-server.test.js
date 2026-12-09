@@ -2,9 +2,14 @@
 
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { createServer } = require('../server.js');
+
+const ROOT = path.join(__dirname, '..');
+const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/gallery.json'), 'utf8'));
+const ITEM_COUNT = MANIFEST.items.length;
 
 let server;
 let baseUrl;
@@ -46,17 +51,10 @@ test('画廊清单以 JSON 且 no-cache 提供，便于追加条目后即时生�
   assert.match(res.headers.get('content-type'), /application\/json/);
   assert.match(res.headers.get('cache-control') || '', /no-cache/);
   const data = await res.json();
-<<<<<<< HEAD
-<<<<<<< HEAD
-  assert.equal(data.items.length, 6);
-=======
-  assert.equal(data.items.length, 5);
->>>>>>> origin/feat/hexagon
-=======
-  assert.equal(data.items.length, 5);
->>>>>>> origin/feat/minecraft
+  assert.equal(data.items.length, ITEM_COUNT);
   assert.equal(data.items[0].id, 'brand-site');
   assert.ok(data.items.some((item) => item.id === 'pelican'), '清单应包含鹈鹕插画条目');
+  assert.ok(data.items.some((item) => item.id === 'octopus-drummer'), '清单应包含章鱼鼓手条目');
 });
 
 test('画廊脚本、样式与缩略图以正确 MIME 提供', async () => {
@@ -68,6 +66,7 @@ test('画廊脚本、样式与缩略图以正确 MIME 提供', async () => {
     ['/assets/img/gallery/helios.svg', /image\/svg\+xml/],
     ['/assets/img/gallery/sunny.svg', /image\/svg\+xml/],
     ['/assets/img/gallery/eclipse.svg', /image\/svg\+xml/],
+    ['/assets/img/gallery/octopus.svg', /image\/svg\+xml/],
   ];
   for (const [route, pattern] of expectations) {
     const res = await fetch(baseUrl + route);
@@ -77,7 +76,21 @@ test('画廊脚本、样式与缩略图以正确 MIME 提供', async () => {
 });
 
 test('新增画廊路由后既有页面路由全部仍可用', async () => {
-  const routes = ['/', '/about', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery', '/hexagon'];
+  const routes = [
+    '/',
+    '/about',
+    '/company',
+    '/contact',
+    '/sunny',
+    '/helios',
+    '/eclipse',
+    '/gallery',
+    '/watch',
+    '/pelican',
+    '/hexagon',
+    '/minecraft',
+    '/octopus',
+  ];
   for (const route of routes) {
     const res = await fetch(baseUrl + route);
     assert.equal(res.status, 200, `${route} 应返回 200`);

@@ -137,6 +137,24 @@
         "Three.js",
         "程序化纹理"
       ]
+    },
+    {
+      "id": "octopus-drummer",
+      "title": "墨镜章鱼爵士鼓手",
+      "summary": "一幅纯手绘 SVG 动画插画：戴墨镜的章鱼用八条触手分工演奏爵士架子鼓，四槌敲击不同鼓面、一条踩底鼓踏板，镲片振动、身体随节奏律动。",
+      "category": "SVG 插画",
+      "tags": [
+        "SVG",
+        "插画",
+        "爵士",
+        "动画"
+      ],
+      "path": "octopus.html",
+      "thumbnail": "assets/img/gallery/octopus.svg",
+      "tech": [
+        "SVG",
+        "CSS 动画"
+      ]
     }
   ]
 }

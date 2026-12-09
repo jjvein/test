@@ -20,27 +20,15 @@ const CHROMIUM_PATH =
   process.env.CHROMIUM_PATH || '/root/.cache/ms-playwright/chromium-1117/chrome-linux/chrome';
 const DATA_FILE = path.join(ROOT, 'assets/data/gallery.json');
 
-<<<<<<< HEAD
 // 以清单实际长度驱动期望值，避免新增作品后浏览器 E2E 硬编码失效。
 const manifest = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 const ITEM_COUNT = manifest.items.length;
-const EXPECTED_TITLES = [
-  '澄屿科技品牌官网',
-  'HELIOS 太阳表面观测台',
-  'Sunny AI Agent 产品落地页',
-  '蚀象仪 ECLIPSARIUM',
-  '机械镂空腕表',
-  '鹈鹕骑自行车',
-];
-=======
-const manifest = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-const ITEM_COUNT = manifest.items.length;
+const EXPECTED_TITLES = manifest.items.map((item) => item.title);
 const countMatching = (predicate) => manifest.items.filter(predicate).length;
 const WEBGL_COUNT = countMatching((item) => item.category === 'WebGL');
 const WEBGL_INTERACTIVE_COUNT = countMatching(
   (item) => item.category === 'WebGL' && item.tags.includes('交互'),
 );
->>>>>>> origin/feat/hexagon
 
 let chromium;
 try {
@@ -113,11 +101,7 @@ async function main() {
     check((await cardCount(page)) === ITEM_COUNT, `桌面渲染 ${ITEM_COUNT} 张作品卡片`);
 
     const titles = await page.locator('.gallery-card-title').allTextContents();
-<<<<<<< HEAD
     for (const expected of EXPECTED_TITLES) {
-=======
-    for (const expected of ['澄屿科技品牌官网', 'HELIOS 太阳表面观测台', 'Sunny AI Agent 产品落地页', '蚀象仪 ECLIPSARIUM', '旋转六边形弹球']) {
->>>>>>> origin/feat/hexagon
       check(titles.some((title) => title.includes(expected)), `卡片包含「${expected}」`);
     }
     check(
@@ -139,6 +123,11 @@ async function main() {
     const pelicanHref = await pelicanCard.locator('.gallery-card-link').getAttribute('href');
     check(pelicanHref === 'pelican.html', `鹈鹕卡片入口为 pelican.html（${pelicanHref}）`);
 
+    const octopusCard = page.locator('.gallery-card[data-id="octopus-drummer"]');
+    check((await octopusCard.count()) === 1, '画廊包含「墨镜章鱼爵士鼓手」卡片');
+    const octopusHref = await octopusCard.locator('.gallery-card-link').getAttribute('href');
+    check(octopusHref === 'octopus.html', `章鱼卡片入口为 octopus.html（${octopusHref}）`);
+
     const visuals = await page.locator('.gallery-thumb img').evaluateAll((images) =>
       images.map((image) => ({
         lazy: image.getAttribute('loading'),
@@ -156,15 +145,10 @@ async function main() {
     await page.locator('#gallery-categories button', { hasText: 'WebGL' }).click();
     check((await cardCount(page)) === WEBGL_COUNT, `按分类 WebGL 筛选得到 ${WEBGL_COUNT} 张卡片`);
     check(
-<<<<<<< HEAD
-      (await page.locator('#gallery-status').textContent()).includes(`显示 1 / 共 ${ITEM_COUNT} 个效果`),
-      `筛选后状态区显示 1 / ${ITEM_COUNT}`,
-=======
       (await page.locator('#gallery-status').textContent()).includes(
         `显示 ${WEBGL_COUNT} / 共 ${ITEM_COUNT} 个效果`,
       ),
       `筛选后状态区显示 ${WEBGL_COUNT} / ${ITEM_COUNT}`,
->>>>>>> origin/feat/hexagon
     );
 
     await page.locator('#gallery-tag-filters button', { hasText: '交互' }).click();
@@ -299,7 +283,7 @@ async function main() {
       await emptyContext.close();
     }
 
-    // ---------- 可扩展性：临时追加第 7 条 ----------
+    // ---------- 可扩展性：临时追加一条 ----------
     console.log('\n[可扩展性：追加清单记录]');
     const original = fs.readFileSync(DATA_FILE, 'utf8');
     const extraContext = await browser.newContext({ viewport: { width: 1280, height: 800 } });

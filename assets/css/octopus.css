@@ -1,0 +1,563 @@
+/* ==========================================================================
+   墨镜章鱼爵士鼓手 · SVG 插画页
+   复用 styles.css 设计令牌；居中自适应舞台与图形缩放
+   ========================================================================== */
+
+.octopus-main {
+  overflow: hidden;
+}
+
+.octopus-hero {
+  padding: clamp(40px, 6vw, 84px) 0 clamp(16px, 2.4vw, 28px);
+  text-align: center;
+}
+
+.octopus-hero h1 {
+  margin: 10px auto 0;
+  max-width: 16em;
+  font-size: clamp(2.1rem, 5vw, 3.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.octopus-lede {
+  max-width: 58ch;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+}
+
+.octopus-stage {
+  padding-bottom: var(--section-space);
+}
+
+.octopus-figure {
+  margin: 0 auto;
+  max-width: 1000px;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.octopus-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.octopus-caption {
+  margin-top: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+}
+
+.octopus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(26px, 4vw, 40px);
+}
+
+@media (max-width: 640px) {
+  .octopus-figure {
+    padding: 10px;
+    border-radius: var(--radius-md);
+  }
+
+  .octopus-actions .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   演奏动效：四槌敲击不同鼓面、踩锤起落、镲片振动、身体律动、光晕呼吸、音符上浮
+   仅使用 CSS 动画，不引入运行时库
+   - 鼓槌与触手使用 transform-box: view-box + 明确原点，避免缩放错位
+   - 系统「减少动态」偏好下默认暂停在首帧，页面提供显式「播放演奏动画」按钮
+   -------------------------------------------------------------------------- */
+
+@keyframes octo-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes octo-stick-hit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-17deg);
+  }
+}
+
+@keyframes octo-tentacle-swing {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes octo-tentacle-flourish {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes octo-tentacle-press {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes octo-cymbal-wobble {
+  from {
+    transform: rotate(-3.5deg);
+  }
+  to {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes octo-hihat-wobble {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes octo-pedal-press {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes octo-glow-breathe {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+@keyframes octo-beam-breathe {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0.24;
+  }
+}
+
+@keyframes octo-note-float {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+}
+
+@keyframes octo-sweat-drip {
+  0% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+@keyframes octo-spark-pulse {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+.octopus-art .octo-body {
+  transform-box: view-box;
+  transform-origin: 480px 322px;
+  animation: octo-bob 0.9s ease-in-out infinite alternate;
+}
+
+.octopus-art .tentacle {
+  transform-box: view-box;
+}
+
+.octopus-art .tentacle-crash {
+  transform-origin: 585px 285px;
+  animation: octo-tentacle-swing 0.66s ease-in-out infinite alternate;
+}
+
+.octopus-art .tentacle-tom-high {
+  transform-origin: 565px 320px;
+  animation: octo-tentacle-swing 0.5s ease-in-out infinite alternate;
+}
+
+.octopus-art .tentacle-tom-low {
+  transform-origin: 400px 320px;
+  animation: octo-tentacle-swing 0.75s ease-in-out infinite alternate;
+}
+
+.octopus-art .tentacle-snare {
+  transform-origin: 370px 300px;
+  animation: octo-tentacle-swing 0.6s ease-in-out infinite alternate;
+}
+
+.octopus-art .tentacle-pedal {
+  animation: octo-tentacle-press 0.5s ease-in-out infinite alternate;
+}
+
+.octopus-art .tentacle-hihat {
+  transform-origin: 350px 285px;
+  animation: octo-tentacle-swing 3s ease-in-out infinite alternate;
+}
+
+.octopus-art .tentacle-steady {
+  transform-origin: 595px 345px;
+  animation: octo-tentacle-swing 2.2s ease-in-out infinite alternate-reverse;
+}
+
+.octopus-art .tentacle-flourish {
+  transform-origin: 330px 255px;
+  animation: octo-tentacle-flourish 2.4s ease-in-out infinite alternate;
+}
+
+.octopus-art .stick {
+  transform-box: view-box;
+  animation: octo-stick-hit 0.6s ease-in infinite alternate;
+}
+
+.octopus-art .stick-crash {
+  transform-origin: 735px 238px;
+  animation-duration: 0.66s;
+}
+
+.octopus-art .stick-tom-high {
+  transform-origin: 612px 294px;
+  animation-duration: 0.5s;
+}
+
+.octopus-art .stick-tom-low {
+  transform-origin: 419px 304px;
+  animation-duration: 0.75s;
+}
+
+.octopus-art .stick-snare {
+  transform-origin: 296px 406px;
+  animation-duration: 0.6s;
+}
+
+.octopus-art .crash-cymbal {
+  transform-box: view-box;
+  transform-origin: 785px 215px;
+  animation: octo-cymbal-wobble 1.1s ease-in-out infinite alternate;
+}
+
+.octopus-art .hihat-top {
+  transform-box: view-box;
+  transform-origin: 165px 312px;
+  animation: octo-hihat-wobble 0.8s ease-in-out infinite alternate;
+}
+
+.octopus-art .beater {
+  transform-box: view-box;
+  transform-origin: 452px 590px;
+  animation: octo-pedal-press 0.5s ease-in-out infinite alternate;
+}
+
+.octopus-art .stage-glow {
+  transform-box: view-box;
+  animation: octo-glow-breathe 2.8s ease-in-out infinite alternate;
+}
+
+.octopus-art .stage-beam {
+  transform-box: view-box;
+  animation: octo-beam-breathe 3.5s ease-in-out infinite alternate;
+}
+
+.octopus-art .beam-right {
+  animation-delay: -1.4s;
+}
+
+.octopus-art .note {
+  transform-box: view-box;
+  animation: octo-note-float 3s ease-in infinite;
+}
+
+.octopus-art .note-1 {
+  transform-origin: 240px 150px;
+  animation-delay: 0s;
+}
+
+.octopus-art .note-2 {
+  transform-origin: 710px 112px;
+  animation-delay: 1s;
+}
+
+.octopus-art .note-3 {
+  transform-origin: 860px 330px;
+  animation-delay: 2s;
+}
+
+.octopus-art .sweat {
+  transform-box: view-box;
+  transform-origin: 590px 152px;
+  animation: octo-sweat-drip 1.8s ease-in infinite;
+}
+
+.octopus-art .hit-spark {
+  transform-box: view-box;
+  animation: octo-spark-pulse 0.5s ease-in-out infinite alternate;
+}
+
+.octopus-art .spark-crash {
+  animation-delay: -0.2s;
+}
+
+.octopus-art .spark-snare {
+  animation-duration: 0.6s;
+}
+
+/* 手动暂停：按钮切换 .is-paused，仅暂停、不移除动画 */
+.octopus-art.is-paused .octo-body,
+.octopus-art.is-paused .tentacle,
+.octopus-art.is-paused .stick,
+.octopus-art.is-paused .crash-cymbal,
+.octopus-art.is-paused .hihat-top,
+.octopus-art.is-paused .beater,
+.octopus-art.is-paused .stage-glow,
+.octopus-art.is-paused .stage-beam,
+.octopus-art.is-paused .note,
+.octopus-art.is-paused .sweat,
+.octopus-art.is-paused .hit-spark {
+  animation-play-state: paused;
+}
+
+/* 减少动态偏好：默认暂停在首帧，保留完整插画与显式播放按钮 */
+@media (prefers-reduced-motion: reduce) {
+  .octopus-art .octo-body,
+  .octopus-art .tentacle,
+  .octopus-art .stick,
+  .octopus-art .crash-cymbal,
+  .octopus-art .hihat-top,
+  .octopus-art .beater,
+  .octopus-art .stage-glow,
+  .octopus-art .stage-beam,
+  .octopus-art .note,
+  .octopus-art .sweat,
+  .octopus-art .hit-spark {
+    animation-play-state: paused;
+  }
+}
+
+/* 显式播放：置于减少动态媒体查询之后，供其手动开启 */
+.octopus-art.is-playing .octo-body,
+.octopus-art.is-playing .tentacle,
+.octopus-art.is-playing .stick,
+.octopus-art.is-playing .crash-cymbal,
+.octopus-art.is-playing .hihat-top,
+.octopus-art.is-playing .beater,
+.octopus-art.is-playing .stage-glow,
+.octopus-art.is-playing .stage-beam,
+.octopus-art.is-playing .note,
+.octopus-art.is-playing .sweat,
+.octopus-art.is-playing .hit-spark {
+  animation-play-state: running;
+}
+
+/* styles.css 在减少动态下以 !important 把全局动画压到 0.001ms/1 次，
+   这里按组件恢复完整时长与无限循环，否则显式播放会瞬间跳到终帧 */
+@media (prefers-reduced-motion: reduce) {
+  .octopus-art.is-playing .octo-body {
+    animation-duration: 0.9s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .stick-snare {
+    animation-duration: 0.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .stick-crash {
+    animation-duration: 0.66s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .stick-tom-high {
+    animation-duration: 0.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .stick-tom-low {
+    animation-duration: 0.75s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .tentacle-crash {
+    animation-duration: 0.66s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .tentacle-tom-high {
+    animation-duration: 0.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .tentacle-tom-low {
+    animation-duration: 0.75s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .tentacle-snare {
+    animation-duration: 0.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .tentacle-pedal {
+    animation-duration: 0.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .tentacle-hihat {
+    animation-duration: 3s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .tentacle-steady {
+    animation-duration: 2.2s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .tentacle-flourish {
+    animation-duration: 2.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .crash-cymbal {
+    animation-duration: 1.1s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .hihat-top {
+    animation-duration: 0.8s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .beater {
+    animation-duration: 0.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .stage-glow {
+    animation-duration: 2.8s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .stage-beam {
+    animation-duration: 3.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .note {
+    animation-duration: 3s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .sweat {
+    animation-duration: 1.8s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .octopus-art.is-playing .hit-spark {
+    animation-duration: 0.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* 动效开关 */
+.octopus-motion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.octopus-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.octopus-motion-toggle:hover {
+  border-color: var(--accent-strong);
+}
+
+.octopus-motion-toggle:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.octopus-motion-icon {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.octopus-motion-note {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.no-js .octopus-motion {
+  display: none;
+}
