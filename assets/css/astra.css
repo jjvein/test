@@ -1,0 +1,329 @@
+/* ASTRA 星穹粒子场 —— Canvas 2D 穹顶星系
+   深色沉浸页面；舞台/天空/标题样式取自用户提供的画廊版本，页面外壳适配澄屿科技站点约定。 */
+
+.astra-page {
+  /* 深色主题令牌（供舞台控件与外壳使用） */
+  --foreground: #f3f6fb;
+  --muted-foreground: #93a1b5;
+  --card: #0a101c;
+  --card-border: rgba(148, 178, 224, 0.16);
+  --border: rgba(148, 178, 224, 0.22);
+  --primary: #7ab1fe;
+  --space: #03040a;
+
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #0a1430 0%, rgba(10, 20, 48, 0) 60%),
+    var(--space);
+  color: var(--foreground);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.astra-page *,
+.astra-page *::before,
+.astra-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- 无障碍辅助 ---------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  overflow: hidden; white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px; top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #04101f;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 16px; }
+
+.noscript-banner {
+  margin: 0;
+  padding: 12px 20px;
+  background: #2a1d05;
+  color: #ffd98a;
+  text-align: center;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255, 217, 138, 0.25);
+}
+
+/* ---------- 顶栏 ---------- */
+.astra-topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(1180px, 100% - 40px);
+  margin: 0 auto;
+  padding: 20px 0 8px;
+}
+
+.astra-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--foreground);
+}
+.astra-brand img { display: block; border-radius: 9px; }
+.astra-brand .name {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+}
+.astra-brand .sub {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--muted-foreground);
+}
+
+.astra-nav { display: inline-flex; gap: 10px; }
+.astra-nav a {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(10, 16, 28, 0.6);
+  color: var(--foreground);
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.astra-nav a:hover { border-color: var(--primary); background: rgba(122, 177, 254, 0.12); }
+
+/* ---------- 主体外壳 ---------- */
+.astra-shell {
+  width: min(1180px, 100% - 40px);
+  margin: 0 auto;
+  padding: 8px 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.astra-eyebrow {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* ---------- 舞台（用户版本样式，原样保留） ---------- */
+.astra-stage {
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  /* 画廊版本为 378px 卡片；此处放大为沉浸式舞台 */
+  width: 100%;
+  height: clamp(420px, 70vh, 820px);
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  cursor: crosshair;
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+.astra-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --sky-light: 0; /* 入场揭示初始值；JS 逐帧驱动至 1（CSP 禁止内联 style 属性） */
+  -webkit-mask-image: linear-gradient(#000 72%, rgba(0, 0, 0, 0.85) 84%, transparent 100%);
+  mask-image: linear-gradient(#000 72%, rgba(0, 0, 0, 0.85) 84%, transparent 100%);
+}
+.astra-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(68% 100% at 43% 33%, rgba(0, 3, 8, 0.72), transparent 88%),
+    linear-gradient(#020910, #020e19 45%, #031729 72%, #03243d);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 calc(var(--sky-light, 1) * 200% - 100%),
+    transparent calc(var(--sky-light, 1) * 200%)
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(var(--sky-light, 1) * 200% - 100%),
+    transparent calc(var(--sky-light, 1) * 200%)
+  );
+}
+.astra-sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+#bloomCanvas { opacity: 0.4; } /* JS 在入场揭示期间逐帧覆盖 */
+
+.astra-title-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px 22px;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.astra-model-tag {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 22px;
+  line-height: 1.1;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+}
+.astra-wordmark {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 72px;
+  line-height: 0.95;
+  text-shadow: 0 6px 32px rgba(0, 12, 28, 0.75);
+}
+
+.astra-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  pointer-events: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(226, 240, 255, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.5s ease;
+}
+
+/* ---------- 控制行（由 Tailwind 工具类转写为语义样式） ---------- */
+.astra-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 2px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.astra-controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  min-width: 0;
+}
+.astra-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.astra-range {
+  width: 80px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.astra-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+.astra-check { accent-color: var(--primary); cursor: pointer; }
+.astra-replay {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease, border-color 0.2s ease;
+}
+.astra-replay:hover { opacity: 0.85; border-color: var(--primary); }
+.astra-replay:active { transform: scale(0.98); }
+
+.astra-controls :focus-visible,
+.astra-nav a:focus-visible,
+.astra-brand:focus-visible,
+.back-home:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- 返回链接 ---------- */
+.back-home {
+  align-self: center;
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.back-home:hover { color: var(--foreground); }
+
+/* ---------- 无 Canvas 降级 ---------- */
+.astra-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  background: radial-gradient(80% 80% at 50% 30%, #0a1430, #03040a);
+}
+.astra-fallback[hidden] { display: none !important; }
+.astra-fallback h1 { font-size: 28px; letter-spacing: 0.2em; margin: 0 0 12px; }
+.astra-fallback p { color: var(--muted-foreground); max-width: 460px; margin: 0 auto; line-height: 1.7; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 520px) {
+  .astra-model-tag { font-size: 18px; }
+  .astra-wordmark { font-size: 52px; }
+  .astra-stage { height: clamp(360px, 62vh, 560px); border-radius: 12px; }
+  .astra-topbar { padding-top: 14px; }
+  .astra-brand .name { font-size: 15px; letter-spacing: 0.24em; }
+  .astra-controls { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astra-title-overlay,
+  .astra-hint,
+  .astra-replay,
+  .astra-nav a { transition: none; }
+}

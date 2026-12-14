@@ -155,6 +155,24 @@
         "SVG",
         "CSS 动画"
       ]
+    },
+    {
+      "id": "astra-starfield",
+      "title": "ASTRA 星穹粒子场",
+      "summary": "Canvas 2D 穹顶星系：数千颗冰蓝、白与琥珀色星尘沿球面穹顶 cascading 飘落，顶点焦点亮星带四芒衍射星芒与镜头光晕，鼠标靠近排斥扰动、弹簧阻尼回弹，可调下落速度与扰动强度并重播入场。",
+      "category": "粒子动画",
+      "tags": [
+        "Canvas",
+        "粒子",
+        "交互",
+        "星空"
+      ],
+      "path": "astra.html",
+      "thumbnail": "assets/img/gallery/astra.svg",
+      "tech": [
+        "原生 Canvas",
+        "Canvas 2D"
+      ]
     }
   ]
 }

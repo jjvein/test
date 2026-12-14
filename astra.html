@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASTRA · 星穹粒子场 | 澄屿科技 CHENGYU</title>
+  <meta name="description" content="ASTRA 星穹粒子场：Canvas 2D 渲染数千颗星尘沿球面穹顶 cascading 飘落，顶点焦点亮星带四芒衍射星芒与镜头光晕，鼠标靠近排斥扰动星尘，可调下落速度与扰动强度。">
+  <meta name="theme-color" content="#03040a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/astra.css">
+  <script src="assets/js/astra.js" defer></script>
+</head>
+<body class="astra-page">
+  <noscript>
+    <div class="noscript-banner" role="status">
+      JavaScript 已禁用：星穹粒子动画与鼠标交互不可用。请启用 JavaScript 以体验实时星穹。
+    </div>
+  </noscript>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="astra-topbar">
+    <a class="astra-brand" href="./" aria-label="返回澄屿科技 CHENGYU 首页">
+      <img src="assets/img/logo-mark.svg" alt="" width="32" height="32">
+      <span>
+        <span class="name">ASTRA</span>
+        <span class="sub">星穹粒子场</span>
+      </span>
+    </a>
+    <nav class="astra-nav" aria-label="导航">
+      <a href="gallery.html">效果画廊</a>
+      <a href="./">品牌首页</a>
+    </nav>
+  </header>
+
+  <main id="main" class="astra-shell">
+    <h1 class="visually-hidden">ASTRA 星穹粒子场交互演示</h1>
+    <p class="astra-eyebrow">生成艺术 · Generative Art</p>
+
+    <div id="stage" class="astra-stage" aria-label="实时渲染的星穹粒子场：星尘沿球面穹顶飘落，顶点焦点亮星带四芒星芒，移动鼠标可排斥扰动星尘。">
+      <div id="sky" class="astra-sky">
+        <canvas id="bloomCanvas" aria-hidden="true"></canvas>
+        <canvas id="mainCanvas" role="img" aria-label="星穹粒子场画布：数千颗冰蓝、白与琥珀色星尘汇聚成穹顶星系，中心亮星带四芒衍射星芒，星尘闪烁并向下飘落。"></canvas>
+      </div>
+
+      <div id="titleOverlay" class="astra-title-overlay" aria-hidden="true">
+        <span class="astra-model-tag">GPT-6.3</span>
+        <span class="astra-wordmark">Astra</span>
+      </div>
+
+      <div id="hintBadge" class="astra-hint">移动鼠标扰动星尘</div>
+    </div>
+
+    <div id="astra-fallback" class="astra-fallback" hidden>
+      <div>
+        <h1>ASTRA · 星穹粒子场</h1>
+        <p>当前浏览器不支持 Canvas 2D 渲染，无法显示实时星穹。请更换现代浏览器以体验穹顶星系与鼠标扰动。</p>
+      </div>
+    </div>
+
+    <section class="astra-controls" aria-label="演示控制">
+      <div class="astra-controls-group">
+        <label class="astra-control" for="speedInput">
+          <span>下落速度</span>
+          <input id="speedInput" class="astra-range" type="range" min="0.2" max="2.5" step="0.1" value="1.0">
+        </label>
+        <label class="astra-control" for="forceInput">
+          <span>扰动强度</span>
+          <input id="forceInput" class="astra-range" type="range" min="0.3" max="2.5" step="0.1" value="1.2">
+        </label>
+      </div>
+      <div class="astra-controls-group">
+        <label class="astra-toggle" for="toggleTitle">
+          <input id="toggleTitle" class="astra-check" type="checkbox" checked>
+          <span>标题</span>
+        </label>
+        <button id="replayBtn" class="astra-replay" type="button">重播入场</button>
+      </div>
+    </section>
+
+    <a class="back-home" href="./">← 返回澄屿科技</a>
+  </main>
+</body>
+</html>
