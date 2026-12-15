@@ -242,7 +242,7 @@ async function main() {
     await reducedContext.close();
 
     console.log('\n[路由回归]');
-    const routes = ['/', '/about', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery', '/hexagon'];
+    const routes = ['/', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery', '/hexagon'];
     for (const route of routes) {
       const res = await fetch(baseUrl + route);
       check(res.status === 200, `${route} 返回 200（${res.status}）`);

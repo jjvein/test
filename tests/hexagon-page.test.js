@@ -110,7 +110,7 @@ test('/hexagon.html 与 /hexagon/ 均 301 到 /hexagon', async () => {
 });
 
 test('新增 /hexagon 后既有页面路由全部仍可用', async () => {
-  const routes = ['/', '/about', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery', '/hexagon'];
+  const routes = ['/', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery', '/hexagon'];
   for (const route of routes) {
     const res = await fetch(baseUrl + route);
     assert.equal(res.status, 200, `${route} 应返回 200`);

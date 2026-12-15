@@ -40,7 +40,6 @@ function rawRequest(requestPath) {
 
 const pages = [
   ['/', '澄屿科技'],
-  ['/about', '关于我们'],
   ['/company', '公司介绍'],
   ['/contact', '联系我们'],
 ];
@@ -69,10 +68,8 @@ test('未知路径返回 404 页面与 404 状态', async () => {
 test('干净 URL：.html 与尾斜杠均 301 到无后缀路径', async () => {
   const cases = [
     ['/index.html', '/'],
-    ['/about.html', '/about'],
     ['/company.html', '/company'],
     ['/contact.html', '/contact'],
-    ['/about/', '/about'],
     ['/company/', '/company'],
     ['/contact/', '/contact'],
   ];
@@ -119,7 +116,7 @@ test('静态资源 MIME 与缓存策略正确', async () => {
     assert.match(res.headers.get('cache-control') || '', /immutable/);
   }
 
-  const html = await fetch(`${baseUrl}/about`);
+  const html = await fetch(`${baseUrl}/company`);
   assert.match(html.headers.get('cache-control') || '', /no-cache/);
 });
 
@@ -140,7 +137,7 @@ test('HEAD 请求返回响应头且无正文', async () => {
 });
 
 test('不支持的方法返回 405 与 Allow 头', async () => {
-  const res = await fetch(`${baseUrl}/about`, { method: 'POST' });
+  const res = await fetch(`${baseUrl}/company`, { method: 'POST' });
   assert.equal(res.status, 405);
   assert.equal(res.headers.get('allow'), 'GET, HEAD');
 });

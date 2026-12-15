@@ -8,7 +8,6 @@ const ROOT = __dirname;
 
 const PAGE_ROUTES = new Map([
   ['/', 'index.html'],
-  ['/about', 'about.html'],
   ['/company', 'company.html'],
   ['/contact', 'contact.html'],
   ['/sunny', 'sunny.html'],
@@ -25,7 +24,6 @@ const PAGE_ROUTES = new Map([
 
 const HTML_REDIRECTS = new Map([
   ['/index.html', '/'],
-  ['/about.html', '/about'],
   ['/company.html', '/company'],
   ['/contact.html', '/contact'],
   ['/sunny.html', '/sunny'],

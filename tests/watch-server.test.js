@@ -69,7 +69,7 @@ test('画廊清单包含可跳转的腕表条目', async () => {
 });
 
 test('新增腕表路由后既有页面路由全部仍可用', async () => {
-  const routes = ['/', '/about', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery', '/watch'];
+  const routes = ['/', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery', '/watch'];
   for (const route of routes) {
     const res = await fetch(baseUrl + route);
     assert.equal(res.status, 200, `${route} 应返回 200`);

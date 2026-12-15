@@ -28,7 +28,7 @@ test('pelican.html 具备完整语义结构与站点导航', () => {
   assert.equal(h1Count, 1, 'pelican.html 应只有一个 h1');
   assert.match(html, /<h1 id="pelican-title">鹈鹕骑自行车<\/h1>/);
 
-  for (const href of ['./', 'about', 'company', 'gallery', 'contact']) {
+  for (const href of ['./', 'company', 'gallery', 'contact']) {
     assert.ok(html.includes(`href="${href}"`), `导航应包含 ${href}`);
   }
 });
