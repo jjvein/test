@@ -173,6 +173,24 @@
         "原生 Canvas",
         "Canvas 2D"
       ]
+    },
+    {
+      "id": "aurora",
+      "title": "极光 AURORA 流动光幕",
+      "summary": "原生 WebGL 片元着色器渲染的流动北极光：多层竖直光幕在星空与远山剪影之上缓慢飘动、明暗呼吸，绿青紫渐变随鼠标与滑杆实时变化。",
+      "category": "着色器动画",
+      "tags": [
+        "WebGL",
+        "着色器",
+        "极光",
+        "交互"
+      ],
+      "path": "aurora.html",
+      "thumbnail": "assets/img/gallery/aurora.svg",
+      "tech": [
+        "原生 WebGL",
+        "GLSL"
+      ]
     }
   ]
 }

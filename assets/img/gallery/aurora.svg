@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="极光 AURORA 流动光幕缩略图">
+  <defs>
+    <linearGradient id="aurora-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#030713"/>
+      <stop offset="0.62" stop-color="#071832"/>
+      <stop offset="1" stop-color="#020610"/>
+    </linearGradient>
+    <linearGradient id="aurora-curtain-a" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#52e5b6" stop-opacity="0.05"/>
+      <stop offset="0.4" stop-color="#52e5b6" stop-opacity="0.75"/>
+      <stop offset="0.78" stop-color="#58c8ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#9a6bff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="aurora-curtain-b" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#3ee8a0" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#4be0c0" stop-opacity="0.6"/>
+      <stop offset="0.72" stop-color="#7f8cff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#b47bff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="aurora-glow" cx="50%" cy="62%" r="60%">
+      <stop offset="0" stop-color="#38d9a9" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#3d7dff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#030713" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="aurora-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#aurora-sky)"/>
+  <rect width="640" height="360" fill="url(#aurora-glow)"/>
+
+  <g fill="#eaf4ff">
+    <circle cx="48" cy="44" r="1.7"/>
+    <circle cx="104" cy="86" r="1.1"/>
+    <circle cx="166" cy="36" r="1.4"/>
+    <circle cx="242" cy="70" r="1"/>
+    <circle cx="318" cy="28" r="1.5"/>
+    <circle cx="392" cy="62" r="1.1"/>
+    <circle cx="468" cy="34" r="1.3"/>
+    <circle cx="544" cy="82" r="1.6"/>
+    <circle cx="602" cy="40" r="1.1"/>
+    <circle cx="590" cy="146" r="1"/>
+    <circle cx="70" cy="150" r="1.2"/>
+    <circle cx="204" cy="128" r="1"/>
+    <circle cx="430" cy="122" r="1"/>
+  </g>
+
+  <g filter="url(#aurora-blur)" opacity="0.85">
+    <path d="M120 250 C 132 150, 168 96, 196 52 C 208 120, 224 190, 232 246 C 210 252, 150 252, 120 250 Z" fill="url(#aurora-curtain-a)"/>
+    <path d="M246 248 C 262 140, 300 78, 340 42 C 350 120, 368 196, 380 250 C 346 254, 280 252, 246 248 Z" fill="url(#aurora-curtain-b)"/>
+    <path d="M392 250 C 408 158, 446 104, 482 64 C 490 132, 506 196, 520 250 C 486 254, 424 252, 392 250 Z" fill="url(#aurora-curtain-a)"/>
+  </g>
+
+  <g opacity="0.72">
+    <path d="M132 248 C 142 170, 166 118, 190 70 C 194 136, 208 196, 216 248 Z" fill="#52e5b6" opacity="0.28"/>
+    <path d="M268 248 C 282 160, 308 104, 334 58 C 338 132, 352 196, 362 248 Z" fill="#5ad1ff" opacity="0.24"/>
+    <path d="M412 248 C 424 176, 450 120, 476 80 C 480 146, 494 200, 504 248 Z" fill="#9a6bff" opacity="0.24"/>
+  </g>
+
+  <path d="M0 286 L 74 246 L 128 278 L 196 232 L 268 276 L 336 250 L 408 282 L 482 240 L 548 274 L 640 242 L 640 360 L 0 360 Z" fill="#020610"/>
+  <path d="M0 300 L 88 264 L 148 292 L 220 252 L 292 292 L 356 268 L 428 296 L 500 258 L 566 288 L 640 264 L 640 360 L 0 360 Z" fill="#01040b"/>
+
+  <g fill="#7fe8c8">
+    <circle cx="320" cy="322" r="2.2" opacity="0.75"/>
+    <circle cx="320" cy="322" r="6" fill="none" stroke="#7fe8c8" stroke-opacity="0.35"/>
+  </g>
+
+  <text x="36" y="334" fill="#f2fbff" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="6">AURORA / WEBGL</text>
+</svg>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>极光 AURORA 流动光幕 · 着色器动画 | 澄屿科技 CHENGYU</title>
+  <meta name="description" content="极光 AURORA 流动光幕：原生 WebGL 片元着色器驱动多层竖直极光光幕，在星空与远山剪影之上缓慢飘动、明暗呼吸，鼠标与滑杆实时调节流向与亮度。">
+  <meta name="theme-color" content="#04070f">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/aurora.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/aurora.js" defer></script>
+</head>
+<body class="aurora-page">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="澄屿科技 CHENGYU 首页">
+        <img class="brand-mark" src="assets/img/logo-mark.svg" alt="" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">CHENGYU</span>
+          <span class="brand-cn">澄屿科技</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="./">首页</a></li>
+          <li><a href="about">关于我们</a></li>
+          <li><a href="company">公司介绍</a></li>
+          <li><a href="gallery">效果画廊</a></li>
+          <li><a href="contact">联系我们</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-small header-cta" href="contact">开始合作</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="打开导航菜单">
+        <span class="menu-toggle-line"></span>
+        <span class="menu-toggle-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog id="site-menu" class="site-menu" aria-label="移动端导航">
+    <div class="site-menu-head">
+      <span class="brand-name">CHENGYU</span>
+      <button class="menu-close" type="button" aria-label="关闭导航菜单">×</button>
+    </div>
+    <nav aria-label="移动端主导航">
+      <ul class="site-menu-nav">
+        <li><a href="./">首页</a></li>
+        <li><a href="about">关于我们</a></li>
+        <li><a href="company">公司介绍</a></li>
+        <li><a href="gallery">效果画廊</a></li>
+        <li><a href="contact">联系我们</a></li>
+      </ul>
+    </nav>
+    <div class="site-menu-foot">
+      <p>上海市徐汇区澄屿大道 88 号 12 层</p>
+      <p><a href="mailto:hello@chengyu.example.com">hello@chengyu.example.com</a></p>
+    </div>
+  </dialog>
+
+  <main id="main" class="aurora-main">
+    <section class="aurora-hero" aria-labelledby="aurora-title">
+      <p class="eyebrow">着色器动画 · 效果画廊</p>
+      <h1 id="aurora-title">极光 AURORA 流动光幕</h1>
+      <p class="aurora-lede">原生 WebGL 片元着色器实时渲染流动北极光：fbm/simplex 噪声驱动多条竖直光幕，在深色星空与远山剪影之上缓慢飘动、明暗呼吸。移动鼠标改变极光流向与扰动，滑杆可调节流速与光强。</p>
+    </section>
+
+    <section class="aurora-stage-section" aria-label="极光流动光幕实时演示">
+      <div id="aurora-stage" class="aurora-stage">
+        <canvas id="aurora-canvas" class="aurora-canvas" tabindex="0" role="img"
+          aria-label="实时渲染的北极光光幕：绿、青、紫渐变的竖直光幕在星空与远山之上流动，移动鼠标可改变流向与扰动。"></canvas>
+
+        <div id="aurora-title-overlay" class="aurora-title-overlay">
+          <span class="aurora-model-tag">WEBGL · GLSL</span>
+          <span class="aurora-wordmark">AURORA</span>
+          <span class="aurora-wordmark-cn">极光流动光幕</span>
+        </div>
+
+        <p id="aurora-hint" class="aurora-hint">移动鼠标改变极光流向</p>
+
+        <div id="webgl-fallback" class="webgl-fallback" hidden>
+          <div class="aurora-fallback-copy">
+            <h2>当前浏览器无法启用 WebGL</h2>
+            <p>极光光幕需要 WebGL 渲染支持。请启用 WebGL 或更换现代浏览器后刷新重试；你仍可继续浏览站点的其他内容。</p>
+          </div>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="aurora-noscript" role="status">
+          JavaScript 已禁用：极光光幕与交互控制不可用。请启用 JavaScript 以体验实时着色器动画。
+        </div>
+      </noscript>
+
+      <section class="aurora-controls" aria-label="演示控制">
+        <div class="aurora-controls-group">
+          <label class="aurora-control" for="speedRange">
+            <span>流速</span>
+            <input id="speedRange" class="aurora-range" type="range" min="0.2" max="2.5" step="0.05" value="1">
+          </label>
+          <label class="aurora-control" for="intensityRange">
+            <span>光强</span>
+            <input id="intensityRange" class="aurora-range" type="range" min="0.2" max="2" step="0.05" value="1">
+          </label>
+        </div>
+        <div class="aurora-controls-group">
+          <label class="aurora-toggle" for="toggleTitle">
+            <input id="toggleTitle" class="aurora-check" type="checkbox" checked>
+            <span>标题</span>
+          </label>
+          <button id="replayBtn" class="aurora-replay" type="button">重播</button>
+        </div>
+      </section>
+    </section>
+
+    <div class="aurora-back">
+      <a class="btn btn-ghost" href="gallery">← 返回效果画廊</a>
+      <a class="btn" href="contact">聊聊你的创意</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="澄屿科技 CHENGYU 首页">
+          <img class="brand-mark" src="assets/img/logo-mark.svg" alt="" width="42" height="42">
+          <span class="brand-text">
+            <span class="brand-name">CHENGYU</span>
+            <span class="brand-cn">澄屿科技</span>
+          </span>
+        </a>
+        <p>把复杂的数字世界，变成清晰可抵达的岛屿。品牌、产品与工程，一体化交付。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <h2 class="footer-title">站点</h2>
+        <ul>
+          <li><a href="./">首页</a></li>
+          <li><a href="about">关于我们</a></li>
+          <li><a href="company">公司介绍</a></li>
+          <li><a href="gallery">效果画廊</a></li>
+          <li><a href="contact">联系我们</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h2 class="footer-title">联系</h2>
+        <ul>
+          <li><a href="mailto:hello@chengyu.example.com">hello@chengyu.example.com</a></li>
+          <li>400-820-0000</li>
+          <li>上海市徐汇区澄屿大道 88 号 12 层</li>
+          <li>周一至周五 9:30 – 18:30</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 澄屿科技 CHENGYU. 保留所有权利。</p>
+      <p>沪ICP备00000000号-1</p>
+    </div>
+  </footer>
+</body>
+</html>

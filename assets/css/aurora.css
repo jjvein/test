@@ -1,0 +1,284 @@
+/* 极光 AURORA 流动光幕 */
+.aurora-page {
+  background: #04070f;
+  color: #eaf2ff;
+}
+
+.aurora-main {
+  position: relative;
+  padding-bottom: 72px;
+}
+
+.aurora-hero {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 56px 24px 28px;
+  text-align: center;
+}
+
+.aurora-hero .eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #7fe8c8;
+}
+
+.aurora-hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: #f4fbff;
+}
+
+.aurora-lede {
+  max-width: 720px;
+  margin: 0 auto;
+  color: #a9bcd6;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.aurora-stage-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.aurora-stage {
+  position: relative;
+  width: 100%;
+  height: min(68vh, 680px);
+  min-height: 380px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(127, 232, 200, 0.18);
+  background: radial-gradient(120% 90% at 50% 0%, #0a1630 0%, #04070f 68%, #02040a 100%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+.aurora-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.aurora-canvas:focus-visible {
+  outline: 2px solid #7fe8c8;
+  outline-offset: -4px;
+}
+
+.aurora-title-overlay {
+  position: absolute;
+  top: 24px;
+  left: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+  transition: opacity 0.25s ease;
+}
+
+.aurora-title-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.aurora-model-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  color: #86f5cf;
+}
+
+.aurora-wordmark {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #f2fbff;
+}
+
+.aurora-wordmark-cn {
+  font-size: 0.82rem;
+  letter-spacing: 0.3em;
+  color: #9fd9ff;
+}
+
+.aurora-hint {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(4, 10, 22, 0.68);
+  border: 1px solid rgba(127, 232, 200, 0.22);
+  color: #9fc7dd;
+  font-size: 0.78rem;
+  pointer-events: none;
+}
+
+.webgl-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 20%, #0b2034 0%, #04070f 75%);
+}
+
+.webgl-fallback[hidden] {
+  display: none;
+}
+
+.aurora-fallback-copy {
+  max-width: 460px;
+  text-align: center;
+}
+
+.aurora-fallback-copy h2 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  color: #f2fbff;
+}
+
+.aurora-fallback-copy p {
+  margin: 0;
+  color: #a9bcd6;
+  line-height: 1.7;
+  font-size: 0.92rem;
+}
+
+.aurora-noscript {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(127, 232, 200, 0.28);
+  background: rgba(10, 24, 40, 0.8);
+  color: #bfe9dc;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.aurora-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(127, 232, 200, 0.14);
+  background: rgba(8, 16, 30, 0.78);
+}
+
+.aurora-controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.aurora-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cfe2f5;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.aurora-range {
+  width: 150px;
+  accent-color: #52e5b6;
+  cursor: pointer;
+}
+
+.aurora-range:focus-visible,
+.aurora-replay:focus-visible,
+.aurora-check:focus-visible {
+  outline: 2px solid #7fe8c8;
+  outline-offset: 2px;
+}
+
+.aurora-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #cfe2f5;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.aurora-check {
+  accent-color: #52e5b6;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.aurora-replay {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 232, 200, 0.4);
+  background: rgba(82, 229, 182, 0.12);
+  color: #d9fff2;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.aurora-replay:hover {
+  background: rgba(82, 229, 182, 0.22);
+  border-color: rgba(127, 232, 200, 0.7);
+}
+
+.aurora-back {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin: 34px auto 0;
+  padding: 0 20px;
+}
+
+.aurora-page .site-footer {
+  margin-top: 40px;
+}
+
+@media (max-width: 767px) {
+  .aurora-hero {
+    padding: 36px 18px 20px;
+  }
+
+  .aurora-stage {
+    height: min(58vh, 460px);
+    min-height: 320px;
+    border-radius: 14px;
+  }
+
+  .aurora-hint {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .aurora-controls {
+    padding: 16px;
+    justify-content: flex-start;
+  }
+
+  .aurora-range {
+    width: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-title-overlay,
+  .aurora-replay {
+    transition: none;
+  }
+}
