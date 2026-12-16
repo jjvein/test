@@ -30,7 +30,7 @@ test('watch.html 具备完整语义结构与站点导航', () => {
   const h1Count = (html.match(/<h1[\s>]/g) || []).length;
   assert.equal(h1Count, 1, 'watch.html 应只有一个 h1');
 
-  for (const href of ['./', 'about', 'company', 'gallery', 'contact']) {
+  for (const href of ['./', 'company', 'gallery', 'contact']) {
     assert.ok(html.includes(`href="${href}"`), `导航应包含 ${href}`);
   }
 });

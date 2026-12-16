@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
-const PAGES = ['index.html', 'about.html', 'company.html', 'contact.html', 'gallery.html', '404.html'];
+const PAGES = ['index.html', 'company.html', 'contact.html', 'gallery.html', '404.html'];
 
 function read(relativePath) {
   return fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
@@ -36,7 +36,7 @@ for (const page of PAGES) {
       assert.ok(currentCount >= 1, `${page} 应标记当前页`);
     }
 
-    for (const href of ['./', 'about', 'company', 'contact']) {
+    for (const href of ['./', 'company', 'contact']) {
       assert.ok(html.includes(`href="${href}"`), `${page} 导航应包含 ${href}`);
     }
 
@@ -102,7 +102,7 @@ test('脚本实现增量动画、菜单与表单提交且尊重降级', () => {
 });
 
 test('品牌站桌面与移动导航均包含效果画廊入口', () => {
-  for (const page of ['index.html', 'about.html', 'company.html', 'contact.html', '404.html']) {
+  for (const page of ['index.html', 'company.html', 'contact.html', '404.html']) {
     const html = read(page);
     const matches = html.match(/<a href="gallery"/g) || [];
     assert.ok(matches.length >= 2, `${page} 桌面与移动导航都应包含效果画廊`);

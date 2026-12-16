@@ -78,7 +78,6 @@ test('画廊脚本、样式与缩略图以正确 MIME 提供', async () => {
 test('新增画廊路由后既有页面路由全部仍可用', async () => {
   const routes = [
     '/',
-    '/about',
     '/company',
     '/contact',
     '/sunny',

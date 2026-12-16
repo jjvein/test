@@ -72,7 +72,6 @@ test('画廊清单包含 octopus 条目且入口、缩略图可访问', async ()
 test('新增 octopus 路由后既有页面路由全部仍可用', async () => {
   const routes = [
     '/',
-    '/about',
     '/company',
     '/contact',
     '/sunny',

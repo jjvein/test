@@ -281,7 +281,7 @@ async function main() {
 
     // ---------- 既有路由回归 ----------
     console.log('\n[既有路由回归]');
-    for (const route of ['/', '/about', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery', '/watch']) {
+    for (const route of ['/', '/company', '/contact', '/sunny', '/helios', '/eclipse', '/gallery', '/watch']) {
       const response = await fetch(baseUrl + route);
       check(response.status === 200, `${route} 返回 ${response.status}`);
       await response.arrayBuffer();

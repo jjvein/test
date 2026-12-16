@@ -28,7 +28,6 @@ npm test           # Node 20 内置测试运行器，零依赖
 ├── server.js              # 零依赖 HTTP 服务器
 ├── package.json           # npm start / npm test，无 dependencies
 ├── index.html             # 首页：英雄区、服务、案例、数据、CTA
-├── about.html             # 关于我们：理念、价值观、工作方式
 ├── company.html           # 公司介绍：概况、业务版图、历程、办公地点
 ├── contact.html           # 联系我们：联系表单与联系信息
 ├── eclipse.html           # 蚀象仪 ECLIPSARIUM 三维日食演示
@@ -80,7 +79,7 @@ npm test           # Node 20 内置测试运行器，零依赖
 
 ## 服务器与接口
 
-- 干净 URL：`/`、`/about`、`/company`、`/contact`、`/sunny`、`/helios`、`/eclipse`、`/gallery`、`/watch`、`/pelican`、`/hexagon`、`/minecraft`、`/octopus`；各页 `.html` 与尾斜杠地址会 301 到对应干净 URL
+- 干净 URL：`/`、`/company`、`/contact`、`/sunny`、`/helios`、`/eclipse`、`/gallery`、`/watch`、`/pelican`、`/hexagon`、`/minecraft`、`/octopus`；各页 `.html` 与尾斜杠地址会 301 到对应干净 URL
 - `GET /healthz` → `200 {"status":"ok","uptime":...}`
 - `POST /api/contact` → 校验 `name`、`email`、`message`（必填）与 `company`（选填），限制请求体 32KB 与单 IP 频率，成功后追加写入 `data/inquiries.jsonl`
 - 安全响应头：CSP、`X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy`、`Permissions-Policy` 等
@@ -106,9 +105,9 @@ npm run test:e2e            # 可附加证据输出目录：npm run test:e2e -- 
 
 ## 部署路径兼容
 
-- 页面内的样式、脚本、图标与站内链接均使用**相对路径**（`assets/...`、`./`、`about`），因此同一份静态文件既可部署在域名根目录，也可部署在 GitHub Pages 项目子路径（如 `/test/`）下。
+- 页面内的样式、脚本、图标与站内链接均使用**相对路径**（`assets/...`、`./`、`company`），因此同一份静态文件既可部署在域名根目录，也可部署在 GitHub Pages 项目子路径（如 `/test/`）下。
 - 子路径静态预览没有 Node 后端，`POST /api/contact` 不可用（表单提交会显示失败提示）；表单落盘能力仅在 `npm start` 的 Node 服务下可用。
-- 站内链接统一使用无尾斜杠的干净 URL（`/test/about`），请勿以 `/test/about/` 形式直接访问。
+- 站内链接统一使用无尾斜杠的干净 URL（`/test/company`），请勿以 `/test/company/` 形式直接访问。
 
 ## 蚀象仪 ECLIPSARIUM
 
